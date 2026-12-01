@@ -99,7 +99,7 @@
                 <a
                   class="btn btn-primary rounded-pill py-3 px-5 wow fadeInRight"
                   data-wow-delay="0.7s"
-                  href="single.html"
+                  href="#ai-configurator"
                   >Build Your PC</a
                 >
               </div>
@@ -279,7 +279,7 @@
         <div class="row g-4">
           <div class="col-lg-6 wow fadeInLeft" data-wow-delay="0.2s">
             <a
-              href="single.html"
+              href="#ai-configurator"
               class="d-flex align-items-center justify-content-between border bg-white rounded p-4"
             >
               <div>
@@ -292,8 +292,9 @@
                 </h1>
               </div>
               <img
-                src="img/product-1.png"
-                class="img-fluid"
+                src="img/categories/case.svg"
+                class="img-fluid rounded"
+                style="max-height: 150px"
                 alt="Custom PC Assembly"
               />
             </a>
@@ -313,8 +314,9 @@
                 </h1>
               </div>
               <img
-                src="img/product-2.png"
-                class="img-fluid"
+                src="img/categories/cooler.svg"
+                class="img-fluid rounded"
+                style="max-height: 150px"
                 alt="IT Service and Upgrades"
               />
             </a>
@@ -325,59 +327,86 @@
     <!-- Products Offer End -->
 
     <!-- Our Products Start -->
-    <div class="container-fluid product py-5">
+    <div id="hardware-catalog" class="container-fluid product py-5">
       <div class="container py-5">
-        <div id="tab-1" class="tab-pane fade show p-0 active">
-          <div id="products-grid" class="row g-4">
+        <div class="tab-class">
+          <div class="row g-4 align-items-center mb-4">
             <div
               class="col-lg-4 text-start wow fadeInLeft"
               data-wow-delay="0.1s"
             >
-              <h1>Hardware &amp; Builds</h1>
+              <h1 class="mb-2">Hardware &amp; Builds</h1>
+              <div class="d-flex flex-wrap align-items-center gap-2 mt-2">
+                <select
+                  id="catalog-category-filter"
+                  class="form-select form-select-sm w-auto"
+                  aria-label="Filter by category"
+                >
+                  <option value="">All Categories</option>
+                </select>
+                <button
+                  id="catalog-reset-btn"
+                  type="button"
+                  class="btn btn-sm btn-secondary rounded-pill d-none"
+                >
+                  Reset Filter
+                </button>
+              </div>
             </div>
             <div
-              class="col-lg-8 text-end wow fadeInRight"
+              class="col-lg-8 text-lg-end wow fadeInRight"
               data-wow-delay="0.1s"
             >
-              <ul class="nav nav-pills d-inline-flex text-center mb-5">
-                <li class="nav-item mb-4">
+              <ul
+                id="catalog-tabs"
+                class="nav nav-pills d-inline-flex text-center mb-2"
+              >
+                <li class="nav-item mb-2">
                   <a
-                    class="d-flex mx-2 py-2 bg-light rounded-pill active"
-                    data-bs-toggle="pill"
-                    href="#tab-1"
+                    role="button"
+                    href="#hardware-catalog"
+                    class="d-flex mx-1 py-2 bg-light rounded-pill active catalog-tab-btn"
+                    data-sort="price_desc"
+                    data-offset="0"
                   >
                     <span class="text-dark" style="width: 130px"
                       >All Hardware</span
                     >
                   </a>
                 </li>
-                <li class="nav-item mb-4">
+                <li class="nav-item mb-2">
                   <a
-                    class="d-flex py-2 mx-2 bg-light rounded-pill"
-                    data-bs-toggle="pill"
-                    href="#tab-2"
+                    role="button"
+                    href="#hardware-catalog"
+                    class="d-flex mx-1 py-2 bg-light rounded-pill catalog-tab-btn"
+                    data-sort="newest"
+                    data-offset="0"
                   >
                     <span class="text-dark" style="width: 130px"
                       >New Arrivals</span
                     >
                   </a>
                 </li>
-                <li class="nav-item mb-4">
+                <li class="nav-item mb-2">
                   <a
-                    class="d-flex mx-2 py-2 bg-light rounded-pill"
-                    data-bs-toggle="pill"
-                    href="#tab-3"
+                    role="button"
+                    href="#hardware-catalog"
+                    class="d-flex mx-1 py-2 bg-light rounded-pill catalog-tab-btn"
+                    data-sort="popular"
+                    data-offset="0"
                   >
                     <span class="text-dark" style="width: 130px"
                       >Staff Picks</span
                     >
                   </a>
                 </li>
-                <li class="nav-item mb-4">
+                <li class="nav-item mb-2">
                   <a
-                    class="d-flex mx-2 py-2 bg-light rounded-pill"
-                    data-bs-toggle="pill"
-                    href="#tab-4"
+                    role="button"
+                    href="#hardware-catalog"
+                    class="d-flex mx-1 py-2 bg-light rounded-pill catalog-tab-btn"
+                    data-sort="popular"
+                    data-offset="8"
                   >
                     <span class="text-dark" style="width: 130px"
                       >Top Sellers</span
@@ -387,1338 +416,15 @@
               </ul>
             </div>
           </div>
-          <div class="tab-content">
-            <div id="tab-1" class="tab-pane fade show p-0 active">
-              <div class="row g-4">
-                <div class="col-md-6 col-lg-4 col-xl-3">
-                  <div
-                    class="product-item rounded wow fadeInUp"
-                    data-wow-delay="0.1s"
-                  >
-                    <div class="product-item-inner border rounded">
-                      <div class="product-item-inner-item">
-                        <img
-                          src="img/product-3.png"
-                          class="img-fluid w-100 rounded-top"
-                          alt="RTX 4070 Super"
-                        />
-                        <div class="product-new">New</div>
-                        <div class="product-details">
-                          <a href="single.html"
-                            ><i class="fa fa-eye fa-1x"></i
-                          ></a>
-                        </div>
-                      </div>
-                      <div class="text-center rounded-bottom p-4">
-                        <a href="shop.html" class="d-block mb-2"
-                          >Graphics Card</a
-                        >
-                        <a href="single.html" class="d-block h4"
-                          >NVIDIA GeForce <br />
-                          RTX 4070 Super 12GB</a
-                        >
-                        <del class="me-2 fs-5">3,499 RON</del>
-                        <span class="text-primary fs-5">3,199 RON</span>
-                      </div>
-                    </div>
-                    <div
-                      class="product-item-add border border-top-0 rounded-bottom text-center p-4 pt-0"
-                    >
-                      <a
-                        href="cart.html"
-                        class="btn btn-primary border-secondary rounded-pill py-2 px-4 mb-4"
-                        ><i class="fas fa-shopping-cart me-2"></i>Add To Cart</a
-                      >
-                      <div
-                        class="d-flex justify-content-between align-items-center"
-                      >
-                        <div class="d-flex">
-                          <i class="fas fa-star text-primary"></i>
-                          <i class="fas fa-star text-primary"></i>
-                          <i class="fas fa-star text-primary"></i>
-                          <i class="fas fa-star text-primary"></i>
-                          <i class="fas fa-star text-primary"></i>
-                        </div>
-                        <div class="d-flex">
-                          <a
-                            href="#"
-                            class="text-primary d-flex align-items-center justify-content-center me-3"
-                            ><span class="rounded-circle btn-sm-square border"
-                              ><i class="fas fa-random"></i></span
-                          ></a>
-                          <a
-                            href="#"
-                            class="text-primary d-flex align-items-center justify-content-center me-0"
-                            ><span class="rounded-circle btn-sm-square border"
-                              ><i class="fas fa-heart"></i></span
-                          ></a>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <div class="col-md-6 col-lg-4 col-xl-3">
-                  <div
-                    class="product-item rounded wow fadeInUp"
-                    data-wow-delay="0.3s"
-                  >
-                    <div class="product-item-inner border rounded">
-                      <div class="product-item-inner-item">
-                        <img
-                          src="img/product-4.png"
-                          class="img-fluid w-100 rounded-top"
-                          alt="AMD Ryzen 7 7800X3D"
-                        />
-                        <div class="product-sale">Sale</div>
-                        <div class="product-details">
-                          <a href="single.html"
-                            ><i class="fa fa-eye fa-1x"></i
-                          ></a>
-                        </div>
-                      </div>
-                      <div class="text-center rounded-bottom p-4">
-                        <a href="shop.html" class="d-block mb-2">Processor</a>
-                        <a href="single.html" class="d-block h4"
-                          >AMD Ryzen 7 <br />
-                          7800X3D 8-Core</a
-                        >
-                        <del class="me-2 fs-5">2,190 RON</del>
-                        <span class="text-primary fs-5">1,949 RON</span>
-                      </div>
-                    </div>
-                    <div
-                      class="product-item-add border border-top-0 rounded-bottom text-center p-4 pt-0"
-                    >
-                      <a
-                        href="cart.html"
-                        class="btn btn-primary border-secondary rounded-pill py-2 px-4 mb-4"
-                        ><i class="fas fa-shopping-cart me-2"></i>Add To Cart</a
-                      >
-                      <div
-                        class="d-flex justify-content-between align-items-center"
-                      >
-                        <div class="d-flex">
-                          <i class="fas fa-star text-primary"></i>
-                          <i class="fas fa-star text-primary"></i>
-                          <i class="fas fa-star text-primary"></i>
-                          <i class="fas fa-star text-primary"></i>
-                          <i class="fas fa-star text-primary"></i>
-                        </div>
-                        <div class="d-flex">
-                          <a
-                            href="#"
-                            class="text-primary d-flex align-items-center justify-content-center me-3"
-                            ><span class="rounded-circle btn-sm-square border"
-                              ><i class="fas fa-random"></i></span
-                          ></a>
-                          <a
-                            href="#"
-                            class="text-primary d-flex align-items-center justify-content-center me-0"
-                            ><span class="rounded-circle btn-sm-square border"
-                              ><i class="fas fa-heart"></i></span
-                          ></a>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <div class="col-md-6 col-lg-4 col-xl-3">
-                  <div
-                    class="product-item rounded wow fadeInUp"
-                    data-wow-delay="0.5s"
-                  >
-                    <div class="product-item-inner border rounded">
-                      <div class="product-item-inner-item">
-                        <img
-                          src="img/product-5.png"
-                          class="img-fluid w-100 rounded-top"
-                          alt="ASUS ROG Strix B650E-F"
-                        />
-                        <div class="product-details">
-                          <a href="single.html"
-                            ><i class="fa fa-eye fa-1x"></i
-                          ></a>
-                        </div>
-                      </div>
-                      <div class="text-center rounded-bottom p-4">
-                        <a href="shop.html" class="d-block mb-2">Motherboard</a>
-                        <a href="single.html" class="d-block h4"
-                          >ASUS ROG Strix <br />
-                          B650E-F WiFi</a
-                        >
-                        <del class="me-2 fs-5">1,450 RON</del>
-                        <span class="text-primary fs-5">1,299 RON</span>
-                      </div>
-                    </div>
-                    <div
-                      class="product-item-add border border-top-0 rounded-bottom text-center p-4 pt-0"
-                    >
-                      <a
-                        href="cart.html"
-                        class="btn btn-primary border-secondary rounded-pill py-2 px-4 mb-4"
-                        ><i class="fas fa-shopping-cart me-2"></i>Add To Cart</a
-                      >
-                      <div
-                        class="d-flex justify-content-between align-items-center"
-                      >
-                        <div class="d-flex">
-                          <i class="fas fa-star text-primary"></i>
-                          <i class="fas fa-star text-primary"></i>
-                          <i class="fas fa-star text-primary"></i>
-                          <i class="fas fa-star text-primary"></i>
-                          <i class="fas fa-star"></i>
-                        </div>
-                        <div class="d-flex">
-                          <a
-                            href="#"
-                            class="text-primary d-flex align-items-center justify-content-center me-3"
-                            ><span class="rounded-circle btn-sm-square border"
-                              ><i class="fas fa-random"></i></span
-                          ></a>
-                          <a
-                            href="#"
-                            class="text-primary d-flex align-items-center justify-content-center me-0"
-                            ><span class="rounded-circle btn-sm-square border"
-                              ><i class="fas fa-heart"></i></span
-                          ></a>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <div class="col-md-6 col-lg-4 col-xl-3">
-                  <div
-                    class="product-item rounded wow fadeInUp"
-                    data-wow-delay="0.7s"
-                  >
-                    <div class="product-item-inner border rounded">
-                      <div class="product-item-inner-item">
-                        <img
-                          src="img/product-6.png"
-                          class="img-fluid w-100 rounded-top"
-                          alt="Kingston FURY DDR5"
-                        />
-                        <div class="product-new">New</div>
-                        <div class="product-details">
-                          <a href="single.html"
-                            ><i class="fa fa-eye fa-1x"></i
-                          ></a>
-                        </div>
-                      </div>
-                      <div class="text-center rounded-bottom p-4">
-                        <a href="shop.html" class="d-block mb-2">DDR5 Memory</a>
-                        <a href="single.html" class="d-block h4"
-                          >Kingston FURY <br />
-                          32GB DDR5-6000</a
-                        >
-                        <del class="me-2 fs-5">680 RON</del>
-                        <span class="text-primary fs-5">579 RON</span>
-                      </div>
-                    </div>
-                    <div
-                      class="product-item-add border border-top-0 rounded-bottom text-center p-4 pt-0"
-                    >
-                      <a
-                        href="cart.html"
-                        class="btn btn-primary border-secondary rounded-pill py-2 px-4 mb-4"
-                        ><i class="fas fa-shopping-cart me-2"></i>Add To Cart</a
-                      >
-                      <div
-                        class="d-flex justify-content-between align-items-center"
-                      >
-                        <div class="d-flex">
-                          <i class="fas fa-star text-primary"></i>
-                          <i class="fas fa-star text-primary"></i>
-                          <i class="fas fa-star text-primary"></i>
-                          <i class="fas fa-star text-primary"></i>
-                          <i class="fas fa-star"></i>
-                        </div>
-                        <div class="d-flex">
-                          <a
-                            href="#"
-                            class="text-primary d-flex align-items-center justify-content-center me-3"
-                            ><span class="rounded-circle btn-sm-square border"
-                              ><i class="fas fa-random"></i></span
-                          ></a>
-                          <a
-                            href="#"
-                            class="text-primary d-flex align-items-center justify-content-center me-0"
-                            ><span class="rounded-circle btn-sm-square border"
-                              ><i class="fas fa-heart"></i></span
-                          ></a>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <div class="col-md-6 col-lg-4 col-xl-3">
-                  <div
-                    class="product-item rounded wow fadeInUp"
-                    data-wow-delay="0.1s"
-                  >
-                    <div class="product-item-inner border rounded">
-                      <div class="product-item-inner-item">
-                        <img
-                          src="img/product-7.png"
-                          class="img-fluid w-100 rounded-top"
-                          alt="Samsung 990 PRO NVMe"
-                        />
-                        <div class="product-sale">Sale</div>
-                        <div class="product-details">
-                          <a href="single.html"
-                            ><i class="fa fa-eye fa-1x"></i
-                          ></a>
-                        </div>
-                      </div>
-                      <div class="text-center rounded-bottom p-4">
-                        <a href="shop.html" class="d-block mb-2"
-                          >NVMe Storage</a
-                        >
-                        <a href="single.html" class="d-block h4"
-                          >Samsung 990 PRO <br />
-                          2TB PCIe 4.0</a
-                        >
-                        <del class="me-2 fs-5">890 RON</del>
-                        <span class="text-primary fs-5">769 RON</span>
-                      </div>
-                    </div>
-                    <div
-                      class="product-item-add border border-top-0 rounded-bottom text-center p-4 pt-0"
-                    >
-                      <a
-                        href="cart.html"
-                        class="btn btn-primary border-secondary rounded-pill py-2 px-4 mb-4"
-                        ><i class="fas fa-shopping-cart me-2"></i>Add To Cart</a
-                      >
-                      <div
-                        class="d-flex justify-content-between align-items-center"
-                      >
-                        <div class="d-flex">
-                          <i class="fas fa-star text-primary"></i>
-                          <i class="fas fa-star text-primary"></i>
-                          <i class="fas fa-star text-primary"></i>
-                          <i class="fas fa-star text-primary"></i>
-                          <i class="fas fa-star text-primary"></i>
-                        </div>
-                        <div class="d-flex">
-                          <a
-                            href="#"
-                            class="text-primary d-flex align-items-center justify-content-center me-3"
-                            ><span class="rounded-circle btn-sm-square border"
-                              ><i class="fas fa-random"></i></span
-                          ></a>
-                          <a
-                            href="#"
-                            class="text-primary d-flex align-items-center justify-content-center me-0"
-                            ><span class="rounded-circle btn-sm-square border"
-                              ><i class="fas fa-heart"></i></span
-                          ></a>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <div class="col-md-6 col-lg-4 col-xl-3">
-                  <div
-                    class="product-item rounded wow fadeInUp"
-                    data-wow-delay="0.3s"
-                  >
-                    <div class="product-item-inner border rounded">
-                      <div class="product-item-inner-item">
-                        <img
-                          src="img/product-8.png"
-                          class="img-fluid w-100 rounded-top"
-                          alt="Corsair RM850e PSU"
-                        />
-                        <div class="product-details">
-                          <a href="single.html"
-                            ><i class="fa fa-eye fa-1x"></i
-                          ></a>
-                        </div>
-                      </div>
-                      <div class="text-center rounded-bottom p-4">
-                        <a href="shop.html" class="d-block mb-2"
-                          >Power Supply</a
-                        >
-                        <a href="single.html" class="d-block h4"
-                          >Corsair RM850e <br />
-                          850W ATX 3.0 Gold</a
-                        >
-                        <del class="me-2 fs-5">690 RON</del>
-                        <span class="text-primary fs-5">619 RON</span>
-                      </div>
-                    </div>
-                    <div
-                      class="product-item-add border border-top-0 rounded-bottom text-center p-4 pt-0"
-                    >
-                      <a
-                        href="cart.html"
-                        class="btn btn-primary border-secondary rounded-pill py-2 px-4 mb-4"
-                        ><i class="fas fa-shopping-cart me-2"></i>Add To Cart</a
-                      >
-                      <div
-                        class="d-flex justify-content-between align-items-center"
-                      >
-                        <div class="d-flex">
-                          <i class="fas fa-star text-primary"></i>
-                          <i class="fas fa-star text-primary"></i>
-                          <i class="fas fa-star text-primary"></i>
-                          <i class="fas fa-star text-primary"></i>
-                          <i class="fas fa-star"></i>
-                        </div>
-                        <div class="d-flex">
-                          <a
-                            href="#"
-                            class="text-primary d-flex align-items-center justify-content-center me-3"
-                            ><span class="rounded-circle btn-sm-square border"
-                              ><i class="fas fa-random"></i></span
-                          ></a>
-                          <a
-                            href="#"
-                            class="text-primary d-flex align-items-center justify-content-center me-0"
-                            ><span class="rounded-circle btn-sm-square border"
-                              ><i class="fas fa-heart"></i></span
-                          ></a>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <div class="col-md-6 col-lg-4 col-xl-3">
-                  <div
-                    class="product-item rounded wow fadeInUp"
-                    data-wow-delay="0.5s"
-                  >
-                    <div class="product-item-inner border rounded">
-                      <div class="product-item-inner-item">
-                        <img
-                          src="img/product-9.png"
-                          class="img-fluid w-100 rounded-top"
-                          alt="OverClock Apex Custom Rig"
-                        />
-                        <div class="product-new">New</div>
-                        <div class="product-details">
-                          <a href="single.html"
-                            ><i class="fa fa-eye fa-1x"></i
-                          ></a>
-                        </div>
-                      </div>
-                      <div class="text-center rounded-bottom p-4">
-                        <a href="shop.html" class="d-block mb-2"
-                          >Custom Gaming PC</a
-                        >
-                        <a href="single.html" class="d-block h4"
-                          >OverClock Apex <br />
-                          R7 + RTX 4080 Super</a
-                        >
-                        <del class="me-2 fs-5">11,490 RON</del>
-                        <span class="text-primary fs-5">10,790 RON</span>
-                      </div>
-                    </div>
-                    <div
-                      class="product-item-add border border-top-0 rounded-bottom text-center p-4 pt-0"
-                    >
-                      <a
-                        href="cart.html"
-                        class="btn btn-primary border-secondary rounded-pill py-2 px-4 mb-4"
-                        ><i class="fas fa-shopping-cart me-2"></i>Add To Cart</a
-                      >
-                      <div
-                        class="d-flex justify-content-between align-items-center"
-                      >
-                        <div class="d-flex">
-                          <i class="fas fa-star text-primary"></i>
-                          <i class="fas fa-star text-primary"></i>
-                          <i class="fas fa-star text-primary"></i>
-                          <i class="fas fa-star text-primary"></i>
-                          <i class="fas fa-star text-primary"></i>
-                        </div>
-                        <div class="d-flex">
-                          <a
-                            href="#"
-                            class="text-primary d-flex align-items-center justify-content-center me-3"
-                            ><span class="rounded-circle btn-sm-square border"
-                              ><i class="fas fa-random"></i></span
-                          ></a>
-                          <a
-                            href="#"
-                            class="text-primary d-flex align-items-center justify-content-center me-0"
-                            ><span class="rounded-circle btn-sm-square border"
-                              ><i class="fas fa-heart"></i></span
-                          ></a>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <div class="col-md-6 col-lg-4 col-xl-3">
-                  <div
-                    class="product-item rounded wow fadeInUp"
-                    data-wow-delay="0.7s"
-                  >
-                    <div class="product-item-inner border rounded">
-                      <div class="product-item-inner-item">
-                        <img
-                          src="img/product-10.png"
-                          class="img-fluid w-100 rounded-top"
-                          alt="NZXT Kraken 360"
-                        />
-                        <div class="product-sale">Sale</div>
-                        <div class="product-details">
-                          <a href="single.html"
-                            ><i class="fa fa-eye fa-1x"></i
-                          ></a>
-                        </div>
-                      </div>
-                      <div class="text-center rounded-bottom p-4">
-                        <a href="shop.html" class="d-block mb-2"
-                          >Liquid Cooling</a
-                        >
-                        <a href="single.html" class="d-block h4"
-                          >NZXT Kraken 360 <br />
-                          AIO RGB Cooler</a
-                        >
-                        <del class="me-2 fs-5">1,050 RON</del>
-                        <span class="text-primary fs-5">929 RON</span>
-                      </div>
-                    </div>
-                    <div
-                      class="product-item-add border border-top-0 rounded-bottom text-center p-4 pt-0"
-                    >
-                      <a
-                        href="cart.html"
-                        class="btn btn-primary border-secondary rounded-pill py-2 px-4 mb-4"
-                        ><i class="fas fa-shopping-cart me-2"></i>Add To Cart</a
-                      >
-                      <div
-                        class="d-flex justify-content-between align-items-center"
-                      >
-                        <div class="d-flex">
-                          <i class="fas fa-star text-primary"></i>
-                          <i class="fas fa-star text-primary"></i>
-                          <i class="fas fa-star text-primary"></i>
-                          <i class="fas fa-star text-primary"></i>
-                          <i class="fas fa-star"></i>
-                        </div>
-                        <div class="d-flex">
-                          <a
-                            href="#"
-                            class="text-primary d-flex align-items-center justify-content-center me-3"
-                            ><span class="rounded-circle btn-sm-square border"
-                              ><i class="fas fa-random"></i></span
-                          ></a>
-                          <a
-                            href="#"
-                            class="text-primary d-flex align-items-center justify-content-center me-0"
-                            ><span class="rounded-circle btn-sm-square border"
-                              ><i class="fas fa-heart"></i></span
-                          ></a>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div id="tab-2" class="tab-pane fade show p-0">
-              <div class="row g-4">
-                <div class="col-md-6 col-lg-4 col-xl-3">
-                  <div
-                    class="product-item rounded wow fadeInUp"
-                    data-wow-delay="0.1s"
-                  >
-                    <div class="product-item-inner border rounded">
-                      <div class="product-item-inner-item">
-                        <img
-                          src="img/product-3.png"
-                          class="img-fluid rounded-top"
-                          alt="RTX 4070 Super"
-                        />
-                        <div class="product-new">New</div>
-                        <div class="product-details">
-                          <a href="single.html"
-                            ><i class="fa fa-eye fa-1x"></i
-                          ></a>
-                        </div>
-                      </div>
-                      <div class="text-center rounded-bottom p-4">
-                        <a href="shop.html" class="d-block mb-2"
-                          >Graphics Card</a
-                        >
-                        <a href="single.html" class="d-block h4"
-                          >NVIDIA GeForce <br />
-                          RTX 4070 Super 12GB</a
-                        >
-                        <del class="me-2 fs-5">3,499 RON</del>
-                        <span class="text-primary fs-5">3,199 RON</span>
-                      </div>
-                    </div>
-                    <div
-                      class="product-item-add border border-top-0 rounded-bottom text-center p-4 pt-0"
-                    >
-                      <a
-                        href="cart.html"
-                        class="btn btn-primary border-secondary rounded-pill py-2 px-4 mb-4"
-                        ><i class="fas fa-shopping-cart me-2"></i>Add To Cart</a
-                      >
-                      <div
-                        class="d-flex justify-content-between align-items-center"
-                      >
-                        <div class="d-flex">
-                          <i class="fas fa-star text-primary"></i>
-                          <i class="fas fa-star text-primary"></i>
-                          <i class="fas fa-star text-primary"></i>
-                          <i class="fas fa-star text-primary"></i>
-                          <i class="fas fa-star text-primary"></i>
-                        </div>
-                        <div class="d-flex">
-                          <a
-                            href="#"
-                            class="text-primary d-flex align-items-center justify-content-center me-3"
-                            ><span class="rounded-circle btn-sm-square border"
-                              ><i class="fas fa-random"></i></span
-                          ></a>
-                          <a
-                            href="#"
-                            class="text-primary d-flex align-items-center justify-content-center me-0"
-                            ><span class="rounded-circle btn-sm-square border"
-                              ><i class="fas fa-heart"></i></span
-                          ></a>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <div class="col-md-6 col-lg-4 col-xl-3">
-                  <div
-                    class="product-item rounded wow fadeInUp"
-                    data-wow-delay="0.3s"
-                  >
-                    <div class="product-item-inner border rounded">
-                      <div class="product-item-inner-item">
-                        <img
-                          src="img/product-4.png"
-                          class="img-fluid w-100 rounded-top"
-                          alt="Intel Core Ultra 7"
-                        />
-                        <div class="product-new">New</div>
-                        <div class="product-details">
-                          <a href="single.html"
-                            ><i class="fa fa-eye fa-1x"></i
-                          ></a>
-                        </div>
-                      </div>
-                      <div class="text-center rounded-bottom p-4">
-                        <a href="shop.html" class="d-block mb-2">Processor</a>
-                        <a href="single.html" class="d-block h4"
-                          >Intel Core Ultra 7 <br />
-                          265K Desktop CPU</a
-                        >
-                        <del class="me-2 fs-5">2,250 RON</del>
-                        <span class="text-primary fs-5">2,049 RON</span>
-                      </div>
-                    </div>
-                    <div
-                      class="product-item-add border border-top-0 rounded-bottom text-center p-4 pt-0"
-                    >
-                      <a
-                        href="cart.html"
-                        class="btn btn-primary border-secondary rounded-pill py-2 px-4 mb-4"
-                        ><i class="fas fa-shopping-cart me-2"></i>Add To Cart</a
-                      >
-                      <div
-                        class="d-flex justify-content-between align-items-center"
-                      >
-                        <div class="d-flex">
-                          <i class="fas fa-star text-primary"></i>
-                          <i class="fas fa-star text-primary"></i>
-                          <i class="fas fa-star text-primary"></i>
-                          <i class="fas fa-star text-primary"></i>
-                          <i class="fas fa-star"></i>
-                        </div>
-                        <div class="d-flex">
-                          <a
-                            href="#"
-                            class="text-primary d-flex align-items-center justify-content-center me-3"
-                            ><span class="rounded-circle btn-sm-square border"
-                              ><i class="fas fa-random"></i></span
-                          ></a>
-                          <a
-                            href="#"
-                            class="text-primary d-flex align-items-center justify-content-center me-0"
-                            ><span class="rounded-circle btn-sm-square border"
-                              ><i class="fas fa-heart"></i></span
-                          ></a>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <div class="col-md-6 col-lg-4 col-xl-3">
-                  <div
-                    class="product-item rounded wow fadeInUp"
-                    data-wow-delay="0.5s"
-                  >
-                    <div class="product-item-inner border rounded">
-                      <div class="product-item-inner-item">
-                        <img
-                          src="img/product-5.png"
-                          class="img-fluid w-100 rounded-top"
-                          alt="MSI MAG X870"
-                        />
-                        <div class="product-new">New</div>
-                        <div class="product-details">
-                          <a href="single.html"
-                            ><i class="fa fa-eye fa-1x"></i
-                          ></a>
-                        </div>
-                      </div>
-                      <div class="text-center rounded-bottom p-4">
-                        <a href="shop.html" class="d-block mb-2">Motherboard</a>
-                        <a href="single.html" class="d-block h4"
-                          >MSI MAG X870 <br />
-                          Tomahawk WiFi</a
-                        >
-                        <del class="me-2 fs-5">1,690 RON</del>
-                        <span class="text-primary fs-5">1,549 RON</span>
-                      </div>
-                    </div>
-                    <div
-                      class="product-item-add border border-top-0 rounded-bottom text-center p-4 pt-0"
-                    >
-                      <a
-                        href="cart.html"
-                        class="btn btn-primary border-secondary rounded-pill py-2 px-4 mb-4"
-                        ><i class="fas fa-shopping-cart me-2"></i>Add To Cart</a
-                      >
-                      <div
-                        class="d-flex justify-content-between align-items-center"
-                      >
-                        <div class="d-flex">
-                          <i class="fas fa-star text-primary"></i>
-                          <i class="fas fa-star text-primary"></i>
-                          <i class="fas fa-star text-primary"></i>
-                          <i class="fas fa-star text-primary"></i>
-                          <i class="fas fa-star"></i>
-                        </div>
-                        <div class="d-flex">
-                          <a
-                            href="#"
-                            class="text-primary d-flex align-items-center justify-content-center me-3"
-                            ><span class="rounded-circle btn-sm-square border"
-                              ><i class="fas fa-random"></i></span
-                          ></a>
-                          <a
-                            href="#"
-                            class="text-primary d-flex align-items-center justify-content-center me-0"
-                            ><span class="rounded-circle btn-sm-square border"
-                              ><i class="fas fa-heart"></i></span
-                          ></a>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <div class="col-md-6 col-lg-4 col-xl-3">
-                  <div
-                    class="product-item rounded wow fadeInUp"
-                    data-wow-delay="0.7s"
-                  >
-                    <div class="product-item-inner border rounded">
-                      <div class="product-item-inner-item">
-                        <img
-                          src="img/product-6.png"
-                          class="img-fluid w-100 rounded-top"
-                          alt="Kingston FURY DDR5"
-                        />
-                        <div class="product-new">New</div>
-                        <div class="product-details">
-                          <a href="single.html"
-                            ><i class="fa fa-eye fa-1x"></i
-                          ></a>
-                        </div>
-                      </div>
-                      <div class="text-center rounded-bottom p-4">
-                        <a href="shop.html" class="d-block mb-2">DDR5 Memory</a>
-                        <a href="single.html" class="d-block h4"
-                          >Kingston FURY <br />
-                          32GB DDR5-6000</a
-                        >
-                        <del class="me-2 fs-5">680 RON</del>
-                        <span class="text-primary fs-5">579 RON</span>
-                      </div>
-                    </div>
-                    <div
-                      class="product-item-add border border-top-0 rounded-bottom text-center p-4 pt-0"
-                    >
-                      <a
-                        href="cart.html"
-                        class="btn btn-primary border-secondary rounded-pill py-2 px-4 mb-4"
-                        ><i class="fas fa-shopping-cart me-2"></i>Add To Cart</a
-                      >
-                      <div
-                        class="d-flex justify-content-between align-items-center"
-                      >
-                        <div class="d-flex">
-                          <i class="fas fa-star text-primary"></i>
-                          <i class="fas fa-star text-primary"></i>
-                          <i class="fas fa-star text-primary"></i>
-                          <i class="fas fa-star text-primary"></i>
-                          <i class="fas fa-star"></i>
-                        </div>
-                        <div class="d-flex">
-                          <a
-                            href="#"
-                            class="text-primary d-flex align-items-center justify-content-center me-3"
-                            ><span class="rounded-circle btn-sm-square border"
-                              ><i class="fas fa-random"></i></span
-                          ></a>
-                          <a
-                            href="#"
-                            class="text-primary d-flex align-items-center justify-content-center me-0"
-                            ><span class="rounded-circle btn-sm-square border"
-                              ><i class="fas fa-heart"></i></span
-                          ></a>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div id="tab-3" class="tab-pane fade show p-0">
-              <div class="row g-4">
-                <div class="col-md-6 col-lg-4 col-xl-3">
-                  <div
-                    class="product-item rounded wow fadeInUp"
-                    data-wow-delay="0.1s"
-                  >
-                    <div class="product-item-inner border rounded">
-                      <div class="product-item-inner-item">
-                        <img
-                          src="img/product-9.png"
-                          class="img-fluid w-100 rounded-top"
-                          alt="OverClock Apex"
-                        />
-                        <div class="product-details">
-                          <a href="single.html"
-                            ><i class="fa fa-eye fa-1x"></i
-                          ></a>
-                        </div>
-                      </div>
-                      <div class="text-center rounded-bottom p-4">
-                        <a href="shop.html" class="d-block mb-2"
-                          >Custom Gaming PC</a
-                        >
-                        <a href="single.html" class="d-block h4"
-                          >OverClock Apex <br />
-                          R7 + RTX 4080 Super</a
-                        >
-                        <del class="me-2 fs-5">11,490 RON</del>
-                        <span class="text-primary fs-5">10,790 RON</span>
-                      </div>
-                    </div>
-                    <div
-                      class="product-item-add border border-top-0 rounded-bottom text-center p-4 pt-0"
-                    >
-                      <a
-                        href="cart.html"
-                        class="btn btn-primary border-secondary rounded-pill py-2 px-4 mb-4"
-                        ><i class="fas fa-shopping-cart me-2"></i>Add To Cart</a
-                      >
-                      <div
-                        class="d-flex justify-content-between align-items-center"
-                      >
-                        <div class="d-flex">
-                          <i class="fas fa-star text-primary"></i>
-                          <i class="fas fa-star text-primary"></i>
-                          <i class="fas fa-star text-primary"></i>
-                          <i class="fas fa-star text-primary"></i>
-                          <i class="fas fa-star text-primary"></i>
-                        </div>
-                        <div class="d-flex">
-                          <a
-                            href="#"
-                            class="text-primary d-flex align-items-center justify-content-center me-3"
-                            ><span class="rounded-circle btn-sm-square border"
-                              ><i class="fas fa-random"></i></span
-                          ></a>
-                          <a
-                            href="#"
-                            class="text-primary d-flex align-items-center justify-content-center me-0"
-                            ><span class="rounded-circle btn-sm-square border"
-                              ><i class="fas fa-heart"></i></span
-                          ></a>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <div class="col-md-6 col-lg-4 col-xl-3">
-                  <div
-                    class="product-item rounded wow fadeInUp"
-                    data-wow-delay="0.3s"
-                  >
-                    <div class="product-item-inner border rounded">
-                      <div class="product-item-inner-item">
-                        <img
-                          src="img/product-10.png"
-                          class="img-fluid w-100 rounded-top"
-                          alt="NZXT Kraken 360"
-                        />
-                        <div class="product-details">
-                          <a href="single.html"
-                            ><i class="fa fa-eye fa-1x"></i
-                          ></a>
-                        </div>
-                      </div>
-                      <div class="text-center rounded-bottom p-4">
-                        <a href="shop.html" class="d-block mb-2"
-                          >Liquid Cooling</a
-                        >
-                        <a href="single.html" class="d-block h4"
-                          >NZXT Kraken 360 <br />
-                          AIO RGB Cooler</a
-                        >
-                        <del class="me-2 fs-5">1,050 RON</del>
-                        <span class="text-primary fs-5">929 RON</span>
-                      </div>
-                    </div>
-                    <div
-                      class="product-item-add border border-top-0 rounded-bottom text-center p-4 pt-0"
-                    >
-                      <a
-                        href="cart.html"
-                        class="btn btn-primary border-secondary rounded-pill py-2 px-4 mb-4"
-                        ><i class="fas fa-shopping-cart me-2"></i>Add To Cart</a
-                      >
-                      <div
-                        class="d-flex justify-content-between align-items-center"
-                      >
-                        <div class="d-flex">
-                          <i class="fas fa-star text-primary"></i>
-                          <i class="fas fa-star text-primary"></i>
-                          <i class="fas fa-star text-primary"></i>
-                          <i class="fas fa-star text-primary"></i>
-                          <i class="fas fa-star"></i>
-                        </div>
-                        <div class="d-flex">
-                          <a
-                            href="#"
-                            class="text-primary d-flex align-items-center justify-content-center me-3"
-                            ><span class="rounded-circle btn-sm-square border"
-                              ><i class="fas fa-random"></i></span
-                          ></a>
-                          <a
-                            href="#"
-                            class="text-primary d-flex align-items-center justify-content-center me-0"
-                            ><span class="rounded-circle btn-sm-square border"
-                              ><i class="fas fa-heart"></i></span
-                          ></a>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <div class="col-md-6 col-lg-4 col-xl-3">
-                  <div
-                    class="product-item rounded wow fadeInUp"
-                    data-wow-delay="0.5s"
-                  >
-                    <div class="product-item-inner border rounded">
-                      <div class="product-item-inner-item">
-                        <img
-                          src="img/product-11.png"
-                          class="img-fluid w-100 rounded-top"
-                          alt="be quiet Pure Base 500DX"
-                        />
-                        <div class="product-details">
-                          <a href="single.html"
-                            ><i class="fa fa-eye fa-1x"></i
-                          ></a>
-                        </div>
-                      </div>
-                      <div class="text-center rounded-bottom p-4">
-                        <a href="shop.html" class="d-block mb-2"
-                          >Airflow Case</a
-                        >
-                        <a href="single.html" class="d-block h4"
-                          >be quiet! Pure Base <br />
-                          500DX ATX Mid-Tower</a
-                        >
-                        <del class="me-2 fs-5">590 RON</del>
-                        <span class="text-primary fs-5">519 RON</span>
-                      </div>
-                    </div>
-                    <div
-                      class="product-item-add border border-top-0 rounded-bottom text-center p-4 pt-0"
-                    >
-                      <a
-                        href="cart.html"
-                        class="btn btn-primary border-secondary rounded-pill py-2 px-4 mb-4"
-                        ><i class="fas fa-shopping-cart me-2"></i>Add To Cart</a
-                      >
-                      <div
-                        class="d-flex justify-content-between align-items-center"
-                      >
-                        <div class="d-flex">
-                          <i class="fas fa-star text-primary"></i>
-                          <i class="fas fa-star text-primary"></i>
-                          <i class="fas fa-star text-primary"></i>
-                          <i class="fas fa-star text-primary"></i>
-                          <i class="fas fa-star"></i>
-                        </div>
-                        <div class="d-flex">
-                          <a
-                            href="#"
-                            class="text-primary d-flex align-items-center justify-content-center me-3"
-                            ><span class="rounded-circle btn-sm-square border"
-                              ><i class="fas fa-random"></i></span
-                          ></a>
-                          <a
-                            href="#"
-                            class="text-primary d-flex align-items-center justify-content-center me-0"
-                            ><span class="rounded-circle btn-sm-square border"
-                              ><i class="fas fa-heart"></i></span
-                          ></a>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <div class="col-md-6 col-lg-4 col-xl-3">
-                  <div
-                    class="product-item rounded wow fadeInUp"
-                    data-wow-delay="0.7s"
-                  >
-                    <div class="product-item-inner border rounded">
-                      <div class="product-item-inner-item">
-                        <img
-                          src="img/product-12.png"
-                          class="img-fluid w-100 rounded-top"
-                          alt="OverClock Studio Workstation"
-                        />
-                        <div class="product-details">
-                          <a href="single.html"
-                            ><i class="fa fa-eye fa-1x"></i
-                          ></a>
-                        </div>
-                      </div>
-                      <div class="text-center rounded-bottom p-4">
-                        <a href="shop.html" class="d-block mb-2"
-                          >Creator Workstation</a
-                        >
-                        <a href="single.html" class="d-block h4"
-                          >OverClock Studio <br />
-                          Ultra 7 + 64GB DDR5</a
-                        >
-                        <del class="me-2 fs-5">9,890 RON</del>
-                        <span class="text-primary fs-5">9,290 RON</span>
-                      </div>
-                    </div>
-                    <div
-                      class="product-item-add border border-top-0 rounded-bottom text-center p-4 pt-0"
-                    >
-                      <a
-                        href="cart.html"
-                        class="btn btn-primary border-secondary rounded-pill py-2 px-4 mb-4"
-                        ><i class="fas fa-shopping-cart me-2"></i>Add To Cart</a
-                      >
-                      <div
-                        class="d-flex justify-content-between align-items-center"
-                      >
-                        <div class="d-flex">
-                          <i class="fas fa-star text-primary"></i>
-                          <i class="fas fa-star text-primary"></i>
-                          <i class="fas fa-star text-primary"></i>
-                          <i class="fas fa-star text-primary"></i>
-                          <i class="fas fa-star text-primary"></i>
-                        </div>
-                        <div class="d-flex">
-                          <a
-                            href="#"
-                            class="text-primary d-flex align-items-center justify-content-center me-3"
-                            ><span class="rounded-circle btn-sm-square border"
-                              ><i class="fas fa-random"></i></span
-                          ></a>
-                          <a
-                            href="#"
-                            class="text-primary d-flex align-items-center justify-content-center me-0"
-                            ><span class="rounded-circle btn-sm-square border"
-                              ><i class="fas fa-heart"></i></span
-                          ></a>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div id="tab-4" class="tab-pane fade show p-0">
-              <div class="row g-4">
-                <div class="col-md-6 col-lg-4 col-xl-3">
-                  <div
-                    class="product-item rounded wow fadeInUp"
-                    data-wow-delay="0.1s"
-                  >
-                    <div class="product-item-inner border rounded">
-                      <div class="product-item-inner-item">
-                        <img
-                          src="img/product-14.png"
-                          class="img-fluid w-100 rounded-top"
-                          alt="AMD Ryzen 7 7800X3D"
-                        />
-                        <div class="product-details">
-                          <a href="single.html"
-                            ><i class="fa fa-eye fa-1x"></i
-                          ></a>
-                        </div>
-                      </div>
-                      <div class="text-center rounded-bottom p-4">
-                        <a href="shop.html" class="d-block mb-2">Processor</a>
-                        <a href="single.html" class="d-block h4"
-                          >AMD Ryzen 7 <br />
-                          7800X3D 8-Core</a
-                        >
-                        <del class="me-2 fs-5">2,190 RON</del>
-                        <span class="text-primary fs-5">1,949 RON</span>
-                      </div>
-                    </div>
-                    <div
-                      class="product-item-add border border-top-0 rounded-bottom text-center p-4 pt-0"
-                    >
-                      <a
-                        href="cart.html"
-                        class="btn btn-primary border-secondary rounded-pill py-2 px-4 mb-4"
-                        ><i class="fas fa-shopping-cart me-2"></i>Add To Cart</a
-                      >
-                      <div
-                        class="d-flex justify-content-between align-items-center"
-                      >
-                        <div class="d-flex">
-                          <i class="fas fa-star text-primary"></i>
-                          <i class="fas fa-star text-primary"></i>
-                          <i class="fas fa-star text-primary"></i>
-                          <i class="fas fa-star text-primary"></i>
-                          <i class="fas fa-star text-primary"></i>
-                        </div>
-                        <div class="d-flex">
-                          <a
-                            href="#"
-                            class="text-primary d-flex align-items-center justify-content-center me-3"
-                            ><span class="rounded-circle btn-sm-square border"
-                              ><i class="fas fa-random"></i></span
-                          ></a>
-                          <a
-                            href="#"
-                            class="text-primary d-flex align-items-center justify-content-center me-0"
-                            ><span class="rounded-circle btn-sm-square border"
-                              ><i class="fas fa-heart"></i></span
-                          ></a>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <div class="col-md-6 col-lg-4 col-xl-3">
-                  <div
-                    class="product-item rounded wow fadeInUp"
-                    data-wow-delay="0.3s"
-                  >
-                    <div class="product-item-inner border rounded">
-                      <div class="product-item-inner-item">
-                        <img
-                          src="img/product-15.png"
-                          class="img-fluid w-100 rounded-top"
-                          alt="Samsung 990 PRO"
-                        />
-                        <div class="product-details">
-                          <a href="single.html"
-                            ><i class="fa fa-eye fa-1x"></i
-                          ></a>
-                        </div>
-                      </div>
-                      <div class="text-center rounded-bottom p-4">
-                        <a href="shop.html" class="d-block mb-2"
-                          >NVMe Storage</a
-                        >
-                        <a href="single.html" class="d-block h4"
-                          >Samsung 990 PRO <br />
-                          2TB PCIe 4.0</a
-                        >
-                        <del class="me-2 fs-5">890 RON</del>
-                        <span class="text-primary fs-5">769 RON</span>
-                      </div>
-                    </div>
-                    <div
-                      class="product-item-add border border-top-0 rounded-bottom text-center p-4 pt-0"
-                    >
-                      <a
-                        href="cart.html"
-                        class="btn btn-primary border-secondary rounded-pill py-2 px-4 mb-4"
-                        ><i class="fas fa-shopping-cart me-2"></i>Add To Cart</a
-                      >
-                      <div
-                        class="d-flex justify-content-between align-items-center"
-                      >
-                        <div class="d-flex">
-                          <i class="fas fa-star text-primary"></i>
-                          <i class="fas fa-star text-primary"></i>
-                          <i class="fas fa-star text-primary"></i>
-                          <i class="fas fa-star text-primary"></i>
-                          <i class="fas fa-star text-primary"></i>
-                        </div>
-                        <div class="d-flex">
-                          <a
-                            href="#"
-                            class="text-primary d-flex align-items-center justify-content-center me-3"
-                            ><span class="rounded-circle btn-sm-square border"
-                              ><i class="fas fa-random"></i></span
-                          ></a>
-                          <a
-                            href="#"
-                            class="text-primary d-flex align-items-center justify-content-center me-0"
-                            ><span class="rounded-circle btn-sm-square border"
-                              ><i class="fas fa-heart"></i></span
-                          ></a>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <div class="col-md-6 col-lg-4 col-xl-3">
-                  <div
-                    class="product-item rounded wow fadeInUp"
-                    data-wow-delay="0.5s"
-                  >
-                    <div class="product-item-inner border rounded">
-                      <div class="product-item-inner-item">
-                        <img
-                          src="img/product-17.png"
-                          class="img-fluid w-100 rounded-top"
-                          alt="RTX 4070 Super"
-                        />
-                        <div class="product-details">
-                          <a href="single.html"
-                            ><i class="fa fa-eye fa-1x"></i
-                          ></a>
-                        </div>
-                      </div>
-                      <div class="text-center rounded-bottom p-4">
-                        <a href="shop.html" class="d-block mb-2"
-                          >Graphics Card</a
-                        >
-                        <a href="single.html" class="d-block h4"
-                          >NVIDIA GeForce <br />
-                          RTX 4070 Super 12GB</a
-                        >
-                        <del class="me-2 fs-5">3,499 RON</del>
-                        <span class="text-primary fs-5">3,199 RON</span>
-                      </div>
-                    </div>
-                    <div
-                      class="product-item-add border border-top-0 rounded-bottom text-center p-4 pt-0"
-                    >
-                      <a
-                        href="cart.html"
-                        class="btn btn-primary border-secondary rounded-pill py-2 px-4 mb-4"
-                        ><i class="fas fa-shopping-cart me-2"></i>Add To Cart</a
-                      >
-                      <div
-                        class="d-flex justify-content-between align-items-center"
-                      >
-                        <div class="d-flex">
-                          <i class="fas fa-star text-primary"></i>
-                          <i class="fas fa-star text-primary"></i>
-                          <i class="fas fa-star text-primary"></i>
-                          <i class="fas fa-star text-primary"></i>
-                          <i class="fas fa-star"></i>
-                        </div>
-                        <div class="d-flex">
-                          <a
-                            href="#"
-                            class="text-primary d-flex align-items-center justify-content-center me-3"
-                            ><span class="rounded-circle btn-sm-square border"
-                              ><i class="fas fa-random"></i></span
-                          ></a>
-                          <a
-                            href="#"
-                            class="text-primary d-flex align-items-center justify-content-center me-0"
-                            ><span class="rounded-circle btn-sm-square border"
-                              ><i class="fas fa-heart"></i></span
-                          ></a>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <div class="col-md-6 col-lg-4 col-xl-3">
-                  <div
-                    class="product-item rounded wow fadeInUp"
-                    data-wow-delay="0.7s"
-                  >
-                    <div class="product-item-inner border rounded">
-                      <div class="product-item-inner-item">
-                        <img
-                          src="img/product-16.png"
-                          class="img-fluid w-100 rounded-top"
-                          alt="Corsair RM850e"
-                        />
-                        <div class="product-details">
-                          <a href="single.html"
-                            ><i class="fa fa-eye fa-1x"></i
-                          ></a>
-                        </div>
-                      </div>
-                      <div class="text-center rounded-bottom p-4">
-                        <a href="shop.html" class="d-block mb-2"
-                          >Power Supply</a
-                        >
-                        <a href="single.html" class="d-block h4"
-                          >Corsair RM850e <br />
-                          850W ATX 3.0 Gold</a
-                        >
-                        <del class="me-2 fs-5">690 RON</del>
-                        <span class="text-primary fs-5">619 RON</span>
-                      </div>
-                    </div>
-                    <div
-                      class="product-item-add border border-top-0 rounded-bottom text-center p-4 pt-0"
-                    >
-                      <a
-                        href="cart.html"
-                        class="btn btn-primary border-secondary rounded-pill py-2 px-4 mb-4"
-                        ><i class="fas fa-shopping-cart me-2"></i>Add To Cart</a
-                      >
-                      <div
-                        class="d-flex justify-content-between align-items-center"
-                      >
-                        <div class="d-flex">
-                          <i class="fas fa-star text-primary"></i>
-                          <i class="fas fa-star text-primary"></i>
-                          <i class="fas fa-star text-primary"></i>
-                          <i class="fas fa-star text-primary"></i>
-                          <i class="fas fa-star"></i>
-                        </div>
-                        <div class="d-flex">
-                          <a
-                            href="#"
-                            class="text-primary d-flex align-items-center justify-content-center me-3"
-                            ><span class="rounded-circle btn-sm-square border"
-                              ><i class="fas fa-random"></i></span
-                          ></a>
-                          <a
-                            href="#"
-                            class="text-primary d-flex align-items-center justify-content-center me-0"
-                            ><span class="rounded-circle btn-sm-square border"
-                              ><i class="fas fa-heart"></i></span
-                          ></a>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
+
+          <div id="catalog-status" class="mb-3 d-none"></div>
+
+          <div id="products-grid" class="row g-4">
+            <div class="col-12 text-center py-5">
+              <div class="spinner-border text-secondary" role="status"></div>
+              <p class="text-muted mt-3 mb-0">
+                Loading hardware catalog from OverClock Store API...
+              </p>
             </div>
           </div>
         </div>
@@ -1731,8 +437,8 @@
       <div class="container">
         <div class="row g-4">
           <div class="col-lg-6 wow fadeInLeft" data-wow-delay="0.1s">
-            <a href="single.html">
-              <div class="bg-primary rounded position-relative">
+            <a href="#ai-configurator">
+              <div class="bg-primary rounded position-relative overflow-hidden">
                 <img
                   src="img/product-banner.jpg"
                   class="img-fluid w-100 rounded"
@@ -1740,17 +446,17 @@
                 />
                 <div
                   class="position-absolute top-0 start-0 w-100 h-100 d-flex flex-column justify-content-center rounded p-4"
-                  style="background: rgba(255, 255, 255, 0.5)"
+                  style="background: rgba(23, 26, 36, 0.72)"
                 >
-                  <h3 class="display-5 text-primary">
+                  <h3 class="display-5 text-white">
                     OverClock AI <br />
-                    <span>PC Configurator</span>
+                    <span class="text-secondary">PC Configurator</span>
                   </h3>
-                  <p class="fs-4 text-muted">
+                  <p class="fs-4 text-light">
                     Instant compatibility check in under 5s
                   </p>
                   <a
-                    href="single.html"
+                    href="#ai-configurator"
                     class="btn btn-primary rounded-pill align-self-start py-2 px-4"
                     >Start Build</a
                   >
@@ -1760,7 +466,9 @@
           </div>
           <div class="col-lg-6 wow fadeInRight" data-wow-delay="0.2s">
             <a href="shop.html">
-              <div class="text-center bg-primary rounded position-relative">
+              <div
+                class="text-center bg-primary rounded position-relative overflow-hidden"
+              >
                 <img
                   src="img/product-banner-2.jpg"
                   class="img-fluid w-100"
@@ -1768,7 +476,7 @@
                 />
                 <div
                   class="position-absolute top-0 start-0 w-100 h-100 d-flex flex-column justify-content-center rounded p-4"
-                  style="background: rgba(242, 139, 0, 0.5)"
+                  style="background: rgba(27, 78, 162, 0.68)"
                 >
                   <h2 class="display-2 text-secondary">UPGRADE</h2>
                   <h4 class="display-5 text-white mb-4">
@@ -1788,6 +496,81 @@
     </div>
     <!-- Product Banner End -->
 
+    <!-- AI PC Configurator Start -->
+    <div id="ai-configurator" class="container-fluid py-5">
+      <div class="container py-4">
+        <div class="bg-light border rounded p-4 p-lg-5">
+          <div class="row g-4 align-items-center mb-4">
+            <div class="col-lg-7">
+              <h4 class="text-secondary text-uppercase fw-bold mb-2">
+                <i class="fas fa-microchip me-2"></i>Logica AI Compatibility Engine
+              </h4>
+              <h2 class="display-6 mb-2">Smart PC Configurator</h2>
+              <p class="text-muted mb-0">
+                Select your budget, workload, and socket platform to generate a
+                verified 7-part build directly from our SQL Server inventory.
+              </p>
+            </div>
+            <div class="col-lg-5 text-lg-end">
+              <span class="badge bg-primary px-3 py-2 rounded-pill fs-6">
+                98%+ Socket &amp; RAM Match
+              </span>
+            </div>
+          </div>
+
+          <form id="ai-config-form" class="row g-3 align-items-end mb-4">
+            <div class="col-md-4">
+              <label for="cfg-budget" class="form-label fw-semibold"
+                >Budget (RON)</label
+              >
+              <input
+                id="cfg-budget"
+                type="number"
+                class="form-control"
+                min="2500"
+                max="60000"
+                step="250"
+                value="7500"
+                required
+              />
+            </div>
+            <div class="col-md-3">
+              <label for="cfg-use-case" class="form-label fw-semibold"
+                >Workload</label
+              >
+              <select id="cfg-use-case" class="form-select">
+                <option value="gaming">Gaming (GPU Priority)</option>
+                <option value="workstation">Workstation (CPU/RAM Priority)</option>
+              </select>
+            </div>
+            <div class="col-md-3">
+              <label for="cfg-socket" class="form-label fw-semibold"
+                >Platform Socket</label
+              >
+              <select id="cfg-socket" class="form-select">
+                <option value="AM5">AMD AM5 (DDR5)</option>
+                <option value="AM4">AMD AM4 (DDR4)</option>
+                <option value="LGA1700">Intel LGA1700 (DDR5)</option>
+                <option value="LGA1851">Intel LGA1851 (DDR5)</option>
+              </select>
+            </div>
+            <div class="col-md-2">
+              <button
+                id="cfg-submit-btn"
+                type="submit"
+                class="btn btn-primary w-100 py-2 rounded-pill"
+              >
+                <i class="fas fa-bolt me-1"></i>Build PC
+              </button>
+            </div>
+          </form>
+
+          <div id="ai-config-result"></div>
+        </div>
+      </div>
+    </div>
+    <!-- AI PC Configurator End -->
+
     <!-- Product List Start -->
     <div class="container-fluid products productList overflow-hidden">
       <div class="container products-mini py-5">
@@ -1803,770 +586,10 @@
           </h1>
         </div>
         <div
+          id="product-list-carousel"
           class="productList-carousel owl-carousel pt-4 wow fadeInUp"
           data-wow-delay="0.3s"
-        >
-          <div class="productImg-carousel owl-carousel productList-item">
-            <div class="productImg-item products-mini-item border">
-              <div class="row g-0">
-                <div class="col-5">
-                  <div class="products-mini-img border-end h-100">
-                    <img
-                      src="img/product-4.png"
-                      class="img-fluid w-100 h-100"
-                      alt="AMD Ryzen 7"
-                    />
-                    <div class="products-mini-icon rounded-circle bg-primary">
-                      <a href="single.html"
-                        ><i class="fa fa-eye fa-1x text-white"></i
-                      ></a>
-                    </div>
-                  </div>
-                </div>
-                <div class="col-7">
-                  <div class="products-mini-content p-3">
-                    <a href="shop.html" class="d-block mb-2">Processor</a>
-                    <a href="single.html" class="d-block h4"
-                      >AMD Ryzen 7 <br />
-                      7800X3D</a
-                    >
-                    <del class="me-2 fs-5">2,190 RON</del>
-                    <span class="text-primary fs-5">1,949 RON</span>
-                  </div>
-                </div>
-              </div>
-              <div class="products-mini-add border p-3">
-                <a
-                  href="cart.html"
-                  class="btn btn-primary border-secondary rounded-pill py-2 px-4"
-                  ><i class="fas fa-shopping-cart me-2"></i>Add To Cart</a
-                >
-                <div class="d-flex">
-                  <a
-                    href="#"
-                    class="text-primary d-flex align-items-center justify-content-center me-3"
-                    ><span class="rounded-circle btn-sm-square border"
-                      ><i class="fas fa-random"></i></span
-                  ></a>
-                  <a
-                    href="#"
-                    class="text-primary d-flex align-items-center justify-content-center me-0"
-                    ><span class="rounded-circle btn-sm-square border"
-                      ><i class="fas fa-heart"></i></span
-                  ></a>
-                </div>
-              </div>
-            </div>
-            <div class="productImg-item products-mini-item border">
-              <div class="row g-0">
-                <div class="col-5">
-                  <div class="products-mini-img border-end h-100">
-                    <img
-                      src="img/product-5.png"
-                      class="img-fluid w-100 h-100"
-                      alt="ASUS ROG Strix"
-                    />
-                    <div class="products-mini-icon rounded-circle bg-primary">
-                      <a href="single.html"
-                        ><i class="fa fa-eye fa-1x text-white"></i
-                      ></a>
-                    </div>
-                  </div>
-                </div>
-                <div class="col-7">
-                  <div class="products-mini-content p-3">
-                    <a href="shop.html" class="d-block mb-2">Motherboard</a>
-                    <a href="single.html" class="d-block h4"
-                      >ASUS ROG Strix <br />
-                      B650E-F WiFi</a
-                    >
-                    <del class="me-2 fs-5">1,450 RON</del>
-                    <span class="text-primary fs-5">1,299 RON</span>
-                  </div>
-                </div>
-              </div>
-              <div class="products-mini-add border p-3">
-                <a
-                  href="cart.html"
-                  class="btn btn-primary border-secondary rounded-pill py-2 px-4"
-                  ><i class="fas fa-shopping-cart me-2"></i>Add To Cart</a
-                >
-                <div class="d-flex">
-                  <a
-                    href="#"
-                    class="text-primary d-flex align-items-center justify-content-center me-3"
-                    ><span class="rounded-circle btn-sm-square border"
-                      ><i class="fas fa-random"></i></span
-                  ></a>
-                  <a
-                    href="#"
-                    class="text-primary d-flex align-items-center justify-content-center me-0"
-                    ><span class="rounded-circle btn-sm-square border"
-                      ><i class="fas fa-heart"></i></span
-                  ></a>
-                </div>
-              </div>
-            </div>
-            <div class="productImg-item products-mini-item border">
-              <div class="row g-0">
-                <div class="col-5">
-                  <div class="products-mini-img border-end h-100">
-                    <img
-                      src="img/product-6.png"
-                      class="img-fluid w-100 h-100"
-                      alt="Kingston FURY"
-                    />
-                    <div class="products-mini-icon rounded-circle bg-primary">
-                      <a href="single.html"
-                        ><i class="fa fa-eye fa-1x text-white"></i
-                      ></a>
-                    </div>
-                  </div>
-                </div>
-                <div class="col-7">
-                  <div class="products-mini-content p-3">
-                    <a href="shop.html" class="d-block mb-2">DDR5 Memory</a>
-                    <a href="single.html" class="d-block h4"
-                      >Kingston FURY <br />
-                      32GB DDR5-6000</a
-                    >
-                    <del class="me-2 fs-5">680 RON</del>
-                    <span class="text-primary fs-5">579 RON</span>
-                  </div>
-                </div>
-              </div>
-              <div class="products-mini-add border p-3">
-                <a
-                  href="cart.html"
-                  class="btn btn-primary border-secondary rounded-pill py-2 px-4"
-                  ><i class="fas fa-shopping-cart me-2"></i>Add To Cart</a
-                >
-                <div class="d-flex">
-                  <a
-                    href="#"
-                    class="text-primary d-flex align-items-center justify-content-center me-3"
-                    ><span class="rounded-circle btn-sm-square border"
-                      ><i class="fas fa-random"></i></span
-                  ></a>
-                  <a
-                    href="#"
-                    class="text-primary d-flex align-items-center justify-content-center me-0"
-                    ><span class="rounded-circle btn-sm-square border"
-                      ><i class="fas fa-heart"></i></span
-                  ></a>
-                </div>
-              </div>
-            </div>
-            <div class="productImg-item products-mini-item border">
-              <div class="row g-0">
-                <div class="col-5">
-                  <div class="products-mini-img border-end h-100">
-                    <img
-                      src="img/product-7.png"
-                      class="img-fluid w-100 h-100"
-                      alt="Samsung 990 PRO"
-                    />
-                    <div class="products-mini-icon rounded-circle bg-primary">
-                      <a href="single.html"
-                        ><i class="fa fa-eye fa-1x text-white"></i
-                      ></a>
-                    </div>
-                  </div>
-                </div>
-                <div class="col-7">
-                  <div class="products-mini-content p-3">
-                    <a href="shop.html" class="d-block mb-2">NVMe Storage</a>
-                    <a href="single.html" class="d-block h4"
-                      >Samsung 990 PRO <br />
-                      2TB PCIe 4.0</a
-                    >
-                    <del class="me-2 fs-5">890 RON</del>
-                    <span class="text-primary fs-5">769 RON</span>
-                  </div>
-                </div>
-              </div>
-              <div class="products-mini-add border p-3">
-                <a
-                  href="cart.html"
-                  class="btn btn-primary border-secondary rounded-pill py-2 px-4"
-                  ><i class="fas fa-shopping-cart me-2"></i>Add To Cart</a
-                >
-                <div class="d-flex">
-                  <a
-                    href="#"
-                    class="text-primary d-flex align-items-center justify-content-center me-3"
-                    ><span class="rounded-circle btn-sm-square border"
-                      ><i class="fas fa-random"></i></span
-                  ></a>
-                  <a
-                    href="#"
-                    class="text-primary d-flex align-items-center justify-content-center me-0"
-                    ><span class="rounded-circle btn-sm-square border"
-                      ><i class="fas fa-heart"></i></span
-                  ></a>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="productImg-carousel owl-carousel productList-item">
-            <div class="productImg-item products-mini-item border">
-              <div class="row g-0">
-                <div class="col-5">
-                  <div class="products-mini-img border-end h-100">
-                    <img
-                      src="img/product-8.png"
-                      class="img-fluid w-100 h-100"
-                      alt="Corsair RM850e"
-                    />
-                    <div class="products-mini-icon rounded-circle bg-primary">
-                      <a href="single.html"
-                        ><i class="fa fa-eye fa-1x text-white"></i
-                      ></a>
-                    </div>
-                  </div>
-                </div>
-                <div class="col-7">
-                  <div class="products-mini-content p-3">
-                    <a href="shop.html" class="d-block mb-2">Power Supply</a>
-                    <a href="single.html" class="d-block h4"
-                      >Corsair RM850e <br />
-                      850W ATX 3.0</a
-                    >
-                    <del class="me-2 fs-5">690 RON</del>
-                    <span class="text-primary fs-5">619 RON</span>
-                  </div>
-                </div>
-              </div>
-              <div class="products-mini-add border p-3">
-                <a
-                  href="cart.html"
-                  class="btn btn-primary border-secondary rounded-pill py-2 px-4"
-                  ><i class="fas fa-shopping-cart me-2"></i>Add To Cart</a
-                >
-                <div class="d-flex">
-                  <a
-                    href="#"
-                    class="text-primary d-flex align-items-center justify-content-center me-3"
-                    ><span class="rounded-circle btn-sm-square border"
-                      ><i class="fas fa-random"></i></span
-                  ></a>
-                  <a
-                    href="#"
-                    class="text-primary d-flex align-items-center justify-content-center me-0"
-                    ><span class="rounded-circle btn-sm-square border"
-                      ><i class="fas fa-heart"></i></span
-                  ></a>
-                </div>
-              </div>
-            </div>
-            <div class="productImg-item products-mini-item border">
-              <div class="row g-0">
-                <div class="col-5">
-                  <div class="products-mini-img border-end h-100">
-                    <img
-                      src="img/product-9.png"
-                      class="img-fluid w-100 h-100"
-                      alt="OverClock Apex"
-                    />
-                    <div class="products-mini-icon rounded-circle bg-primary">
-                      <a href="single.html"
-                        ><i class="fa fa-eye fa-1x text-white"></i
-                      ></a>
-                    </div>
-                  </div>
-                </div>
-                <div class="col-7">
-                  <div class="products-mini-content p-3">
-                    <a href="shop.html" class="d-block mb-2">Custom PC</a>
-                    <a href="single.html" class="d-block h4"
-                      >OverClock Apex <br />
-                      RTX 4080 Super</a
-                    >
-                    <del class="me-2 fs-5">11,490 RON</del>
-                    <span class="text-primary fs-5">10,790 RON</span>
-                  </div>
-                </div>
-              </div>
-              <div class="products-mini-add border p-3">
-                <a
-                  href="cart.html"
-                  class="btn btn-primary border-secondary rounded-pill py-2 px-4"
-                  ><i class="fas fa-shopping-cart me-2"></i>Add To Cart</a
-                >
-                <div class="d-flex">
-                  <a
-                    href="#"
-                    class="text-primary d-flex align-items-center justify-content-center me-3"
-                    ><span class="rounded-circle btn-sm-square border"
-                      ><i class="fas fa-random"></i></span
-                  ></a>
-                  <a
-                    href="#"
-                    class="text-primary d-flex align-items-center justify-content-center me-0"
-                    ><span class="rounded-circle btn-sm-square border"
-                      ><i class="fas fa-heart"></i></span
-                  ></a>
-                </div>
-              </div>
-            </div>
-            <div class="productImg-item products-mini-item border">
-              <div class="row g-0">
-                <div class="col-5">
-                  <div class="products-mini-img border-end h-100">
-                    <img
-                      src="img/product-10.png"
-                      class="img-fluid w-100 h-100"
-                      alt="NZXT Kraken 360"
-                    />
-                    <div class="products-mini-icon rounded-circle bg-primary">
-                      <a href="single.html"
-                        ><i class="fa fa-eye fa-1x text-white"></i
-                      ></a>
-                    </div>
-                  </div>
-                </div>
-                <div class="col-7">
-                  <div class="products-mini-content p-3">
-                    <a href="shop.html" class="d-block mb-2">AIO Cooler</a>
-                    <a href="single.html" class="d-block h4"
-                      >NZXT Kraken 360 <br />
-                      Liquid Cooler</a
-                    >
-                    <del class="me-2 fs-5">1,050 RON</del>
-                    <span class="text-primary fs-5">929 RON</span>
-                  </div>
-                </div>
-              </div>
-              <div class="products-mini-add border p-3">
-                <a
-                  href="cart.html"
-                  class="btn btn-primary border-secondary rounded-pill py-2 px-4"
-                  ><i class="fas fa-shopping-cart me-2"></i>Add To Cart</a
-                >
-                <div class="d-flex">
-                  <a
-                    href="#"
-                    class="text-primary d-flex align-items-center justify-content-center me-3"
-                    ><span class="rounded-circle btn-sm-square border"
-                      ><i class="fas fa-random"></i></span
-                  ></a>
-                  <a
-                    href="#"
-                    class="text-primary d-flex align-items-center justify-content-center me-0"
-                    ><span class="rounded-circle btn-sm-square border"
-                      ><i class="fas fa-heart"></i></span
-                  ></a>
-                </div>
-              </div>
-            </div>
-            <div class="productImg-item products-mini-item border">
-              <div class="row g-0">
-                <div class="col-5">
-                  <div class="products-mini-img border-end h-100">
-                    <img
-                      src="img/product-11.png"
-                      class="img-fluid w-100 h-100"
-                      alt="be quiet 500DX"
-                    />
-                    <div class="products-mini-icon rounded-circle bg-primary">
-                      <a href="single.html"
-                        ><i class="fa fa-eye fa-1x text-white"></i
-                      ></a>
-                    </div>
-                  </div>
-                </div>
-                <div class="col-7">
-                  <div class="products-mini-content p-3">
-                    <a href="shop.html" class="d-block mb-2">PC Case</a>
-                    <a href="single.html" class="d-block h4"
-                      >be quiet! Pure Base <br />
-                      500DX Airflow</a
-                    >
-                    <del class="me-2 fs-5">590 RON</del>
-                    <span class="text-primary fs-5">519 RON</span>
-                  </div>
-                </div>
-              </div>
-              <div class="products-mini-add border p-3">
-                <a
-                  href="cart.html"
-                  class="btn btn-primary border-secondary rounded-pill py-2 px-4"
-                  ><i class="fas fa-shopping-cart me-2"></i>Add To Cart</a
-                >
-                <div class="d-flex">
-                  <a
-                    href="#"
-                    class="text-primary d-flex align-items-center justify-content-center me-3"
-                    ><span class="rounded-circle btn-sm-square border"
-                      ><i class="fas fa-random"></i></span
-                  ></a>
-                  <a
-                    href="#"
-                    class="text-primary d-flex align-items-center justify-content-center me-0"
-                    ><span class="rounded-circle btn-sm-square border"
-                      ><i class="fas fa-heart"></i></span
-                  ></a>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="productImg-carousel owl-carousel productList-item">
-            <div class="productImg-item products-mini-item border">
-              <div class="row g-0">
-                <div class="col-5">
-                  <div class="products-mini-img border-end h-100">
-                    <img
-                      src="img/product-12.png"
-                      class="img-fluid w-100 h-100"
-                      alt="OverClock Studio"
-                    />
-                    <div class="products-mini-icon rounded-circle bg-primary">
-                      <a href="single.html"
-                        ><i class="fa fa-eye fa-1x text-white"></i
-                      ></a>
-                    </div>
-                  </div>
-                </div>
-                <div class="col-7">
-                  <div class="products-mini-content p-3">
-                    <a href="shop.html" class="d-block mb-2">Workstation</a>
-                    <a href="single.html" class="d-block h4"
-                      >OverClock Studio <br />
-                      Ultra 7 + 64GB</a
-                    >
-                    <del class="me-2 fs-5">9,890 RON</del>
-                    <span class="text-primary fs-5">9,290 RON</span>
-                  </div>
-                </div>
-              </div>
-              <div class="products-mini-add border p-3">
-                <a
-                  href="cart.html"
-                  class="btn btn-primary border-secondary rounded-pill py-2 px-4"
-                  ><i class="fas fa-shopping-cart me-2"></i>Add To Cart</a
-                >
-                <div class="d-flex">
-                  <a
-                    href="#"
-                    class="text-primary d-flex align-items-center justify-content-center me-3"
-                    ><span class="rounded-circle btn-sm-square border"
-                      ><i class="fas fa-random"></i></span
-                  ></a>
-                  <a
-                    href="#"
-                    class="text-primary d-flex align-items-center justify-content-center me-0"
-                    ><span class="rounded-circle btn-sm-square border"
-                      ><i class="fas fa-heart"></i></span
-                  ></a>
-                </div>
-              </div>
-            </div>
-            <div class="productImg-item products-mini-item border">
-              <div class="row g-0">
-                <div class="col-5">
-                  <div class="products-mini-img border-end h-100">
-                    <img
-                      src="img/product-13.png"
-                      class="img-fluid w-100 h-100"
-                      alt="MSI MAG X870"
-                    />
-                    <div class="products-mini-icon rounded-circle bg-primary">
-                      <a href="single.html"
-                        ><i class="fa fa-eye fa-1x text-white"></i
-                      ></a>
-                    </div>
-                  </div>
-                </div>
-                <div class="col-7">
-                  <div class="products-mini-content p-3">
-                    <a href="shop.html" class="d-block mb-2">Motherboard</a>
-                    <a href="single.html" class="d-block h4"
-                      >MSI MAG X870 <br />
-                      Tomahawk WiFi</a
-                    >
-                    <del class="me-2 fs-5">1,690 RON</del>
-                    <span class="text-primary fs-5">1,549 RON</span>
-                  </div>
-                </div>
-              </div>
-              <div class="products-mini-add border p-3">
-                <a
-                  href="cart.html"
-                  class="btn btn-primary border-secondary rounded-pill py-2 px-4"
-                  ><i class="fas fa-shopping-cart me-2"></i>Add To Cart</a
-                >
-                <div class="d-flex">
-                  <a
-                    href="#"
-                    class="text-primary d-flex align-items-center justify-content-center me-3"
-                    ><span class="rounded-circle btn-sm-square border"
-                      ><i class="fas fa-random"></i></span
-                  ></a>
-                  <a
-                    href="#"
-                    class="text-primary d-flex align-items-center justify-content-center me-0"
-                    ><span class="rounded-circle btn-sm-square border"
-                      ><i class="fas fa-heart"></i></span
-                  ></a>
-                </div>
-              </div>
-            </div>
-            <div class="productImg-item products-mini-item border">
-              <div class="row g-0">
-                <div class="col-5">
-                  <div class="products-mini-img border-end h-100">
-                    <img
-                      src="img/product-14.png"
-                      class="img-fluid w-100 h-100"
-                      alt="Intel Core Ultra 7"
-                    />
-                    <div class="products-mini-icon rounded-circle bg-primary">
-                      <a href="single.html"
-                        ><i class="fa fa-eye fa-1x text-white"></i
-                      ></a>
-                    </div>
-                  </div>
-                </div>
-                <div class="col-7">
-                  <div class="products-mini-content p-3">
-                    <a href="shop.html" class="d-block mb-2">Processor</a>
-                    <a href="single.html" class="d-block h4"
-                      >Intel Core Ultra 7 <br />
-                      265K CPU</a
-                    >
-                    <del class="me-2 fs-5">2,250 RON</del>
-                    <span class="text-primary fs-5">2,049 RON</span>
-                  </div>
-                </div>
-              </div>
-              <div class="products-mini-add border p-3">
-                <a
-                  href="cart.html"
-                  class="btn btn-primary border-secondary rounded-pill py-2 px-4"
-                  ><i class="fas fa-shopping-cart me-2"></i>Add To Cart</a
-                >
-                <div class="d-flex">
-                  <a
-                    href="#"
-                    class="text-primary d-flex align-items-center justify-content-center me-3"
-                    ><span class="rounded-circle btn-sm-square border"
-                      ><i class="fas fa-random"></i></span
-                  ></a>
-                  <a
-                    href="#"
-                    class="text-primary d-flex align-items-center justify-content-center me-0"
-                    ><span class="rounded-circle btn-sm-square border"
-                      ><i class="fas fa-heart"></i></span
-                  ></a>
-                </div>
-              </div>
-            </div>
-            <div class="productImg-item products-mini-item border">
-              <div class="row g-0">
-                <div class="col-5">
-                  <div class="products-mini-img border-end h-100">
-                    <img
-                      src="img/product-15.png"
-                      class="img-fluid w-100 h-100"
-                      alt="RTX 4070 Super"
-                    />
-                    <div class="products-mini-icon rounded-circle bg-primary">
-                      <a href="single.html"
-                        ><i class="fa fa-eye fa-1x text-white"></i
-                      ></a>
-                    </div>
-                  </div>
-                </div>
-                <div class="col-7">
-                  <div class="products-mini-content p-3">
-                    <a href="shop.html" class="d-block mb-2">Graphics Card</a>
-                    <a href="single.html" class="d-block h4"
-                      >NVIDIA GeForce <br />
-                      RTX 4070 Super</a
-                    >
-                    <del class="me-2 fs-5">3,499 RON</del>
-                    <span class="text-primary fs-5">3,199 RON</span>
-                  </div>
-                </div>
-              </div>
-              <div class="products-mini-add border p-3">
-                <a
-                  href="cart.html"
-                  class="btn btn-primary border-secondary rounded-pill py-2 px-4"
-                  ><i class="fas fa-shopping-cart me-2"></i>Add To Cart</a
-                >
-                <div class="d-flex">
-                  <a
-                    href="#"
-                    class="text-primary d-flex align-items-center justify-content-center me-3"
-                    ><span class="rounded-circle btn-sm-square border"
-                      ><i class="fas fa-random"></i></span
-                  ></a>
-                  <a
-                    href="#"
-                    class="text-primary d-flex align-items-center justify-content-center me-0"
-                    ><span class="rounded-circle btn-sm-square border"
-                      ><i class="fas fa-heart"></i></span
-                  ></a>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="productImg-carousel owl-carousel productList-item">
-            <div class="productImg-item products-mini-item border">
-              <div class="row g-0">
-                <div class="col-5">
-                  <div class="products-mini-img border-end h-100">
-                    <img
-                      src="img/product-16.png"
-                      class="img-fluid w-100 h-100"
-                      alt="Thermal Diagnostics"
-                    />
-                    <div class="products-mini-icon rounded-circle bg-primary">
-                      <a href="contact.html"
-                        ><i class="fa fa-eye fa-1x text-white"></i
-                      ></a>
-                    </div>
-                  </div>
-                </div>
-                <div class="col-7">
-                  <div class="products-mini-content p-3">
-                    <a href="contact.html" class="d-block mb-2">IT Service</a>
-                    <a href="contact.html" class="d-block h4"
-                      >Full PC Diagnostics <br />
-                      &amp; Repaste</a
-                    >
-                    <del class="me-2 fs-5">250 RON</del>
-                    <span class="text-primary fs-5">199 RON</span>
-                  </div>
-                </div>
-              </div>
-              <div class="products-mini-add border p-3">
-                <a
-                  href="contact.html"
-                  class="btn btn-primary border-secondary rounded-pill py-2 px-4"
-                  ><i class="fas fa-tools me-2"></i>Book Service</a
-                >
-                <div class="d-flex">
-                  <a
-                    href="#"
-                    class="text-primary d-flex align-items-center justify-content-center me-3"
-                    ><span class="rounded-circle btn-sm-square border"
-                      ><i class="fas fa-random"></i></span
-                  ></a>
-                  <a
-                    href="#"
-                    class="text-primary d-flex align-items-center justify-content-center me-0"
-                    ><span class="rounded-circle btn-sm-square border"
-                      ><i class="fas fa-heart"></i></span
-                  ></a>
-                </div>
-              </div>
-            </div>
-            <div class="productImg-item products-mini-item border">
-              <div class="row g-0">
-                <div class="col-5">
-                  <div class="products-mini-img border-end h-100">
-                    <img
-                      src="img/product-17.png"
-                      class="img-fluid w-100 h-100"
-                      alt="Custom Assembly"
-                    />
-                    <div class="products-mini-icon rounded-circle bg-primary">
-                      <a href="single.html"
-                        ><i class="fa fa-eye fa-1x text-white"></i
-                      ></a>
-                    </div>
-                  </div>
-                </div>
-                <div class="col-7">
-                  <div class="products-mini-content p-3">
-                    <a href="single.html" class="d-block mb-2">Build Service</a>
-                    <a href="single.html" class="d-block h4"
-                      >Pro PC Assembly <br />
-                      &amp; BIOS Tuning</a
-                    >
-                    <del class="me-2 fs-5">350 RON</del>
-                    <span class="text-primary fs-5">279 RON</span>
-                  </div>
-                </div>
-              </div>
-              <div class="products-mini-add border p-3">
-                <a
-                  href="cart.html"
-                  class="btn btn-primary border-secondary rounded-pill py-2 px-4"
-                  ><i class="fas fa-shopping-cart me-2"></i>Add To Cart</a
-                >
-                <div class="d-flex">
-                  <a
-                    href="#"
-                    class="text-primary d-flex align-items-center justify-content-center me-3"
-                    ><span class="rounded-circle btn-sm-square border"
-                      ><i class="fas fa-random"></i></span
-                  ></a>
-                  <a
-                    href="#"
-                    class="text-primary d-flex align-items-center justify-content-center me-0"
-                    ><span class="rounded-circle btn-sm-square border"
-                      ><i class="fas fa-heart"></i></span
-                  ></a>
-                </div>
-              </div>
-            </div>
-            <div class="productImg-item products-mini-item border">
-              <div class="row g-0">
-                <div class="col-5">
-                  <div class="products-mini-img border-end h-100">
-                    <img
-                      src="img/product-3.png"
-                      class="img-fluid w-100 h-100"
-                      alt="OverClock Forge"
-                    />
-                    <div class="products-mini-icon rounded-circle bg-primary">
-                      <a href="single.html"
-                        ><i class="fa fa-eye fa-1x text-white"></i
-                      ></a>
-                    </div>
-                  </div>
-                </div>
-                <div class="col-7">
-                  <div class="products-mini-content p-3">
-                    <a href="shop.html" class="d-block mb-2"
-                      >Custom Gaming PC</a
-                    >
-                    <a href="single.html" class="d-block h4"
-                      >OverClock Forge <br />
-                      RTX 4070 Ti</a
-                    >
-                    <del class="me-2 fs-5">8,490 RON</del>
-                    <span class="text-primary fs-5">8,040 RON</span>
-                  </div>
-                </div>
-              </div>
-              <div class="products-mini-add border p-3">
-                <a
-                  href="cart.html"
-                  class="btn btn-primary border-secondary rounded-pill py-2 px-4"
-                  ><i class="fas fa-shopping-cart me-2"></i>Add To Cart</a
-                >
-                <div class="d-flex">
-                  <a
-                    href="#"
-                    class="text-primary d-flex align-items-center justify-content-center me-3"
-                    ><span class="rounded-circle btn-sm-square border"
-                      ><i class="fas fa-random"></i></span
-                  ></a>
-                  <a
-                    href="#"
-                    class="text-primary d-flex align-items-center justify-content-center me-0"
-                    ><span class="rounded-circle btn-sm-square border"
-                      ><i class="fas fa-heart"></i></span
-                  ></a>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
+        ></div>
       </div>
     </div>
     <!-- Product List End -->
@@ -2586,343 +609,15 @@
             gamers, content creators, and local studios.
           </p>
         </div>
-        <div class="row g-4">
-          <div
-            class="col-md-6 col-lg-6 col-xl-4 wow fadeInUp"
-            data-wow-delay="0.1s"
-          >
-            <div class="products-mini-item border">
-              <div class="row g-0">
-                <div class="col-5">
-                  <div class="products-mini-img border-end h-100">
-                    <img
-                      src="img/product-3.png"
-                      class="img-fluid w-100 h-100"
-                      alt="RTX 4070 Super"
-                    />
-                    <div class="products-mini-icon rounded-circle bg-primary">
-                      <a href="single.html"
-                        ><i class="fa fa-eye fa-1x text-white"></i
-                      ></a>
-                    </div>
-                  </div>
-                </div>
-                <div class="col-7">
-                  <div class="products-mini-content p-3">
-                    <a href="shop.html" class="d-block mb-2">Graphics Card</a>
-                    <a href="single.html" class="d-block h4"
-                      >NVIDIA GeForce <br />
-                      RTX 4070 Super</a
-                    >
-                    <del class="me-2 fs-5">3,499 RON</del>
-                    <span class="text-primary fs-5">3,199 RON</span>
-                  </div>
-                </div>
-              </div>
-              <div class="products-mini-add border p-3">
-                <a
-                  href="cart.html"
-                  class="btn btn-primary border-secondary rounded-pill py-2 px-4"
-                  ><i class="fas fa-shopping-cart me-2"></i>Add To Cart</a
-                >
-                <div class="d-flex">
-                  <a
-                    href="#"
-                    class="text-primary d-flex align-items-center justify-content-center me-3"
-                    ><span class="rounded-circle btn-sm-square border"
-                      ><i class="fas fa-random"></i></span
-                  ></a>
-                  <a
-                    href="#"
-                    class="text-primary d-flex align-items-center justify-content-center me-0"
-                    ><span class="rounded-circle btn-sm-square border"
-                      ><i class="fas fa-heart"></i></span
-                  ></a>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div
-            class="col-md-6 col-lg-6 col-xl-4 wow fadeInUp"
-            data-wow-delay="0.3s"
-          >
-            <div class="products-mini-item border">
-              <div class="row g-0">
-                <div class="col-5">
-                  <div class="products-mini-img border-end h-100">
-                    <img
-                      src="img/product-4.png"
-                      class="img-fluid w-100 h-100"
-                      alt="AMD Ryzen 7 7800X3D"
-                    />
-                    <div class="products-mini-icon rounded-circle bg-primary">
-                      <a href="single.html"
-                        ><i class="fa fa-eye fa-1x text-white"></i
-                      ></a>
-                    </div>
-                  </div>
-                </div>
-                <div class="col-7">
-                  <div class="products-mini-content p-3">
-                    <a href="shop.html" class="d-block mb-2">Processor</a>
-                    <a href="single.html" class="d-block h4"
-                      >AMD Ryzen 7 <br />
-                      7800X3D 8-Core</a
-                    >
-                    <del class="me-2 fs-5">2,190 RON</del>
-                    <span class="text-primary fs-5">1,949 RON</span>
-                  </div>
-                </div>
-              </div>
-              <div class="products-mini-add border p-3">
-                <a
-                  href="cart.html"
-                  class="btn btn-primary border-secondary rounded-pill py-2 px-4"
-                  ><i class="fas fa-shopping-cart me-2"></i>Add To Cart</a
-                >
-                <div class="d-flex">
-                  <a
-                    href="#"
-                    class="text-primary d-flex align-items-center justify-content-center me-3"
-                    ><span class="rounded-circle btn-sm-square border"
-                      ><i class="fas fa-random"></i></span
-                  ></a>
-                  <a
-                    href="#"
-                    class="text-primary d-flex align-items-center justify-content-center me-0"
-                    ><span class="rounded-circle btn-sm-square border"
-                      ><i class="fas fa-heart"></i></span
-                  ></a>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div
-            class="col-md-6 col-lg-6 col-xl-4 wow fadeInUp"
-            data-wow-delay="0.5s"
-          >
-            <div class="products-mini-item border">
-              <div class="row g-0">
-                <div class="col-5">
-                  <div class="products-mini-img border-end h-100">
-                    <img
-                      src="img/product-5.png"
-                      class="img-fluid w-100 h-100"
-                      alt="ASUS ROG Strix"
-                    />
-                    <div class="products-mini-icon rounded-circle bg-primary">
-                      <a href="single.html"
-                        ><i class="fa fa-eye fa-1x text-white"></i
-                      ></a>
-                    </div>
-                  </div>
-                </div>
-                <div class="col-7">
-                  <div class="products-mini-content p-3">
-                    <a href="shop.html" class="d-block mb-2">Motherboard</a>
-                    <a href="single.html" class="d-block h4"
-                      >ASUS ROG Strix <br />
-                      B650E-F WiFi</a
-                    >
-                    <del class="me-2 fs-5">1,450 RON</del>
-                    <span class="text-primary fs-5">1,299 RON</span>
-                  </div>
-                </div>
-              </div>
-              <div class="products-mini-add border p-3">
-                <a
-                  href="cart.html"
-                  class="btn btn-primary border-secondary rounded-pill py-2 px-4"
-                  ><i class="fas fa-shopping-cart me-2"></i>Add To Cart</a
-                >
-                <div class="d-flex">
-                  <a
-                    href="#"
-                    class="text-primary d-flex align-items-center justify-content-center me-3"
-                    ><span class="rounded-circle btn-sm-square border"
-                      ><i class="fas fa-random"></i></span
-                  ></a>
-                  <a
-                    href="#"
-                    class="text-primary d-flex align-items-center justify-content-center me-0"
-                    ><span class="rounded-circle btn-sm-square border"
-                      ><i class="fas fa-heart"></i></span
-                  ></a>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div
-            class="col-md-6 col-lg-6 col-xl-4 wow fadeInUp"
-            data-wow-delay="0.1s"
-          >
-            <div class="products-mini-item border">
-              <div class="row g-0">
-                <div class="col-5">
-                  <div class="products-mini-img border-end h-100">
-                    <img
-                      src="img/product-6.png"
-                      class="img-fluid w-100 h-100"
-                      alt="Kingston FURY"
-                    />
-                    <div class="products-mini-icon rounded-circle bg-primary">
-                      <a href="single.html"
-                        ><i class="fa fa-eye fa-1x text-white"></i
-                      ></a>
-                    </div>
-                  </div>
-                </div>
-                <div class="col-7">
-                  <div class="products-mini-content p-3">
-                    <a href="shop.html" class="d-block mb-2">DDR5 Memory</a>
-                    <a href="single.html" class="d-block h4"
-                      >Kingston FURY <br />
-                      32GB DDR5-6000</a
-                    >
-                    <del class="me-2 fs-5">680 RON</del>
-                    <span class="text-primary fs-5">579 RON</span>
-                  </div>
-                </div>
-              </div>
-              <div class="products-mini-add border p-3">
-                <a
-                  href="cart.html"
-                  class="btn btn-primary border-secondary rounded-pill py-2 px-4"
-                  ><i class="fas fa-shopping-cart me-2"></i>Add To Cart</a
-                >
-                <div class="d-flex">
-                  <a
-                    href="#"
-                    class="text-primary d-flex align-items-center justify-content-center me-3"
-                    ><span class="rounded-circle btn-sm-square border"
-                      ><i class="fas fa-random"></i></span
-                  ></a>
-                  <a
-                    href="#"
-                    class="text-primary d-flex align-items-center justify-content-center me-0"
-                    ><span class="rounded-circle btn-sm-square border"
-                      ><i class="fas fa-heart"></i></span
-                  ></a>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div
-            class="col-md-6 col-lg-6 col-xl-4 wow fadeInUp"
-            data-wow-delay="0.3s"
-          >
-            <div class="products-mini-item border">
-              <div class="row g-0">
-                <div class="col-5">
-                  <div class="products-mini-img border-end h-100">
-                    <img
-                      src="img/product-7.png"
-                      class="img-fluid w-100 h-100"
-                      alt="Samsung 990 PRO"
-                    />
-                    <div class="products-mini-icon rounded-circle bg-primary">
-                      <a href="single.html"
-                        ><i class="fa fa-eye fa-1x text-white"></i
-                      ></a>
-                    </div>
-                  </div>
-                </div>
-                <div class="col-7">
-                  <div class="products-mini-content p-3">
-                    <a href="shop.html" class="d-block mb-2">NVMe Storage</a>
-                    <a href="single.html" class="d-block h4"
-                      >Samsung 990 PRO <br />
-                      2TB PCIe 4.0</a
-                    >
-                    <del class="me-2 fs-5">890 RON</del>
-                    <span class="text-primary fs-5">769 RON</span>
-                  </div>
-                </div>
-              </div>
-              <div class="products-mini-add border p-3">
-                <a
-                  href="cart.html"
-                  class="btn btn-primary border-secondary rounded-pill py-2 px-4"
-                  ><i class="fas fa-shopping-cart me-2"></i>Add To Cart</a
-                >
-                <div class="d-flex">
-                  <a
-                    href="#"
-                    class="text-primary d-flex align-items-center justify-content-center me-3"
-                    ><span class="rounded-circle btn-sm-square border"
-                      ><i class="fas fa-random"></i></span
-                  ></a>
-                  <a
-                    href="#"
-                    class="text-primary d-flex align-items-center justify-content-center me-0"
-                    ><span class="rounded-circle btn-sm-square border"
-                      ><i class="fas fa-heart"></i></span
-                  ></a>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div
-            class="col-md-6 col-lg-6 col-xl-4 wow fadeInUp"
-            data-wow-delay="0.5s"
-          >
-            <div class="products-mini-item border">
-              <div class="row g-0">
-                <div class="col-5">
-                  <div class="products-mini-img border-end h-100">
-                    <img
-                      src="img/product-11.png"
-                      class="img-fluid w-100 h-100"
-                      alt="OverClock Apex"
-                    />
-                    <div class="products-mini-icon rounded-circle bg-primary">
-                      <a href="single.html"
-                        ><i class="fa fa-eye fa-1x text-white"></i
-                      ></a>
-                    </div>
-                  </div>
-                </div>
-                <div class="col-7">
-                  <div class="products-mini-content p-3">
-                    <a href="shop.html" class="d-block mb-2"
-                      >Custom Gaming PC</a
-                    >
-                    <a href="single.html" class="d-block h4"
-                      >OverClock Apex <br />
-                      R7 + RTX 4080 Super</a
-                    >
-                    <del class="me-2 fs-5">11,490 RON</del>
-                    <span class="text-primary fs-5">10,790 RON</span>
-                  </div>
-                </div>
-              </div>
-              <div class="products-mini-add border p-3">
-                <a
-                  href="cart.html"
-                  class="btn btn-primary border-secondary rounded-pill py-2 px-4"
-                  ><i class="fas fa-shopping-cart me-2"></i>Add To Cart</a
-                >
-                <div class="d-flex">
-                  <a
-                    href="#"
-                    class="text-primary d-flex align-items-center justify-content-center me-3"
-                    ><span class="rounded-circle btn-sm-square border"
-                      ><i class="fas fa-random"></i></span
-                  ></a>
-                  <a
-                    href="#"
-                    class="text-primary d-flex align-items-center justify-content-center me-0"
-                    ><span class="rounded-circle btn-sm-square border"
-                      ><i class="fas fa-heart"></i></span
-                  ></a>
-                </div>
-              </div>
-            </div>
+        <div id="bestsellers-grid" class="row g-4">
+          <div class="col-12 text-center py-4">
+            <div class="spinner-border text-secondary" role="status"></div>
           </div>
         </div>
       </div>
     </div>
     <!-- Bestseller Products End -->
+
     <div id="footer-placeholder"></div>
 
     <!-- Back to Top -->
@@ -2935,55 +630,10 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
     <script src="lib/wow/wow.min.js"></script>
     <script src="lib/owlcarousel/owl.carousel.min.js"></script>
-    <script src="pieces.js"></script>
-
-    <!-- Template Javascript -->
-    <script>
-      async function loadCatalog(categorySlug = "") {
-        const endpoint = categorySlug
-          ? `http://127.0.0.1:8000/api/products?category=${encodeURIComponent(categorySlug)}&limit=8`
-          : `http://127.0.0.1:8000/api/products?limit=8`;
-
-        const res = await fetch(endpoint);
-        if (!res.ok) return;
-        const products = await res.json();
-
-        const grid = document.getElementById("products-grid");
-        if (!grid) return;
-
-        grid.innerHTML = products
-          .map(
-            (p) => `
-        <div class="col-md-6 col-lg-4 col-xl-3">
-            <div class="product-item rounded">
-                <div class="product-item-inner border rounded">
-                    <div class="product-item-inner-item">
-                        <img src="${p.image_url}" class="img-fluid w-100 rounded-top" alt="${p.name}">
-                        <div class="product-details">
-                            <a href="single.html?id=${p.product_id}"><i class="fa fa-eye fa-1x"></i></a>
-                        </div>
-                    </div>
-                    <div class="text-center rounded-bottom p-4">
-                        <a href="shop.html?category=${p.category_slug}" class="d-block mb-2">${p.category_name}</a>
-                        <a href="single.html?id=${p.product_id}" class="d-block h5 text-truncate" title="${p.name}">${p.name}</a>
-                        <del class="me-2 fs-6">${p.old_price_ron.toLocaleString("ro-RO")} RON</del>
-                        <span class="text-primary fs-5 fw-bold">${p.price_ron.toLocaleString("ro-RO")} RON</span>
-                    </div>
-                </div>
-                <div class="product-item-add border border-top-0 rounded-bottom text-center p-4 pt-0">
-                    <button type="button" onclick="addToCart(${p.product_id})" class="btn btn-primary border-secondary rounded-pill py-2 px-4 mb-2">
-                        <i class="fas fa-shopping-cart me-2"></i>Add To Cart
-                    </button>
-                </div>
-            </div>
-        </div>
-    `,
-          )
-          .join("");
-      }
-
-      document.addEventListener("DOMContentLoaded", () => loadCatalog());
-    </script>
+    <script src="js/pieces.js"></script>
     <script src="js/main.js"></script>
+
+    <!-- OverClock Store API Integration (Logica_AI.py) -->
+    <script src="js/logica_ai.js"></script>
   </body>
 </html>

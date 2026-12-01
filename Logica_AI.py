@@ -1,10 +1,12 @@
 import logging
+from pathlib import Path
 from typing import Final, Literal
 from urllib.parse import quote_plus
 
 import pyodbc
 from fastapi import FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 from sqlalchemy import create_engine, text
 from sqlalchemy.engine import Engine
@@ -83,6 +85,52 @@ class BuildResponse(BaseModel):
     components: list[BuildComponent]
 
 
+CATEGORY_IMAGES: Final[dict[str, str]] = {
+    "video_card": "img/categories/gpu.svg",
+    "cpu": "img/categories/cpu.svg",
+    "motherboard": "img/categories/motherboard.svg",
+    "memory": "img/categories/ram.svg",
+    "internal_hard_drive": "img/categories/ssd.svg",
+    "external_hard_drive": "img/categories/ssd.svg",
+    "optical_drive": "img/categories/ssd.svg",
+    "power_supply": "img/categories/psu.svg",
+    "ups": "img/categories/ups.svg",
+    "cpu_cooler": "img/categories/cooler.svg",
+    "case_fan": "img/categories/cooler.svg",
+    "fan_controller": "img/categories/cooler.svg",
+    "thermal_paste": "img/categories/cooler.svg",
+    "cases": "img/categories/case.svg",
+    "case_accessory": "img/categories/case.svg",
+    "monitor": "img/categories/monitor.svg",
+    "os": "img/categories/monitor.svg",
+    "keyboard": "img/categories/keyboard.svg",
+    "mouse": "img/categories/mouse.svg",
+    "headphones": "img/categories/headphones.svg",
+    "speakers": "img/categories/headphones.svg",
+    "webcam": "img/categories/headphones.svg",
+    "sound_card": "img/categories/headphones.svg",
+    "wired_network_card": "img/categories/network.svg",
+    "wireless_network_card": "img/categories/network.svg",
+}
+
+
+def resolve_product_image(slug: str, db_image: str | None) -> str:
+    img = (db_image or "").strip()
+    is_placeholder = not img or img.startswith("img/product-")
+    if not is_placeholder:
+        return img
+    return CATEGORY_IMAGES.get(slug, "img/categories/case.svg")
+
+
+def map_product_row(row: object) -> ProductOut:
+    data = dict(row)
+    data["image_url"] = resolve_product_image(
+        str(data.get("category_slug", "")),
+        str(data.get("image_url", "")),
+    )
+    return ProductOut(**data)
+
+
 @app.get("/api/categories")
 def list_categories() -> list[dict[str, object]]:
     query = text("""
@@ -95,17 +143,40 @@ def list_categories() -> list[dict[str, object]]:
     """)
     with engine.connect() as conn:
         rows = conn.execute(query).mappings().all()
-    return [dict(r) for r in rows]
+    results = []
+    for r in rows:
+        item = dict(r)
+        item["default_image"] = resolve_product_image(
+            str(item.get("slug", "")),
+            str(item.get("default_image", "")),
+        )
+        results.append(item)
+    return results
+
+
+SORT_CLAUSES: Final[dict[str, str]] = {
+    "price_desc": "p.price_ron DESC, p.product_id ASC",
+    "price_asc": "p.price_ron ASC, p.product_id ASC",
+    "newest": "p.product_id DESC",
+    "popular": "(p.product_id % 11) ASC, p.price_ron DESC, p.product_id ASC",
+}
+
+
+@app.get("/api/health")
+def health_check() -> dict[str, str]:
+    return {"status": "ok"}
 
 
 @app.get("/api/products", response_model=list[ProductOut])
 def list_products(
     category: str | None = Query(default=None),
     search: str | None = Query(default=None, min_length=2),
+    sort: Literal["price_desc", "price_asc", "newest", "popular"] = Query(default="price_desc"),
+    offset: int = Query(default=0, ge=0, le=5000),
     limit: int = Query(default=8, ge=1, le=60),
 ) -> list[ProductOut]:
     clauses = ["p.is_active = 1"]
-    params: dict[str, object] = {"limit": limit}
+    params: dict[str, object] = {"offset": offset, "limit": limit}
 
     if category:
         clauses.append("c.slug = :category")
@@ -114,8 +185,9 @@ def list_products(
         clauses.append("p.name LIKE :search")
         params["search"] = f"%{search.strip()}%"
 
+    order_clause = SORT_CLAUSES[sort]
     query = text(f"""
-        SELECT TOP (:limit)
+        SELECT
             p.product_id,
             p.name,
             c.slug AS category_slug,
@@ -127,16 +199,45 @@ def list_products(
         FROM dbo.products p
         INNER JOIN dbo.categories c ON p.category_id = c.category_id
         WHERE {" AND ".join(clauses)}
-        ORDER BY p.price_ron DESC
+        ORDER BY {order_clause}
+        OFFSET :offset ROWS FETCH NEXT :limit ROWS ONLY
     """)
 
     try:
         with engine.connect() as conn:
             rows = conn.execute(query, params).mappings().all()
-        return [ProductOut(**dict(r)) for r in rows]
+        return [map_product_row(r) for r in rows]
     except SQLAlchemyError as err:
         logger.error("Eroare interogare produse: %s", err)
         raise HTTPException(status_code=500, detail="Eroare la citirea produselor.") from err
+
+
+@app.get("/api/products/{product_id}", response_model=ProductOut)
+def get_product(product_id: int) -> ProductOut:
+    query = text("""
+        SELECT
+            p.product_id,
+            p.name,
+            c.slug AS category_slug,
+            c.display_name AS category_name,
+            CAST(p.price_ron AS FLOAT) AS price_ron,
+            CAST(ROUND(p.price_ron * 1.12, 2) AS FLOAT) AS old_price_ron,
+            p.stock_qty,
+            p.image_url
+        FROM dbo.products p
+        INNER JOIN dbo.categories c ON p.category_id = c.category_id
+        WHERE p.is_active = 1 AND p.product_id = :pid
+    """)
+    try:
+        with engine.connect() as conn:
+            row = conn.execute(query, {"pid": product_id}).mappings().first()
+    except SQLAlchemyError as err:
+        logger.error("Eroare citire produs %s: %s", product_id, err)
+        raise HTTPException(status_code=500, detail="Eroare la citirea produsului.") from err
+
+    if not row:
+        raise HTTPException(status_code=404, detail="Produsul nu a fost găsit.")
+    return map_product_row(row)
 
 
 @app.post("/api/configure-pc", response_model=BuildResponse)
@@ -252,16 +353,16 @@ def configure_pc(payload: BuildRequest) -> BuildResponse:
 
     selected: list[BuildComponent] = []
     candidates = [
-        ("Processor", cpu_row, cpu_row["meta"] if cpu_row else ""),
-        ("Motherboard", mb_row, f"{socket_code} | {mb_row['ff_code']}" if mb_row else ""),
-        ("Graphics Card", gpu_row, gpu_row["meta"] if gpu_row else ""),
-        ("Memory (RAM)", ram_row, ram_row["meta"] if ram_row else ""),
-        ("Storage", ssd_row, ssd_row["meta"] if ssd_row else ""),
-        ("Power Supply", psu_row, psu_row["meta"] if psu_row else ""),
-        ("PC Case", case_row, case_row["meta"] if case_row else ""),
+        ("Processor", "cpu", cpu_row, cpu_row["meta"] if cpu_row else ""),
+        ("Motherboard", "motherboard", mb_row, f"{socket_code} | {mb_row['ff_code']}" if mb_row else ""),
+        ("Graphics Card", "video_card", gpu_row, gpu_row["meta"] if gpu_row else ""),
+        ("Memory (RAM)", "memory", ram_row, ram_row["meta"] if ram_row else ""),
+        ("Storage", "internal_hard_drive", ssd_row, ssd_row["meta"] if ssd_row else ""),
+        ("Power Supply", "power_supply", psu_row, psu_row["meta"] if psu_row else ""),
+        ("PC Case", "cases", case_row, case_row["meta"] if case_row else ""),
     ]
 
-    for role, row, meta_text in candidates:
+    for role, slug, row, meta_text in candidates:
         if row:
             selected.append(
                 BuildComponent(
@@ -269,7 +370,7 @@ def configure_pc(payload: BuildRequest) -> BuildResponse:
                     product_id=row["product_id"],
                     name=row["name"],
                     price_ron=row["price_ron"],
-                    image_url=row["image_url"],
+                    image_url=resolve_product_image(slug, row["image_url"]),
                     meta=meta_text,
                 )
             )
@@ -281,3 +382,7 @@ def configure_pc(payload: BuildRequest) -> BuildResponse:
         remaining_budget_ron=round(payload.budget_ron - total, 2),
         components=selected,
     )
+
+
+STATIC_DIR: Final[Path] = Path(__file__).resolve().parent
+app.mount("/", StaticFiles(directory=STATIC_DIR, html=True), name="frontend")

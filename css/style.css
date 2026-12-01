@@ -754,6 +754,47 @@ html body .nav-bar #allCat {
   border-top: none;
 }
 
+.product .product-item .product-item-inner .product-item-inner-item {
+  position: relative;
+  overflow: hidden;
+  border-top-left-radius: 0.75rem;
+  border-top-right-radius: 0.75rem;
+  background: var(--oc-bg-deep);
+}
+
+.product .product-item .product-item-inner .product-item-inner-item img {
+  height: 220px;
+  object-fit: contain;
+  padding: 12px;
+  transition: transform 0.35s ease;
+}
+
+.product .product-item:hover .product-item-inner .product-item-inner-item img {
+  transform: scale(1.05);
+}
+
+.product
+  .product-item
+  .product-item-inner
+  .product-item-inner-item
+  .product-details {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: 0.3s ease;
+}
+
+.product
+  .product-item:hover
+  .product-item-inner
+  .product-item-inner-item
+  .product-details {
+  opacity: 1;
+}
+
 .product
   .product-item
   .product-item-inner
