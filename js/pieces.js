@@ -25,7 +25,61 @@ document.addEventListener("DOMContentLoaded", () => {
       // ignore storage errors
     }
   };
+  function initNavbarDropdowns() {
+    const navContainer = document.getElementById("navbar-placeholder");
+    if (!navContainer) return;
 
+    const toggles = navContainer.querySelectorAll('[data-bs-toggle="dropdown"], .dropdown-toggle');
+    toggles.forEach((toggle) => {
+      if (toggle.dataset.ddBound === "1") return;
+      toggle.dataset.ddBound = "1";
+
+      const parentDropdown = toggle.closest(".dropdown");
+      const menu = parentDropdown ? parentDropdown.querySelector(".dropdown-menu") : null;
+      if (!parentDropdown || !menu) return;
+
+      const instance =
+        window.bootstrap && window.bootstrap.Dropdown
+          ? window.bootstrap.Dropdown.getOrCreateInstance(toggle)
+          : null;
+
+      let closeTimer = null;
+
+      const openMenu = () => {
+        clearTimeout(closeTimer);
+        if (instance) instance.show();
+        menu.classList.add("show");
+        menu.style.visibility = "visible";
+        menu.style.opacity = "1";
+        menu.style.transform = "rotateX(0deg)";
+        menu.style.pointerEvents = "auto";
+      };
+
+      const scheduleClose = () => {
+        clearTimeout(closeTimer);
+        closeTimer = setTimeout(() => {
+          if (instance) instance.hide();
+          menu.classList.remove("show");
+          menu.style.visibility = "";
+          menu.style.opacity = "";
+          menu.style.transform = "";
+        }, 220);
+      };
+
+      parentDropdown.addEventListener("mouseenter", () => {
+        if (window.innerWidth >= 992) openMenu();
+      });
+      parentDropdown.addEventListener("mouseleave", () => {
+        if (window.innerWidth >= 992) scheduleClose();
+      });
+      menu.addEventListener("mouseenter", () => {
+        if (window.innerWidth >= 992) openMenu();
+      });
+      menu.addEventListener("mouseleave", () => {
+        if (window.innerWidth >= 992) scheduleClose();
+      });
+    });
+  }
   const loadFragment = (placeholderId, filePath, callback) => {
     const container = document.getElementById(placeholderId);
     if (!container) return;
@@ -52,6 +106,7 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     });
     syncNavbarCartTotal(navContainer);
+    initNavbarDropdowns();
   });
 
   loadFragment("footer-placeholder", "footer.html");

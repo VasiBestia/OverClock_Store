@@ -514,46 +514,14 @@ const API_BASE =
         const navContainer = document.getElementById("navbar-placeholder");
         if (!navContainer) return;
 
-        let observer = null;
-        const hookSearch = () => {
-          const searchInput = navContainer.querySelector('input[type="text"]');
-          const searchBtn = navContainer.querySelector("button.btn-primary");
-          if (!searchInput) return;
-
-          if (observer) {
+        updateNavbarCartTotal();
+        const observer = new MutationObserver(() => {
+          if (navContainer.querySelector('a[href="cart.html"]')) {
+            updateNavbarCartTotal();
             observer.disconnect();
-            observer = null;
           }
-
-          updateNavbarCartTotal();
-          if (searchInput.dataset.bound === "1") return;
-          searchInput.dataset.bound = "1";
-
-          const triggerSearch = () => {
-            const q = searchInput.value.trim();
-            if (q.length > 0 && q.length < 2) return;
-            state.search = q;
-            state.offset = 0;
-            loadCatalog();
-            document
-              .getElementById("hardware-catalog")
-              ?.scrollIntoView({ behavior: "smooth" });
-          };
-
-          searchBtn?.addEventListener("click", triggerSearch);
-          searchInput.addEventListener("keydown", (ev) => {
-            if (ev.key === "Enter") {
-              ev.preventDefault();
-              triggerSearch();
-            }
-          });
-        };
-
-        hookSearch();
-        if (!navContainer.querySelector('input[type="text"]')) {
-          observer = new MutationObserver(hookSearch);
-          observer.observe(navContainer, { childList: true });
-        }
+        });
+        observer.observe(navContainer, { childList: true, subtree: true });
       }
 
       function initHomepage() {

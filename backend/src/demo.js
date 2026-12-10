@@ -25,7 +25,7 @@ export function specialIntent(query) {
 
 const minWords = /(?:min(?:im(?:um)?)?\.?|cel putin|macar|at least|>=)\s*$/;
 const minAfter = /^(?:\s+(?:vram|ram|memorie))?[\s,]*(?:min(?:im(?:um)?)?\b|or more\b|sau mai mult\b)/;
-const familyPattern = /\b(?:ryzen(?:\s+[3579](?:\s+\d{4,5}[a-z0-9-]*)?)?|(?:geforce\s+)?(?:rtx|gtx)(?:\s*\d{3,4}(?:\s*(?:ti|super))*)?|geforce|radeon(?:\s+rx\s*\d{3,4}(?:\s*xtx?)?)?|core\s+i[3579](?:[- ]\d{4,5}[a-z]*)?|xeon|ssd|hdd)\b/;
+const familyPattern = /\b(?:ryzen(?:\s+[3579](?:\s+\d{4,5}[a-z0-9-]*)?)?|(?:(?:rtx|gtx)\s+)?geforce(?:\s+(?:rtx|gtx))?(?:\s*\d{3,4}(?:\s*(?:ti|super))*)?|(?:rtx|gtx)(?:\s*\d{3,4}(?:\s*(?:ti|super))*)?|radeon(?:\s+rx\s*\d{3,4}(?:\s*xtx?)?)?|core\s+i[3579](?:[- ]\d{4,5}[a-z]*)?|xeon|ssd|hdd)\b/;
 const filler = new Set(("caut vreau doresc am nevoie de un o a an the pentru cu si din la pe prefer preferabil preferinta preferat preferata " +
   "marca brand model seria familie familia tip cel putin minimum minim max maxim maximum mult pana in sub buget gaming gamer jocuri " +
   "pc calculator sistem editare video editing workstation lucru office birou montaj at least with for i need want please recommend " +
@@ -85,7 +85,9 @@ export function inspectQuery(query) {
   const families = [...s.matchAll(new RegExp(familyPattern, "g"))];
   if (new Set(families.map(m => fold(m[0]))).size > 1) return unclear("alternative");
   const family = families[0];
-  c.family = family?.[0] ?? null;
+  c.family = family?.[0]
+    ? family[0].replace(/^(rtx|gtx)\s+geforce\b/i, "geforce $1")
+    : null;
   const coreCounts = [...s.matchAll(/\b(\d+)(?:\s+de)?[\s-]*(?:nuclee|cores?)\b/g)];
   if (coreCounts.length > 1) return unclear("range");
   const cores = coreCounts[0];

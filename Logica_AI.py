@@ -4,7 +4,7 @@ from typing import Final, Literal
 from urllib.parse import quote_plus
 
 import pyodbc
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException, Query, Response
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
@@ -12,7 +12,9 @@ from sqlalchemy import create_engine, text
 from sqlalchemy.engine import Engine
 from sqlalchemy.exc import SQLAlchemyError
 
-logging.basicConfig(level=logging.INFO, format="%(asctime)s | %(levelname)s | %(message)s")
+logging.basicConfig(
+    level=logging.INFO, format="%(asctime)s | %(levelname)s | %(message)s"
+)
 logger: Final[logging.Logger] = logging.getLogger(__name__)
 
 SERVER_NAME: Final[str] = r"Vasi_Device\SQLEXPRESS02"
@@ -38,7 +40,9 @@ def build_engine() -> Engine:
         "Trusted_Connection=yes;"
         "TrustServerCertificate=yes;"
     )
-    return create_engine(f"mssql+pyodbc:///?odbc_connect={quote_plus(raw_odbc)}", pool_pre_ping=True)
+    return create_engine(
+        f"mssql+pyodbc:///?odbc_connect={quote_plus(raw_odbc)}", pool_pre_ping=True
+    )
 
 
 engine: Final[Engine] = build_engine()
@@ -83,6 +87,21 @@ class BuildResponse(BaseModel):
     total_price_ron: float
     remaining_budget_ron: float
     components: list[BuildComponent]
+
+
+class OrderItemIn(BaseModel):
+    product_id: int
+    quantity: int = Field(ge=1, le=50)
+
+
+class OrderCreateIn(BaseModel):
+    full_name: str = Field(min_length=2, max_length=120)
+    email: str = Field(min_length=5, max_length=120)
+    phone: str = Field(min_length=6, max_length=30)
+    city: str = Field(min_length=2, max_length=80)
+    address_line: str = Field(min_length=4, max_length=250)
+    shipping_method: Literal["courier", "pickup"] = "courier"
+    items: list[OrderItemIn] = Field(min_length=1)
 
 
 CATEGORY_IMAGES: Final[dict[str, str]] = {
@@ -169,11 +188,15 @@ def health_check() -> dict[str, str]:
 
 @app.get("/api/products", response_model=list[ProductOut])
 def list_products(
+    response: Response,
     category: str | None = Query(default=None),
     search: str | None = Query(default=None, min_length=2),
-    sort: Literal["price_desc", "price_asc", "newest", "popular"] = Query(default="price_desc"),
-    offset: int = Query(default=0, ge=0, le=5000),
-    limit: int = Query(default=8, ge=1, le=60),
+    max_price: float | None = Query(default=None, gt=0),
+    sort: Literal["price_desc", "price_asc", "newest", "popular"] = Query(
+        default="price_desc"
+    ),
+    offset: int = Query(default=0, ge=0, le=50000),
+    limit: int = Query(default=9, ge=1, le=60),
 ) -> list[ProductOut]:
     clauses = ["p.is_active = 1"]
     params: dict[str, object] = {"offset": offset, "limit": limit}
@@ -184,8 +207,20 @@ def list_products(
     if search:
         clauses.append("p.name LIKE :search")
         params["search"] = f"%{search.strip()}%"
+    if max_price is not None:
+        clauses.append("p.price_ron <= :max_price")
+        params["max_price"] = max_price
 
+    where_sql = " AND ".join(clauses)
     order_clause = SORT_CLAUSES[sort]
+
+    count_query = text(f"""
+        SELECT COUNT(*)
+        FROM dbo.products p
+        INNER JOIN dbo.categories c ON p.category_id = c.category_id
+        WHERE {where_sql}
+    """)
+
     query = text(f"""
         SELECT
             p.product_id,
@@ -198,18 +233,22 @@ def list_products(
             p.image_url
         FROM dbo.products p
         INNER JOIN dbo.categories c ON p.category_id = c.category_id
-        WHERE {" AND ".join(clauses)}
+        WHERE {where_sql}
         ORDER BY {order_clause}
         OFFSET :offset ROWS FETCH NEXT :limit ROWS ONLY
     """)
 
     try:
         with engine.connect() as conn:
+            total_count = conn.execute(count_query, params).scalar_one()
             rows = conn.execute(query, params).mappings().all()
+        response.headers["X-Total-Count"] = str(total_count)
         return [map_product_row(r) for r in rows]
     except SQLAlchemyError as err:
         logger.error("Eroare interogare produse: %s", err)
-        raise HTTPException(status_code=500, detail="Eroare la citirea produselor.") from err
+        raise HTTPException(
+            status_code=500, detail="Eroare la citirea produselor."
+        ) from err
 
 
 @app.get("/api/products/{product_id}", response_model=ProductOut)
@@ -233,7 +272,9 @@ def get_product(product_id: int) -> ProductOut:
             row = conn.execute(query, {"pid": product_id}).mappings().first()
     except SQLAlchemyError as err:
         logger.error("Eroare citire produs %s: %s", product_id, err)
-        raise HTTPException(status_code=500, detail="Eroare la citirea produsului.") from err
+        raise HTTPException(
+            status_code=500, detail="Eroare la citirea produsului."
+        ) from err
 
     if not row:
         raise HTTPException(status_code=404, detail="Produsul nu a fost găsit.")
@@ -244,17 +285,34 @@ def get_product(product_id: int) -> ProductOut:
 def configure_pc(payload: BuildRequest) -> BuildResponse:
     # Alocare procentuală a bugetului în funcție de destinația sistemului
     weights: dict[str, float] = (
-        {"gpu": 0.38, "cpu": 0.22, "mb": 0.13, "ram": 0.08, "ssd": 0.07, "psu": 0.06, "case": 0.06}
+        {
+            "gpu": 0.38,
+            "cpu": 0.22,
+            "mb": 0.13,
+            "ram": 0.08,
+            "ssd": 0.07,
+            "psu": 0.06,
+            "case": 0.06,
+        }
         if payload.use_case == "gaming"
-        else {"gpu": 0.26, "cpu": 0.32, "mb": 0.14, "ram": 0.10, "ssd": 0.07, "psu": 0.06, "case": 0.05}
+        else {
+            "gpu": 0.26,
+            "cpu": 0.32,
+            "mb": 0.14,
+            "ram": 0.10,
+            "ssd": 0.07,
+            "psu": 0.06,
+            "case": 0.05,
+        }
     )
     socket_code = (payload.preferred_socket or "AM5").upper()
     ram_gen = "DDR4" if socket_code in {"AM4", "LGA1200", "LGA1151"} else "DDR5"
 
     try:
         with engine.connect() as conn:
-            cpu_row = conn.execute(
-                text("""
+            cpu_row = (
+                conn.execute(
+                    text("""
                     SELECT TOP 1 p.product_id, p.name, CAST(p.price_ron AS FLOAT) AS price_ron,
                            p.image_url, s.socket_id, s.socket_code,
                            CONCAT(c.core_count, ' Cores | ', c.tdp, 'W TDP') AS meta
@@ -264,14 +322,21 @@ def configure_pc(payload: BuildRequest) -> BuildResponse:
                     WHERE p.is_active = 1 AND s.socket_code = :sc AND p.price_ron <= :max_p
                     ORDER BY p.price_ron DESC
                 """),
-                {"sc": socket_code, "max_p": payload.budget_ron * weights["cpu"]},
-            ).mappings().first()
+                    {"sc": socket_code, "max_p": payload.budget_ron * weights["cpu"]},
+                )
+                .mappings()
+                .first()
+            )
 
             if not cpu_row:
-                raise HTTPException(status_code=404, detail=f"Nu există procesor pe {socket_code} în acest buget.")
+                raise HTTPException(
+                    status_code=404,
+                    detail=f"Nu există procesor pe {socket_code} în acest buget.",
+                )
 
-            mb_row = conn.execute(
-                text("""
+            mb_row = (
+                conn.execute(
+                    text("""
                     SELECT TOP 1 p.product_id, p.name, CAST(p.price_ron AS FLOAT) AS price_ron,
                            p.image_url, m.form_factor_id, ff.code AS ff_code
                     FROM dbo.products p
@@ -280,14 +345,23 @@ def configure_pc(payload: BuildRequest) -> BuildResponse:
                     WHERE p.is_active = 1 AND m.socket_id = :sid AND p.price_ron <= :max_p
                     ORDER BY p.price_ron DESC
                 """),
-                {"sid": cpu_row["socket_id"], "max_p": payload.budget_ron * weights["mb"]},
-            ).mappings().first()
+                    {
+                        "sid": cpu_row["socket_id"],
+                        "max_p": payload.budget_ron * weights["mb"],
+                    },
+                )
+                .mappings()
+                .first()
+            )
 
             if not mb_row:
-                raise HTTPException(status_code=404, detail="Nu s-a găsit placă de bază compatibilă.")
+                raise HTTPException(
+                    status_code=404, detail="Nu s-a găsit placă de bază compatibilă."
+                )
 
-            gpu_row = conn.execute(
-                text("""
+            gpu_row = (
+                conn.execute(
+                    text("""
                     SELECT TOP 1 p.product_id, p.name, CAST(p.price_ron AS FLOAT) AS price_ron,
                            p.image_url, CONCAT(v.chipset, ' | ', v.memory, 'GB VRAM') AS meta
                     FROM dbo.products p
@@ -295,11 +369,15 @@ def configure_pc(payload: BuildRequest) -> BuildResponse:
                     WHERE p.is_active = 1 AND p.price_ron <= :max_p
                     ORDER BY p.price_ron DESC
                 """),
-                {"max_p": payload.budget_ron * weights["gpu"]},
-            ).mappings().first()
+                    {"max_p": payload.budget_ron * weights["gpu"]},
+                )
+                .mappings()
+                .first()
+            )
 
-            ram_row = conn.execute(
-                text("""
+            ram_row = (
+                conn.execute(
+                    text("""
                     SELECT TOP 1 p.product_id, p.name, CAST(p.price_ron AS FLOAT) AS price_ron,
                            p.image_url, CONCAT(mt.ram_generation, ' | ', m.modules) AS meta
                     FROM dbo.products p
@@ -308,11 +386,15 @@ def configure_pc(payload: BuildRequest) -> BuildResponse:
                     WHERE p.is_active = 1 AND mt.ram_generation = :rg AND p.price_ron <= :max_p
                     ORDER BY p.price_ron DESC
                 """),
-                {"rg": ram_gen, "max_p": payload.budget_ron * weights["ram"]},
-            ).mappings().first()
+                    {"rg": ram_gen, "max_p": payload.budget_ron * weights["ram"]},
+                )
+                .mappings()
+                .first()
+            )
 
-            ssd_row = conn.execute(
-                text("""
+            ssd_row = (
+                conn.execute(
+                    text("""
                     SELECT TOP 1 p.product_id, p.name, CAST(p.price_ron AS FLOAT) AS price_ron,
                            p.image_url, CONCAT(d.capacity, 'GB | ', d.interface) AS meta
                     FROM dbo.products p
@@ -320,11 +402,15 @@ def configure_pc(payload: BuildRequest) -> BuildResponse:
                     WHERE p.is_active = 1 AND p.price_ron <= :max_p
                     ORDER BY p.price_ron DESC
                 """),
-                {"max_p": payload.budget_ron * weights["ssd"]},
-            ).mappings().first()
+                    {"max_p": payload.budget_ron * weights["ssd"]},
+                )
+                .mappings()
+                .first()
+            )
 
-            psu_row = conn.execute(
-                text("""
+            psu_row = (
+                conn.execute(
+                    text("""
                     SELECT TOP 1 p.product_id, p.name, CAST(p.price_ron AS FLOAT) AS price_ron,
                            p.image_url, CONCAT(ps.wattage, 'W | ', ps.efficiency) AS meta
                     FROM dbo.products p
@@ -332,11 +418,15 @@ def configure_pc(payload: BuildRequest) -> BuildResponse:
                     WHERE p.is_active = 1 AND p.price_ron <= :max_p
                     ORDER BY p.price_ron DESC
                 """),
-                {"max_p": payload.budget_ron * weights["psu"]},
-            ).mappings().first()
+                    {"max_p": payload.budget_ron * weights["psu"]},
+                )
+                .mappings()
+                .first()
+            )
 
-            case_row = conn.execute(
-                text("""
+            case_row = (
+                conn.execute(
+                    text("""
                     SELECT TOP 1 p.product_id, p.name, CAST(p.price_ron AS FLOAT) AS price_ron,
                            p.image_url, CAST(cs.type AS NVARCHAR(60)) AS meta
                     FROM dbo.products p
@@ -344,17 +434,30 @@ def configure_pc(payload: BuildRequest) -> BuildResponse:
                     WHERE p.is_active = 1 AND cs.form_factor_id = :ffid AND p.price_ron <= :max_p
                     ORDER BY p.price_ron DESC
                 """),
-                {"ffid": mb_row["form_factor_id"], "max_p": payload.budget_ron * weights["case"]},
-            ).mappings().first()
+                    {
+                        "ffid": mb_row["form_factor_id"],
+                        "max_p": payload.budget_ron * weights["case"],
+                    },
+                )
+                .mappings()
+                .first()
+            )
 
     except SQLAlchemyError as err:
         logger.error("Eroare configurator PC: %s", err)
-        raise HTTPException(status_code=500, detail="Eroare SQL la generarea configurației.") from err
+        raise HTTPException(
+            status_code=500, detail="Eroare SQL la generarea configurației."
+        ) from err
 
     selected: list[BuildComponent] = []
     candidates = [
         ("Processor", "cpu", cpu_row, cpu_row["meta"] if cpu_row else ""),
-        ("Motherboard", "motherboard", mb_row, f"{socket_code} | {mb_row['ff_code']}" if mb_row else ""),
+        (
+            "Motherboard",
+            "motherboard",
+            mb_row,
+            f"{socket_code} | {mb_row['ff_code']}" if mb_row else "",
+        ),
         ("Graphics Card", "video_card", gpu_row, gpu_row["meta"] if gpu_row else ""),
         ("Memory (RAM)", "memory", ram_row, ram_row["meta"] if ram_row else ""),
         ("Storage", "internal_hard_drive", ssd_row, ssd_row["meta"] if ssd_row else ""),
@@ -382,6 +485,143 @@ def configure_pc(payload: BuildRequest) -> BuildResponse:
         remaining_budget_ron=round(payload.budget_ron - total, 2),
         components=selected,
     )
+
+
+@app.post("/api/orders")
+def create_order(payload: OrderCreateIn) -> dict[str, object]:
+    try:
+        with engine.begin() as conn:
+            # 1. Validăm produsele și luăm prețurile reale din baza de date (anti-manipulare)
+            resolved_items: list[dict[str, object]] = []
+            subtotal = 0.0
+
+            for item in payload.items:
+                prod = (
+                    conn.execute(
+                        text("""
+                        SELECT product_id, name, CAST(price_ron AS FLOAT) AS price_ron, stock_qty
+                        FROM dbo.products
+                        WHERE is_active = 1 AND product_id = :pid
+                    """),
+                        {"pid": item.product_id},
+                    )
+                    .mappings()
+                    .first()
+                )
+
+                if not prod:
+                    raise HTTPException(
+                        status_code=404,
+                        detail=f"Produsul #{item.product_id} nu mai este disponibil.",
+                    )
+                if int(prod["stock_qty"]) < item.quantity:
+                    raise HTTPException(
+                        status_code=400,
+                        detail=f"Stoc insuficient pentru '{prod['name']}' (disponibil: {prod['stock_qty']}).",
+                    )
+
+                unit_price = float(prod["price_ron"])
+                subtotal += unit_price * item.quantity
+                resolved_items.append(
+                    {
+                        "product_id": item.product_id,
+                        "quantity": item.quantity,
+                        "unit_price": unit_price,
+                    }
+                )
+
+            if payload.shipping_method == "pickup" or subtotal >= 700.0:
+                shipping_ron = 0.0
+            else:
+                shipping_ron = 25.0
+
+            # 2. Inserăm sau actualizăm clientul în dbo.customers
+            existing_cust = (
+                conn.execute(
+                    text(
+                        "SELECT TOP 1 customer_id FROM dbo.customers WHERE email = :email"
+                    ),
+                    {"email": payload.email.strip()},
+                )
+                .mappings()
+                .first()
+            )
+
+            if existing_cust:
+                customer_id = int(existing_cust["customer_id"])
+                conn.execute(
+                    text("""
+                        UPDATE dbo.customers
+                        SET full_name = :fn, phone = :ph, city = :city, address_line = :addr
+                        WHERE customer_id = :cid
+                    """),
+                    {
+                        "fn": payload.full_name.strip(),
+                        "ph": payload.phone.strip(),
+                        "city": payload.city.strip(),
+                        "addr": payload.address_line.strip(),
+                        "cid": customer_id,
+                    },
+                )
+            else:
+                customer_id = int(
+                    conn.execute(
+                        text("""
+                            INSERT INTO dbo.customers (full_name, email, phone, city, address_line)
+                            OUTPUT INSERTED.customer_id
+                            VALUES (:fn, :email, :ph, :city, :addr)
+                        """),
+                        {
+                            "fn": payload.full_name.strip(),
+                            "email": payload.email.strip(),
+                            "ph": payload.phone.strip(),
+                            "city": payload.city.strip(),
+                            "addr": payload.address_line.strip(),
+                        },
+                    ).scalar_one()
+                )
+
+            # 3. Creăm comanda în dbo.orders
+            order_id = int(
+                conn.execute(
+                    text("""
+                        INSERT INTO dbo.orders (customer_id, order_status, total_ron)
+                        OUTPUT INSERTED.order_id
+                        VALUES (:cid, 'pending', :total)
+                    """),
+                    {"cid": customer_id, "total": total_ron},
+                ).scalar_one()
+            )
+
+            # 4. Inserăm liniile comenzii și scădem stocul
+            for ri in resolved_items:
+                conn.execute(
+                    text("""
+                        INSERT INTO dbo.order_items (order_id, product_id, quantity, unit_price_ron)
+                        VALUES (:oid, :pid, :qty, :price)
+                    """),
+                    {
+                        "oid": order_id,
+                        "pid": ri["product_id"],
+                        "qty": ri["quantity"],
+                        "price": ri["unit_price"],
+                    },
+                )
+                conn.execute(
+                    text(
+                        "UPDATE dbo.products SET stock_qty = stock_qty - :qty WHERE product_id = :pid"
+                    ),
+                    {"qty": ri["quantity"], "pid": ri["product_id"]},
+                )
+
+        return {"order_id": order_id, "total_ron": total_ron, "status": "pending"}
+    except HTTPException:
+        raise
+    except SQLAlchemyError as err:
+        logger.error("Eroare salvare comandă: %s", err)
+        raise HTTPException(
+            status_code=500, detail="Eroare SQL la plasarea comenzii."
+        ) from err
 
 
 STATIC_DIR: Final[Path] = Path(__file__).resolve().parent

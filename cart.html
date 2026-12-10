@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="utf-8">
-    <title>Electro - Electronics Website Template</title>
+    <title>Shopping Cart | OverClock Store</title>
     <meta content="width=device-width, initial-scale=1.0" name="viewport">
     <meta content="" name="keywords">
     <meta content="" name="description">
@@ -23,7 +23,6 @@
     <link href="lib/animate/animate.min.css" rel="stylesheet">
     <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
 
-
     <!-- Customized Bootstrap Stylesheet -->
     <link href="css/bootstrap.min.css" rel="stylesheet">
 
@@ -42,16 +41,15 @@
     </div>
     <!-- Spinner End -->
 
-
-        <div id="navbar-placeholder"></div>
+    <div id="navbar-placeholder"></div>
 
     <!-- Single Page Header start -->
     <div class="container-fluid page-header py-5">
-        <h1 class="text-center text-white display-6 wow fadeInUp" data-wow-delay="0.1s">Cart Page</h1>
+        <h1 class="text-center text-white display-6 wow fadeInUp" data-wow-delay="0.1s">Shopping Cart</h1>
         <ol class="breadcrumb justify-content-center mb-0 wow fadeInUp" data-wow-delay="0.3s">
-            <li class="breadcrumb-item"><a href="#">Home</a></li>
-            <li class="breadcrumb-item"><a href="#">Pages</a></li>
-            <li class="breadcrumb-item active text-white">Cart Page</li>
+            <li class="breadcrumb-item"><a href="index.html" class="text-primary">Home</a></li>
+            <li class="breadcrumb-item"><a href="shop.html" class="text-primary">Catalog</a></li>
+            <li class="breadcrumb-item active text-white">Cart</li>
         </ol>
     </div>
     <!-- Single Page Header End -->
@@ -60,154 +58,91 @@
     <div class="container-fluid py-5">
         <div class="container py-5">
             <div class="table-responsive">
-                <table class="table">
+                <table class="table align-middle">
                     <thead>
                         <tr>
-                            <th scope="col">Name</th>
-                            <th scope="col">Model</th>
-                            <th scope="col">Price</th>
+                            <th scope="col">Component</th>
+                            <th scope="col">Category</th>
+                            <th scope="col">Unit Price</th>
                             <th scope="col">Quantity</th>
                             <th scope="col">Total</th>
-                            <th scope="col">Handle</th>
+                            <th scope="col">Remove</th>
                         </tr>
                     </thead>
-                    <tbody>
-                        <tr>
-                            <th scope="row">
-                                <p class="mb-0 py-4">Apple iPad Mini</p>
-                            </th>
-                            <td>
-                                <p class="mb-0 py-4">G2356</p>
-                            </td>
-                            <td>
-                                <p class="mb-0 py-4">2.99 $</p>
-                            </td>
-                            <td>
-                                <div class="input-group quantity py-4" style="width: 100px;">
-                                    <div class="input-group-btn">
-                                        <button class="btn btn-sm btn-minus rounded-circle bg-light border">
-                                            <i class="fa fa-minus"></i>
-                                        </button>
-                                    </div>
-                                    <input type="text" class="form-control form-control-sm text-center border-0"
-                                        value="1">
-                                    <div class="input-group-btn">
-                                        <button class="btn btn-sm btn-plus rounded-circle bg-light border">
-                                            <i class="fa fa-plus"></i>
-                                        </button>
-                                    </div>
-                                </div>
-                            </td>
-                            <td>
-                                <p class="mb-0 py-4">2.99 $</p>
-                            </td>
-                            <td class="py-4">
-                                <button class="btn btn-md rounded-circle bg-light border">
-                                    <i class="fa fa-times text-danger"></i>
-                                </button>
-                            </td>
-                        </tr>
-                        <tr>
-                            <th scope="row">
-                                <p class="mb-0 py-4">Apple iPad Mini</p>
-                            </th>
-                            <td>
-                                <p class="mb-0 py-4">G2356</p>
-                            </td>
-                            <td>
-                                <p class="mb-0 py-4">2.99 $</p>
-                            </td>
-                            <td>
-                                <div class="input-group quantity py-4" style="width: 100px;">
-                                    <div class="input-group-btn">
-                                        <button class="btn btn-sm btn-minus rounded-circle bg-light border">
-                                            <i class="fa fa-minus"></i>
-                                        </button>
-                                    </div>
-                                    <input type="text" class="form-control form-control-sm text-center border-0"
-                                        value="1">
-                                    <div class="input-group-btn">
-                                        <button class="btn btn-sm btn-plus rounded-circle bg-light border">
-                                            <i class="fa fa-plus"></i>
-                                        </button>
-                                    </div>
-                                </div>
-                            </td>
-                            <td>
-                                <p class="mb-0 py-4">2.99 $</p>
-                            </td>
-                            <td class="py-4">
-                                <button class="btn btn-md rounded-circle bg-light border">
-                                    <i class="fa fa-times text-danger"></i>
-                                </button>
-                            </td>
-                        </tr>
-                        <tr>
-                            <th scope="row">
-                                <p class="mb-0 py-4">Apple iPad Mini</p>
-                            </th>
-                            <td>
-                                <p class="mb-0 py-4">G2356</p>
-                            </td>
-                            <td>
-                                <p class="mb-0 py-4">2.99 $</p>
-                            </td>
-                            <td>
-                                <div class="input-group quantity py-4" style="width: 100px;">
-                                    <div class="input-group-btn">
-                                        <button class="btn btn-sm btn-minus rounded-circle bg-light border">
-                                            <i class="fa fa-minus"></i>
-                                        </button>
-                                    </div>
-                                    <input type="text" class="form-control form-control-sm text-center border-0"
-                                        value="1">
-                                    <div class="input-group-btn">
-                                        <button class="btn btn-sm btn-plus rounded-circle bg-light border">
-                                            <i class="fa fa-plus"></i>
-                                        </button>
-                                    </div>
-                                </div>
-                            </td>
-                            <td>
-                                <p class="mb-0 py-4">2.99 $</p>
-                            </td>
-                            <td class="py-4">
-                                <button class="btn btn-md rounded-circle bg-light border">
-                                    <i class="fa fa-times text-danger"></i>
-                                </button>
-                            </td>
-                        </tr>
-                    </tbody>
+                    <tbody id="cart-items-body"></tbody>
                 </table>
             </div>
-            <div class="mt-5">
-                <input type="text" class="border-0 border-bottom rounded me-5 py-3 mb-4" placeholder="Coupon Code">
-                <button class="btn btn-primary rounded-pill px-4 py-3" type="button">Apply Coupon</button>
+
+            <div class="d-flex flex-wrap justify-content-between align-items-center mt-4 gap-3">
+                <a href="shop.html" class="btn btn-outline-primary rounded-pill px-4 py-2">
+                    <i class="fas fa-arrow-left me-2"></i> Continue Shopping
+                </a>
+                <button id="cart-clear-btn" type="button" class="btn btn-outline-danger rounded-pill px-4 py-2">
+                    <i class="fas fa-trash-alt me-2"></i> Clear Cart
+                </button>
             </div>
-            <div class="row g-4 justify-content-end">
-                <div class="col-8"></div>
-                <div class="col-sm-8 col-md-7 col-lg-6 col-xl-4">
+
+            <div class="row g-4 justify-content-between mt-4" id="cart-checkout-section">
+                <!-- Delivery Details Form -->
+                <div class="col-lg-7">
+                    <div class="bg-light rounded p-4">
+                        <h4 class="mb-3">Delivery &amp; Billing Details</h4>
+                        <form id="checkout-form" class="row g-3">
+                            <div class="col-md-6">
+                                <label for="cust-name" class="form-label">Full Name *</label>
+                                <input type="text" id="cust-name" class="form-control" required
+                                    placeholder="Alexandru Popescu">
+                            </div>
+                            <div class="col-md-6">
+                                <label for="cust-email" class="form-label">Email *</label>
+                                <input type="email" id="cust-email" class="form-control" required
+                                    placeholder="alex@example.com">
+                            </div>
+                            <div class="col-md-6">
+                                <label for="cust-phone" class="form-label">Phone Number *</label>
+                                <input type="tel" id="cust-phone" class="form-control" required
+                                    placeholder="07xxxxxxxx">
+                            </div>
+                            <div class="col-md-6">
+                                <label for="cust-city" class="form-label">City *</label>
+                                <input type="text" id="cust-city" class="form-control" required
+                                    placeholder="București">
+                            </div>
+                            <div class="col-12">
+                                <label for="cust-address" class="form-label">Delivery Address *</label>
+                                <input type="text" id="cust-address" class="form-control" required
+                                    placeholder="Str. Exemplu nr. 10, Bl. A, Ap. 5">
+                            </div>
+                        </form>
+                        <div id="checkout-feedback" class="mt-3"></div>
+                    </div>
+                </div>
+
+                <!-- Cart Summary -->
+                <div class="col-lg-5">
                     <div class="bg-light rounded">
                         <div class="p-4">
-                            <h1 class="display-6 mb-4">Cart <span class="fw-normal">Total</span></h1>
-                            <div class="d-flex justify-content-between mb-4">
-                                <h5 class="mb-0 me-4">Subtotal:</h5>
-                                <p class="mb-0">$96.00</p>
+                            <h2 class="h3 mb-4">Cart <span class="fw-normal">Total</span></h2>
+                            <div class="d-flex justify-content-between mb-3">
+                                <h6 class="mb-0">Subtotal:</h6>
+                                <p class="mb-0 fw-semibold" id="cart-subtotal">0,00 RON</p>
                             </div>
-                            <div class="d-flex justify-content-between">
-                                <h5 class="mb-0 me-4">Shipping</h5>
-                                <div>
-                                    <p class="mb-0">Flat rate: $3.00</p>
-                                </div>
+                            <div class="d-flex justify-content-between mb-2">
+                                <h6 class="mb-0">Shipping:</h6>
+                                <p class="mb-0" id="cart-shipping">25,00 RON</p>
                             </div>
-                            <p class="mb-0 text-end">Shipping to Ukraine.</p>
+                            <small class="text-muted d-block text-end">Free courier delivery in Romania over 700 RON.</small>
                         </div>
-                        <div class="py-4 mb-4 border-top border-bottom d-flex justify-content-between">
-                            <h5 class="mb-0 ps-4 me-4">Total</h5>
-                            <p class="mb-0 pe-4">$99.00</p>
+                        <div class="py-3 px-4 mb-3 border-top border-bottom d-flex justify-content-between align-items-center">
+                            <h5 class="mb-0">Total</h5>
+                            <h5 class="mb-0 text-primary fw-bold" id="cart-total">0,00 RON</h5>
                         </div>
-                        <button class="btn btn-primary rounded-pill px-4 py-3 text-uppercase mb-4 ms-4"
-                            type="button">Proceed Checkout</button>
+                        <div class="px-4 pb-4">
+                            <button id="cart-checkout-btn" type="submit" form="checkout-form"
+                                class="btn btn-primary rounded-pill px-4 py-3 text-uppercase w-100">
+                                Place Order (Cash on Delivery)
+                            </button>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -215,12 +150,10 @@
     </div>
     <!-- Cart Page End -->
 
-        <div id="footer-placeholder"></div>
-
+    <div id="footer-placeholder"></div>
 
     <!-- Back to Top -->
     <a href="#" class="btn btn-primary btn-lg-square back-to-top"><i class="fa fa-arrow-up"></i></a>
-
 
     <!-- JavaScript Libraries -->
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
@@ -228,10 +161,11 @@
     <script src="lib/wow/wow.min.js"></script>
     <script src="lib/owlcarousel/owl.carousel.min.js"></script>
 
-
     <!-- Template Javascript -->
     <script src="js/pieces.js"></script>
     <script src="js/main.js"></script>
+    <script src="js/store-api.js"></script>
+    <script src="js/ai-search.js"></script>
 </body>
 
 </html>
