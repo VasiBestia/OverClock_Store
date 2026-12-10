@@ -1,14 +1,6 @@
 (() => {
   "use strict";
 
-  const AI_API_ORIGIN = (() => {
-    const configured = document
-      .querySelector('meta[name="overclock-api-origin"]')
-      ?.content.trim();
-    if (configured) return configured;
-    return window.location.port === "3000" ? window.location.origin : "http://127.0.0.1:3000";
-  })();
-
   function element(tag, className, text) {
     const node = document.createElement(tag);
     if (className) node.className = className;
@@ -75,7 +67,7 @@
     nav.after(section);
 
     function modeLabel() {
-      const label = element("small", "text-muted d-block mt-1 text-start ps-2", "Căutare AI în catalogul hardware");
+      const label = element("small", "text-muted", "Căutare în catalogul hardware");
       label.lang = "ro";
       label.dataset.searchMode = "";
       return label;
@@ -92,7 +84,7 @@
       field.maxLength = 500;
       field.required = true;
       if (!field.placeholder || field.placeholder === "Search Looking For?") {
-        field.placeholder = "Ex. 32 GB RAM DDR5 sau placă video NVIDIA minim 12 GB";
+        field.placeholder = "Ex. 32 GB RAM DDR5";
       }
       const label = element(
         "label",
@@ -108,8 +100,8 @@
 
     const modeLabels = {
       demo: "Mod demonstrativ · interpretare locală",
-      openai: "Mod OpenAI · căutare semantică activă",
-      deepseek: "Mod DeepSeek · căutare semantică activă"
+      openai: "Mod OpenAI",
+      deepseek: "Mod DeepSeek"
     };
     const categories = {
       cpu: "Procesor",
@@ -176,8 +168,12 @@
     }
 
     function apiUrl(path) {
-      const origin = new URL(AI_API_ORIGIN);
-      if (!["http:", "https:"].includes(origin.protocol)) {
+      const configured = document.querySelector('meta[name="overclock-api-origin"]')?.content.trim();
+      const defaultOrigin = ["8000", "5500"].includes(window.location.port)
+        ? "http://127.0.0.1:3000"
+        : window.location.origin;
+      const origin = new URL(configured || defaultOrigin);
+      if (!["http:", "https:"].includes(origin.protocol) || (configured && configured !== origin.origin)) {
         throw new Error("Origine API invalidă");
       }
       return new URL(path, origin.origin);
@@ -237,8 +233,8 @@
 
     function productCard(p) {
       const card = element("article", "col");
-      const body = element("div", "bg-light border rounded p-3 h-100");
-      body.append(element("h3", "h6 text-white", p.name), element("p", "small text-secondary mb-2", p.explanation));
+      const body = element("div", "border rounded p-3 h-100");
+      body.append(element("h3", "h6", p.name), element("p", "small mb-2", p.explanation));
       const list = element("ul", "small ps-3 mb-2");
       for (const [key, value] of Object.entries(p.specs)) {
         if (value == null || !Object.hasOwn(specs, key)) continue;
@@ -267,7 +263,7 @@
         const provider = data.mode === "deepseek" ? "DeepSeek" : "OpenAI";
         content.append(element("p", "small text-muted mb-2", "Verificare locală · fără apel " + provider + "."));
       } else if (data.interpretation_source === "deepseek") {
-        content.append(element("p", "small text-secondary mb-2", "Criterii interpretate de DeepSeek."));
+        content.append(element("p", "small text-muted mb-2", "Criterii interpretate de DeepSeek."));
       }
       const criteria = describe(data.criteria);
       if (criteria) content.append(element("p", "fw-bold mb-2", "Criterii identificate: " + criteria));
@@ -304,7 +300,7 @@
       results.setAttribute("aria-busy", "true");
       const spinner = element("span", "spinner-border spinner-border-sm me-2");
       spinner.setAttribute("aria-hidden", "true");
-      status.replaceChildren(spinner, document.createTextNode("Se caută în catalog cu DeepSeek…"));
+      status.replaceChildren(spinner, document.createTextNode("Se caută în catalog…"));
       forms.forEach((f) => {
         f.querySelector("button").disabled = true;
       });
@@ -322,7 +318,7 @@
           element(
             "p",
             "alert alert-warning mt-2",
-            "Serviciul AI de căutare (port 3000) nu răspunde. Pornește serverul Node.js și încearcă din nou."
+            "Serviciul de căutare nu răspunde. Verifică adresa backend-ului și încearcă din nou."
           )
         );
       } finally {
@@ -341,7 +337,6 @@
     return true;
   }
 
-  // Încercăm imediat, apoi ascultăm injectarea navbar-ului din pieces.js
   if (!initAiSearch()) {
     const target = document.getElementById("navbar-placeholder") || document.body;
     const observer = new MutationObserver(() => {
