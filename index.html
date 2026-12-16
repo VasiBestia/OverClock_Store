@@ -64,35 +64,42 @@
 
     <!-- Carousel Start -->
     <div class="container-fluid carousel bg-light px-0">
-      <div class="row g-0 justify-content-end">
+      <div class="row g-0 justify-content-end align-items-stretch">
         <div class="col-12 col-lg-7 col-xl-9">
-          <div class="header-carousel owl-carousel bg-light py-5">
-            <div class="row g-0 header-carousel-item align-items-center">
+          <div class="header-carousel owl-carousel bg-light py-4 py-lg-5">
+            <div
+              class="row g-0 header-carousel-item align-items-center px-3 px-lg-4"
+            >
               <div
                 class="col-xl-6 carousel-img wow fadeInLeft"
                 data-wow-delay="0.1s"
               >
-                <img
-                  src="img/carousel-1.png"
-                  class="img-fluid w-100"
-                  alt="Custom Gaming PC Build"
-                />
+                <div class="carousel-img-frame is-light-bg">
+                  <img
+                    src="img/Poza_Carousel.jpg"
+                    class="img-fluid"
+                    alt="Custom Gaming PC Build"
+                  />
+                </div>
               </div>
-              <div class="col-xl-6 carousel-content p-4">
+              <div class="col-xl-6 carousel-content p-4 ps-xl-5">
                 <h4
-                  class="text-uppercase fw-bold mb-4 wow fadeInRight"
+                  class="text-uppercase text-secondary fw-bold mb-3 wow fadeInRight"
                   data-wow-delay="0.1s"
                   style="letter-spacing: 3px"
                 >
                   AI PC Configurator
                 </h4>
                 <h1
-                  class="display-3 text-capitalize mb-4 wow fadeInRight"
+                  class="display-4 fw-bold text-capitalize mb-3 wow fadeInRight"
                   data-wow-delay="0.3s"
                 >
                   Custom Gaming &amp; Workstation Rigs Built to Spec
                 </h1>
-                <p class="text-dark wow fadeInRight" data-wow-delay="0.5s">
+                <p
+                  class="text-light fs-6 mb-4 wow fadeInRight"
+                  data-wow-delay="0.5s"
+                >
                   Over 98% verified part compatibility, matched to your budget
                   in under 5 seconds.
                 </p>
@@ -104,32 +111,40 @@
                 >
               </div>
             </div>
-            <div class="row g-0 header-carousel-item align-items-center">
+
+            <div
+              class="row g-0 header-carousel-item align-items-center px-3 px-lg-4"
+            >
               <div
                 class="col-xl-6 carousel-img wow fadeInLeft"
                 data-wow-delay="0.1s"
               >
-                <img
-                  src="img/carousel-2.png"
-                  class="img-fluid w-100"
-                  alt="Hardware Components Upgrade"
-                />
+                <div class="carousel-img-frame">
+                  <img
+                    src="img/Carousel2.jpg"
+                    class="img-fluid"
+                    alt="Hardware Components Upgrade"
+                  />
+                </div>
               </div>
-              <div class="col-xl-6 carousel-content p-4">
+              <div class="col-xl-6 carousel-content p-4 ps-xl-5">
                 <h4
-                  class="text-uppercase fw-bold mb-4 wow fadeInRight"
+                  class="text-uppercase text-secondary fw-bold mb-3 wow fadeInRight"
                   data-wow-delay="0.1s"
                   style="letter-spacing: 3px"
                 >
                   Save Up To 1,200 RON
                 </h4>
                 <h1
-                  class="display-3 text-capitalize mb-4 wow fadeInRight"
+                  class="display-4 fw-bold text-capitalize mb-3 wow fadeInRight"
                   data-wow-delay="0.3s"
                 >
                   On Selected GPU, CPU &amp; DDR5 Bundles
                 </h1>
-                <p class="text-dark wow fadeInRight" data-wow-delay="0.5s">
+                <p
+                  class="text-light fs-6 mb-4 wow fadeInRight"
+                  data-wow-delay="0.5s"
+                >
                   Benchmarked and stress-tested at our Theodor Pallady service
                   lab in Bucharest.
                 </p>
@@ -143,38 +158,56 @@
             </div>
           </div>
         </div>
+
         <div
           class="col-12 col-lg-5 col-xl-3 wow fadeInRight"
           data-wow-delay="0.1s"
         >
           <div class="carousel-header-banner h-100">
             <img
-              src="img/header-img.jpg"
-              class="img-fluid w-100 h-100"
-              style="object-fit: cover"
+              src="img/shopping.jpg"
+              onerror="
+                this.onerror = null;
+                this.src = 'img/Carousel2.jpg';
+              "
+              class="carousel-banner-bg"
               alt="OverClock Featured Rig"
             />
             <div class="carousel-banner-offer">
-              <p class="bg-primary text-white rounded fs-5 py-2 px-4 mb-0 me-3">
+              <span
+                class="badge bg-primary text-white rounded-pill fs-6 py-2 px-3 me-2"
+              >
                 Save 450 RON
-              </p>
-              <p class="text-primary fs-5 fw-bold mb-0">Benchmarked Rig</p>
+              </span>
+              <span class="text-secondary fs-6 fw-bold">Benchmarked Rig</span>
             </div>
             <div class="carousel-banner">
-              <div class="carousel-banner-content text-center p-4">
-                <a href="shop.html" class="d-block mb-2"
-                  >Pre-Tested Gaming PC</a
+              <div class="carousel-banner-content text-center p-3">
+                <a
+                  href="shop.html"
+                  class="d-block small text-uppercase fw-semibold mb-1"
+                  style="letter-spacing: 1.5px"
                 >
-                <a href="single.html" class="d-block text-white fs-3"
-                  >OverClock Forge <br />
-                  RTX 4070 Ti</a
+                  Pre-Tested Gaming PC
+                </a>
+                <a
+                  href="single.html"
+                  class="d-block text-white fw-bold fs-3 mb-2"
                 >
-                <del class="me-2 text-white fs-5">8,490 RON</del>
-                <span class="text-primary fs-5">8,040 RON</span>
+                  OverClock Forge <br />
+                  RTX 4070 Ti
+                </a>
+                <div class="mb-3">
+                  <del class="me-2 text-muted fs-5">8,490 RON</del>
+                  <span class="text-secondary fw-bold fs-4">8,040 RON</span>
+                </div>
               </div>
-              <a href="cart.html" class="btn btn-primary rounded-pill py-2 px-4"
-                ><i class="fas fa-shopping-cart me-2"></i>Add To Cart</a
+              <a
+                href="cart.html"
+                class="btn btn-primary rounded-pill py-2 px-4"
               >
+                <i class="fas fa-shopping-cart me-2"></i>Add To Cart
+              </a>
             </div>
           </div>
         </div>
@@ -274,51 +307,43 @@
     <!-- Services End -->
 
     <!-- Products Offer Start -->
-    <div class="container-fluid bg-light py-5">
+    <div class="container-fluid offer-banner-section py-5">
       <div class="container">
         <div class="row g-4">
           <div class="col-lg-6 wow fadeInLeft" data-wow-delay="0.2s">
-            <a
-              href="#ai-configurator"
-              class="d-flex align-items-center justify-content-between border bg-white rounded p-4"
-            >
+            <a href="#ai-configurator" class="offer-card">
               <div>
-                <p class="text-muted mb-3">
+                <p class="offer-card-subtitle">
                   Cable management, BIOS tuning &amp; stress test
                 </p>
-                <h3 class="text-primary">Custom PC Assembly</h3>
-                <h1 class="display-3 text-secondary mb-0">
-                  48h <span class="text-primary fw-normal">Build</span>
-                </h1>
+                <h3 class="offer-card-title">Custom PC Assembly</h3>
+                <p class="offer-card-metric">48h <span>Build</span></p>
               </div>
-              <img
-                src="img/categories/case.svg"
-                class="img-fluid rounded"
-                style="max-height: 150px"
-                alt="Custom PC Assembly"
-              />
+              <div class="offer-card-media">
+                <img
+                  src="img/assembly_custom.jpg"
+                  class="offer-card-img"
+                  alt="Custom PC Assembly"
+                />
+              </div>
             </a>
           </div>
           <div class="col-lg-6 wow fadeInRight" data-wow-delay="0.3s">
-            <a
-              href="contact.html"
-              class="d-flex align-items-center justify-content-between border bg-white rounded p-4"
-            >
+            <a href="contact.html" class="offer-card">
               <div>
-                <p class="text-muted mb-3">
+                <p class="offer-card-subtitle">
                   Deep cleaning, repasting &amp; fault diagnostics
                 </p>
-                <h3 class="text-primary">IT Service &amp; Upgrades</h3>
-                <h1 class="display-3 text-secondary mb-0">
-                  20% <span class="text-primary fw-normal">Off</span>
-                </h1>
+                <h3 class="offer-card-title">IT Service &amp; Upgrades</h3>
+                <p class="offer-card-metric">20% <span>Off</span></p>
               </div>
-              <img
-                src="img/categories/cooler.svg"
-                class="img-fluid rounded"
-                style="max-height: 150px"
-                alt="IT Service and Upgrades"
-              />
+              <div class="offer-card-media">
+                <img
+                  src="img/it_service.jpg"
+                  class="offer-card-img"
+                  alt="IT Service and Upgrades"
+                />
+              </div>
             </a>
           </div>
         </div>
@@ -436,60 +461,73 @@
     <div class="container-fluid py-5">
       <div class="container">
         <div class="row g-4">
+          <!-- Banner 1: AI Configurator -->
           <div class="col-lg-6 wow fadeInLeft" data-wow-delay="0.1s">
-            <a href="#ai-configurator">
-              <div class="bg-primary rounded position-relative overflow-hidden">
-                <img
-                  src="img/product-banner.jpg"
-                  class="img-fluid w-100 rounded"
-                  alt="OverClock AI Configurator"
-                />
-                <div
-                  class="position-absolute top-0 start-0 w-100 h-100 d-flex flex-column justify-content-center rounded p-4"
-                  style="background: rgba(23, 26, 36, 0.72)"
-                >
-                  <h3 class="display-5 text-white">
+            <div class="promo-banner-card banner-blue">
+              <div class="row g-0 align-items-center">
+                <div class="col-sm-7 promo-banner-body">
+                  <span class="promo-banner-badge badge-blue"
+                    >Smart Build Engine</span
+                  >
+                  <h3 class="promo-banner-title">
                     OverClock AI <br />
-                    <span class="text-secondary">PC Configurator</span>
+                    <span>PC Configurator</span>
                   </h3>
-                  <p class="fs-4 text-light">
-                    Instant compatibility check in under 5s
+                  <p class="promo-banner-desc">
+                    Instant compatibility check in under 5 seconds.
                   </p>
                   <a
                     href="#ai-configurator"
-                    class="btn btn-primary rounded-pill align-self-start py-2 px-4"
-                    >Start Build</a
+                    class="btn btn-primary rounded-pill py-2.5 px-4"
                   >
+                    Start Build <i class="fas fa-arrow-right ms-2 small"></i>
+                  </a>
+                </div>
+                <div class="col-sm-5 promo-banner-img-col">
+                  <div class="promo-banner-overlay d-none d-sm-block"></div>
+                  <img
+                    src="img/AI_Configurator.jpeg"
+                    class="promo-banner-img"
+                    alt="OverClock AI Configurator"
+                  />
                 </div>
               </div>
-            </a>
+            </div>
           </div>
+
+          <!-- Banner 2: Cooling & Cases -->
           <div class="col-lg-6 wow fadeInRight" data-wow-delay="0.2s">
-            <a href="shop.html">
-              <div
-                class="text-center bg-primary rounded position-relative overflow-hidden"
-              >
-                <img
-                  src="img/product-banner-2.jpg"
-                  class="img-fluid w-100"
-                  alt="Cooling and Airflow Deals"
-                />
-                <div
-                  class="position-absolute top-0 start-0 w-100 h-100 d-flex flex-column justify-content-center rounded p-4"
-                  style="background: rgba(27, 78, 162, 0.68)"
-                >
-                  <h2 class="display-2 text-secondary">UPGRADE</h2>
-                  <h4 class="display-5 text-white mb-4">
-                    Up To 25% Off Cooling &amp; Cases
-                  </h4>
+            <div class="promo-banner-card">
+              <div class="row g-0 align-items-center">
+                <div class="col-sm-7 promo-banner-body">
+                  <span class="promo-banner-badge badge-mint"
+                    >Upgrade Deals</span
+                  >
+                  <h3 class="promo-banner-title">
+                    Up To 25% Off <br />
+                    <span>Cooling &amp; Cases</span>
+                  </h3>
+                  <p class="promo-banner-desc">
+                    High-airflow chassis &amp; liquid coolers in stock.
+                  </p>
                   <a
                     href="shop.html"
-                    class="btn btn-secondary rounded-pill align-self-center py-2 px-4"
-                    >Shop Components</a
+                    class="btn btn-secondary rounded-pill py-2.5 px-4"
                   >
+                    Shop Components
+                    <i class="fas fa-shopping-cart ms-2 small"></i>
+                  </a>
+                </div>
+                <div class="col-sm-5 promo-banner-img-col">
+                  <div class="promo-banner-overlay d-none d-sm-block"></div>
+                  <img
+                    src="img/Cooling_Airflow.jpeg"
+                    class="promo-banner-img"
+                    alt="Cooling and Airflow Deals"
+                  />
                 </div>
               </div>
-            </a>
+            </div>
           </div>
         </div>
       </div>
@@ -503,7 +541,8 @@
           <div class="row g-4 align-items-center mb-4">
             <div class="col-lg-7">
               <h4 class="text-secondary text-uppercase fw-bold mb-2">
-                <i class="fas fa-microchip me-2"></i>Logica AI Compatibility Engine
+                <i class="fas fa-microchip me-2"></i>Logica AI Compatibility
+                Engine
               </h4>
               <h2 class="display-6 mb-2">Smart PC Configurator</h2>
               <p class="text-muted mb-0">
@@ -540,7 +579,9 @@
               >
               <select id="cfg-use-case" class="form-select">
                 <option value="gaming">Gaming (GPU Priority)</option>
-                <option value="workstation">Workstation (CPU/RAM Priority)</option>
+                <option value="workstation">
+                  Workstation (CPU/RAM Priority)
+                </option>
               </select>
             </div>
             <div class="col-md-3">
@@ -632,9 +673,11 @@
     <script src="lib/owlcarousel/owl.carousel.min.js"></script>
     <script src="js/pieces.js"></script>
     <script src="js/main.js"></script>
+    <script src="js/locale-currency.js"></script>
 
     <!-- OverClock Store API Integration (Logica_AI.py) -->
     <script src="js/logica_ai.js"></script>
     <script src="js/ai-search.js"></script>
+
   </body>
 </html>

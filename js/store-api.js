@@ -168,30 +168,30 @@
     function renderListCard(p) {
         const detailUrl = `single.html?id=${p.product_id}`;
         return `
-            <div class="col-lg-6">
+            <div class="col-md-6 col-xl-4">
                 <div class="products-mini-item border rounded">
                     <div class="row g-0">
-                        <div class="col-5 bg-white d-flex align-items-center justify-content-center">
-                            <div class="products-mini-img border-end h-100 d-flex align-items-center justify-content-center p-2">
-                                <img src="${escapeHtml(p.image_url)}" class="img-fluid" style="max-height: 140px; object-fit: contain;" alt="${escapeHtml(p.name)}">
+                        <div class="col-5">
+                            <div class="products-mini-img border-end h-100">
+                                <img src="${escapeHtml(p.image_url)}" class="img-fluid" alt="${escapeHtml(p.name)}" onerror="this.onerror=null;this.src='img/categories/case.svg';">
                                 <div class="products-mini-icon rounded-circle bg-primary">
-                                    <a href="${detailUrl}"><i class="fa fa-eye fa-1x text-white"></i></a>
+                                    <a href="${detailUrl}" aria-label="View ${escapeHtml(p.name)}"><i class="fa fa-eye fa-1x text-white"></i></a>
                                 </div>
                             </div>
                         </div>
                         <div class="col-7">
                             <div class="products-mini-content p-3">
-                                <small class="d-block mb-1 text-muted">${escapeHtml(p.category_name)}</small>
+                                <a href="shop.html?category=${encodeURIComponent(p.category_slug)}" class="d-block mb-1 small text-secondary">${escapeHtml(p.category_name)}</a>
                                 <a href="${detailUrl}" class="d-block h5 text-truncate" title="${escapeHtml(p.name)}">${escapeHtml(p.name)}</a>
                                 <del class="me-2 small text-muted">${formatRon(p.old_price_ron)}</del>
                                 <span class="text-primary fs-5 fw-bold d-block">${formatRon(p.price_ron)}</span>
                             </div>
                         </div>
                     </div>
-                    <div class="products-mini-add border-top p-3 d-flex justify-content-between align-items-center">
-                        <a href="${detailUrl}" class="btn btn-primary border-secondary rounded-pill py-1 px-3">
-                            <i class="fas fa-eye me-2"></i> Details
-                        </a>
+                    <div class="products-mini-add border-top p-3 d-flex justify-content-between align-items-center gap-2">
+                        <button type="button" class="btn btn-primary border-secondary rounded-pill py-1 px-3 js-quick-add" data-product-id="${p.product_id}">
+                            <i class="fas fa-shopping-cart me-2"></i>Add To Cart
+                        </button>
                         <small class="text-muted">Stock: ${p.stock_qty}</small>
                     </div>
                 </div>
@@ -263,7 +263,10 @@
             }
 
             gridEl.innerHTML = products.map(renderGridCard).join("");
-            if (listEl) listEl.innerHTML = products.map(renderListCard).join("");
+            if (listEl) {
+                listEl.innerHTML = products.map(renderListCard).join("");
+                bindQuickAddButtons(listEl, products);
+            }
             renderPagination();
         } catch (err) {
             console.error("Eroare la încărcarea catalogului:", err);
@@ -306,7 +309,6 @@
         }
     }
 
-    // 4. Populare single.html?id=<product_id>
     async function loadSingleProductPage() {
         const container = document.getElementById("single-product-container");
         if (!container) return;
@@ -315,7 +317,6 @@
         let productId = urlParams.get("id");
 
         try {
-            // Dacă userul intră direct pe single.html fără ?id=, luăm primul produs disponibil
             if (!productId) {
                 const { data: fallbackList } = await fetchJson("/api/products?limit=1");
                 if (!fallbackList.length) return;
@@ -338,19 +339,16 @@
             document.getElementById("sp-id").textContent = `#${product.product_id}`;
             document.getElementById("sp-stock").textContent =
                 product.stock_qty > 0 ? `${product.stock_qty} bucăți în stoc` : "Stoc epuizat";
+
             const addBtn = document.getElementById("sp-add-to-cart");
             if (addBtn) {
                 addBtn.onclick = () => {
-                const qtyVal = parseInt(document.getElementById("sp-qty")?.value || "1", 10);
-                addToCart(product, qtyVal);
-                addBtn.innerHTML = `<i class="fas fa-check me-2"></i> Added to Cart`;
-                setTimeout(() => {
-                    addBtn.innerHTML = `<i class="fa fa-shopping-bag me-2"></i> Add to Cart`;
-                }, 1400);
-            };
-        }    
+                    const qtyVal = parseInt(document.getElementById("sp-qty")?.value || "1", 10);
+                    addToCart(product, qtyVal);
+                    window.location.href = "cart.html";
+                };
+            }
 
-            // Încărcăm produse similare din aceeași categorie
             const relatedGrid = document.getElementById("related-products-grid");
             if (relatedGrid) {
                 const { data: related } = await fetchJson(
@@ -363,6 +361,170 @@
             console.error("Eroare la încărcarea produsului:", err);
             document.getElementById("sp-name").textContent = "Produsul nu a fost găsit în baza de date.";
         }
+    }
+    // =========================================================
+    // 5. COȘ DE CUMPĂRĂTURI (localStorage + Total Navbar + cart.html)
+    // =========================================================
+    const CART_KEY = "overclock_cart";
+
+    function getCart() {
+        try {
+            const raw = localStorage.getItem(CART_KEY);
+            const parsed = raw ? JSON.parse(raw) : [];
+            if (!Array.isArray(parsed)) return [];
+            return parsed.map((item) => {
+                const normalizedQty = Math.max(1, Number(item.qty ?? item.quantity ?? 1) || 1);
+                return {
+                    ...item,
+                    qty: normalizedQty,
+                    quantity: normalizedQty,
+                };
+            });
+        } catch {
+            return [];
+        }
+    }
+
+    function saveCart(items) {
+        const normalized = items.map((item) => {
+            const normalizedQty = Math.max(1, Number(item.qty ?? item.quantity ?? 1) || 1);
+            return {
+                ...item,
+                qty: normalizedQty,
+                quantity: normalizedQty,
+            };
+        });
+        localStorage.setItem(CART_KEY, JSON.stringify(normalized));
+        updateNavbarCartBadge();
+    }
+
+    function addToCart(product, quantity = 1) {
+        const qtyToAdd = Math.max(1, Number.isFinite(quantity) ? Math.floor(quantity) : 1);
+        const cart = getCart();
+        const existing = cart.find((item) => Number(item.product_id) === Number(product.product_id));
+
+        if (existing) {
+            existing.qty += qtyToAdd;
+            existing.quantity = existing.qty;
+        } else {
+            cart.push({
+                product_id: Number(product.product_id),
+                name: product.name,
+                category_name: product.category_name || "",
+                price_ron: Number(product.price_ron || 0),
+                image_url: product.image_url || "",
+                qty: qtyToAdd,
+                quantity: qtyToAdd,
+            });
+        }
+        saveCart(cart);
+    }
+
+    function updateNavbarCartBadge() {
+        const cart = getCart();
+        const totalRon = cart.reduce(
+            (sum, item) => sum + Number(item.price_ron || 0) * (item.qty || 1),
+            0
+        );
+        const formatted = `${Number(totalRon).toLocaleString("ro-RO", {
+            minimumFractionDigits: 0,
+            maximumFractionDigits: 2,
+        })} RON`;
+
+        document.querySelectorAll('a[href="cart.html"] span.text-dark').forEach((el) => {
+            el.textContent = formatted;
+        });
+    }
+
+    function initCartPageEvents() {
+        const tbody = document.getElementById("cart-items-body");
+        if (!tbody) return;
+
+        const subtotalEl = document.getElementById("cart-subtotal");
+        const totalEl = document.getElementById("cart-total");
+        const clearBtn =
+            document.getElementById("clear-cart-btn") ||
+            document.getElementById("clear-cart") ||
+            Array.from(document.querySelectorAll("button, a")).find(
+                (el) => el.textContent.trim().toLowerCase() === "clear cart"
+            );
+
+        if (clearBtn) {
+            clearBtn.addEventListener("click", (e) => {
+                e.preventDefault();
+                saveCart([]);
+                renderCart();
+            });
+        }
+
+        renderCart();
+
+        function renderCart() {
+            const cart = getCart();
+            if (!cart.length) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="6" class="text-center py-5">
+                            <p class="mb-3">Coșul tău este gol.</p>
+                            <a href="shop.html" class="btn btn-primary rounded-pill px-4">Înapoi la catalog</a>
+                        </td>
+                    </tr>`;
+                if (subtotalEl) subtotalEl.textContent = formatRon(0);
+                if (totalEl) totalEl.textContent = formatRon(0);
+                return;
+            }
+
+            let subtotal = 0;
+            tbody.innerHTML = cart
+                .map((item, idx) => {
+                    const line = item.price_ron * item.qty;
+                    subtotal += line;
+                    return `
+                        <tr>
+                            <td><img src="${escapeHtml(item.image_url)}" alt="" style="width:60px;height:60px;object-fit:contain;"></td>
+                            <td><a href="single.html?id=${item.product_id}">${escapeHtml(item.name)}</a></td>
+                            <td>${formatRon(item.price_ron)}</td>
+                            <td>
+                                <div class="input-group quantity" style="width:110px;">
+                                    <button type="button" class="btn btn-sm btn-minus rounded-circle bg-light border" data-idx="${idx}"><i class="fa fa-minus"></i></button>
+                                    <input type="text" class="form-control form-control-sm text-center border-0" value="${item.qty}" readonly>
+                                    <button type="button" class="btn btn-sm btn-plus rounded-circle bg-light border" data-idx="${idx}"><i class="fa fa-plus"></i></button>
+                                </div>
+                            </td>
+                            <td class="fw-bold">${formatRon(line)}</td>
+                            <td><button type="button" class="btn btn-sm btn-outline-danger" data-remove="${idx}"><i class="fa fa-times"></i></button></td>
+                        </tr>`;
+                })
+                .join("");
+
+            const shipping = subtotal >= 700 ? 0 : 25;
+            if (subtotalEl) subtotalEl.textContent = formatRon(subtotal);
+            if (totalEl) totalEl.textContent = formatRon(subtotal + shipping);
+
+            tbody.querySelectorAll("[data-idx]").forEach((btn) => {
+                btn.addEventListener("click", () => {
+                    const i = Number(btn.dataset.idx);
+                    const updated = getCart();
+                    if (!updated[i]) return;
+                    if (btn.classList.contains("btn-plus")) updated[i].qty += 1;
+                    else updated[i].qty = Math.max(1, updated[i].qty - 1);
+                    updated[i].quantity = updated[i].qty;
+                    saveCart(updated);
+                    renderCart();
+                });
+            });
+
+            tbody.querySelectorAll("[data-remove]").forEach((btn) => {
+                btn.addEventListener("click", () => {
+                    const i = Number(btn.dataset.remove);
+                    const updated = getCart().filter((_, idx) => idx !== i);
+                    saveCart(updated);
+                    renderCart();
+                });
+            });
+        }
+
+        renderCart();
     }
     // =========================================================
     // 6. PAGINA CHEACKOUT.HTML
@@ -517,6 +679,62 @@
         }
     }
 
+    function bindQuickAddButtons(container, products) {
+        if (!container || !Array.isArray(products)) return;
+        const byId = new Map(products.map((p) => [Number(p.product_id), p]));
+        container.querySelectorAll(".js-quick-add").forEach((btn) => {
+            btn.addEventListener("click", () => {
+                const product = byId.get(Number(btn.dataset.productId));
+                if (!product) return;
+                addToCart(product, 1);
+                const original = btn.innerHTML;
+                btn.innerHTML = '<i class="fas fa-check me-2"></i>Added';
+                setTimeout(() => {
+                    btn.innerHTML = original;
+                }, 1200);
+            });
+        });
+    }
+
+    async function loadBestsellerPage() {
+        const popularGrid = document.getElementById("bestseller-products-grid");
+        const flagshipGrid = document.getElementById("bestseller-top-grid");
+        if (!popularGrid && !flagshipGrid) return;
+
+        try {
+            if (popularGrid) {
+                const { data: popular } = await fetchJson("/api/products?sort=popular&limit=9");
+                if (popular.length) {
+                    popularGrid.innerHTML = popular.map(renderListCard).join("");
+                    bindQuickAddButtons(popularGrid, popular);
+                } else {
+                    popularGrid.innerHTML = `<div class="col-12 text-center py-4 text-muted">No bestseller products available.</div>`;
+                }
+            }
+            if (flagshipGrid) {
+                const { data: flagship } = await fetchJson("/api/products?sort=price_desc&limit=8");
+                if (flagship.length) {
+                    flagshipGrid.innerHTML = flagship.map(renderGridCard).join("");
+                } else {
+                    flagshipGrid.innerHTML = `<div class="col-12 text-center py-4 text-muted">No flagship components available.</div>`;
+                }
+            }
+        } catch (err) {
+            console.error("Eroare la încărcarea bestseller:", err);
+            const offlineHtml = `
+                <div class="col-12">
+                    <div class="bg-light border rounded p-4 text-center">
+                        <i class="fas fa-plug fa-2x text-secondary mb-3"></i>
+                        <h5 class="mb-2">Hardware catalog API offline</h5>
+                        <p class="text-muted mb-0">Start the FastAPI backend (<code>uvicorn Logica_AI:app --reload</code>) to load live OverClock Store bestsellers.</p>
+                    </div>
+                </div>
+            `;
+            if (popularGrid) popularGrid.innerHTML = offlineHtml;
+            if (flagshipGrid) flagshipGrid.innerHTML = offlineHtml;
+        }
+    }
+
     document.addEventListener("DOMContentLoaded", () => {
         loadCategories();
         loadFeaturedSidebar();
@@ -531,6 +749,10 @@
 
         if (document.getElementById("single-product-container")) {
             loadSingleProductPage();
+        }
+
+        if (document.getElementById("bestseller-products-grid") || document.getElementById("bestseller-top-grid")) {
+            loadBestsellerPage();
         }
     });
 

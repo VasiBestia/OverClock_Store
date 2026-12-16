@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>My Account | OverClock Store</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://use.fontawesome.com/releases/v5.15.4/css/all.css"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css"
+      rel="stylesheet"
+    />
+    <link href="lib/animate/animate.min.css" rel="stylesheet" />
+    <link href="css/bootstrap.min.css" rel="stylesheet" />
+    <link href="css/style.css" rel="stylesheet" />
+  </head>
+
+  <body>
+    <div id="navbar-placeholder"></div>
+
+    <div class="container-fluid page-header py-5">
+      <h1 class="text-center text-white display-6">
+        My Account &amp; Lab Portal
+      </h1>
+      <ol class="breadcrumb justify-content-center mb-0">
+        <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+        <li class="breadcrumb-item active text-white">Account Dashboard</li>
+      </ol>
+    </div>
+
+    <div class="container py-5">
+      <div
+        id="acc-guest-banner"
+        class="alert alert-warning d-none justify-content-between align-items-center flex-wrap gap-2 mb-4"
+      >
+        <span
+          >You are browsing as a guest. Sign in or create an account to persist
+          builds, orders, and tickets in SQL Server.</span
+        >
+        <div class="d-flex gap-2">
+          <a href="login.html" class="btn btn-sm btn-primary rounded-pill px-3"
+            >Sign In</a
+          >
+          <a
+            href="register.html"
+            class="btn btn-sm btn-secondary rounded-pill px-3"
+            >Create Account</a
+          >
+        </div>
+      </div>
+
+      <div class="row g-4">
+        <!-- Sidebar -->
+        <div class="col-lg-3">
+          <div class="oc-account-sidebar">
+            <div
+              class="d-flex align-items-center gap-3 pb-3 mb-3 border-bottom"
+            >
+              <div class="oc-avatar-circle" id="acc-avatar">OC</div>
+              <div class="overflow-hidden">
+                <h6 class="mb-0 text-truncate" id="acc-profile-name">
+                  Guest Enthusiast
+                </h6>
+                <small
+                  class="text-muted d-block text-truncate"
+                  id="acc-profile-email"
+                >
+                  guest@overclockstore.ro
+                </small>
+              </div>
+            </div>
+
+            <div class="oc-account-nav">
+              <button
+                type="button"
+                class="oc-account-nav-btn active"
+                data-panel="builds"
+              >
+                <span><i class="fas fa-desktop me-2"></i>Saved AI Builds</span>
+                <span
+                  class="badge bg-primary rounded-pill"
+                  id="acc-builds-count"
+                  >0</span
+                >
+              </button>
+              <button
+                type="button"
+                class="oc-account-nav-btn"
+                data-panel="orders"
+              >
+                <span><i class="fas fa-box-open me-2"></i>Order History</span>
+                <span
+                  class="badge bg-primary rounded-pill"
+                  id="acc-orders-count"
+                  >0</span
+                >
+              </button>
+              <button
+                type="button"
+                class="oc-account-nav-btn"
+                data-panel="tickets"
+              >
+                <span><i class="fas fa-wrench me-2"></i>Service Tickets</span>
+                <span
+                  class="badge bg-primary rounded-pill"
+                  id="acc-tickets-count"
+                  >0</span
+                >
+              </button>
+              <button
+                type="button"
+                class="oc-account-nav-btn"
+                data-panel="settings"
+              >
+                <span
+                  ><i class="fas fa-sliders-h me-2"></i>Account Settings</span
+                >
+              </button>
+              <a href="cart.html" class="oc-account-nav-btn">
+                <span><i class="fas fa-shopping-cart me-2"></i>My Cart</span>
+                <i class="fas fa-chevron-right small"></i>
+              </a>
+              <button
+                type="button"
+                class="oc-account-nav-btn text-danger"
+                id="acc-signout-btn"
+              >
+                <span><i class="fas fa-sign-out-alt me-2"></i>Sign Out</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Main Panels -->
+        <div class="col-lg-9">
+          <!-- Panel 1: Saved AI Builds -->
+          <div class="oc-account-panel" id="panel-builds">
+            <div
+              class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4"
+            >
+              <div>
+                <h4 class="mb-1">Saved AI Builds</h4>
+                <p class="text-muted small mb-0">
+                  Configurations saved in <code>dbo.saved_builds</code> with
+                  verified socket &amp; PSU compatibility.
+                </p>
+              </div>
+              <a
+                href="index.html#ai-configurator"
+                class="btn btn-primary rounded-pill px-4"
+              >
+                <i class="fas fa-plus me-2"></i>New AI Build
+              </a>
+            </div>
+            <div id="acc-builds-list" class="d-flex flex-column gap-3"></div>
+          </div>
+
+          <!-- Panel 2: Order History -->
+          <div class="oc-account-panel d-none" id="panel-orders">
+            <div
+              class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4"
+            >
+              <div>
+                <h4 class="mb-1">Order History</h4>
+                <p class="text-muted small mb-0">
+                  Live order records fetched from <code>dbo.orders</code> &amp;
+                  <code>dbo.order_items</code>.
+                </p>
+              </div>
+              <a href="shop.html" class="btn btn-secondary rounded-pill px-4"
+                >Browse Hardware</a
+              >
+            </div>
+            <div id="acc-orders-list" class="d-flex flex-column gap-3"></div>
+          </div>
+
+          <!-- Panel 3: Service Tickets & IT Diagnostics -->
+          <div class="oc-account-panel d-none" id="panel-tickets">
+            <div class="mb-4">
+              <h4 class="mb-1">IT Service &amp; Diagnostics Tickets</h4>
+              <p class="text-muted small mb-0">
+                Book thermal repasting, BIOS recovery, or custom loop
+                maintenance (saved in <code>dbo.service_tickets</code>).
+              </p>
+            </div>
+
+            <form id="oc-ticket-form" class="oc-item-card mb-4">
+              <h6 class="text-secondary mb-3">Open New Service Request</h6>
+              <div class="row g-3">
+                <div class="col-md-5">
+                  <label for="ticket-service" class="form-label small"
+                    >Service Type</label
+                  >
+                  <select id="ticket-service" class="form-select">
+                    <option value="Full Thermal Repaste & Dust Clean">
+                      Full Thermal Repaste &amp; Dust Clean
+                    </option>
+                    <option value="Custom PC Assembly & OCCT Stress Test">
+                      Custom PC Assembly &amp; OCCT Stress Test
+                    </option>
+                    <option value="Hardware Fault Diagnostics">
+                      Hardware Fault Diagnostics
+                    </option>
+                    <option value="BIOS Update & RAM XMP/EXPO Tuning">
+                      BIOS Update &amp; RAM XMP/EXPO Tuning
+                    </option>
+                  </select>
+                </div>
+                <div class="col-md-7">
+                  <label for="ticket-notes" class="form-label small"
+                    >System Specs / Issue Description</label
+                  >
+                  <input
+                    type="text"
+                    id="ticket-notes"
+                    class="form-control"
+                    placeholder="e.g. Ryzen 7 7800X3D + RTX 4070 Super, hotspot repaste"
+                    required
+                  />
+                </div>
+                <div class="col-12 text-end">
+                  <button
+                    type="submit"
+                    class="btn btn-primary rounded-pill px-4"
+                  >
+                    <i class="fas fa-paper-plane me-2"></i>Submit Service Ticket
+                  </button>
+                </div>
+              </div>
+            </form>
+
+            <div id="acc-tickets-list" class="d-flex flex-column gap-3"></div>
+          </div>
+
+          <!-- Panel 4: Account Settings -->
+          <div class="oc-account-panel d-none" id="panel-settings">
+            <h4 class="mb-1">Account Settings</h4>
+            <p class="text-muted small mb-4">
+              Synced directly with <code>dbo.customers</code> in
+              <code>OverClock_Store_DB</code>.
+            </p>
+            <div id="settings-feedback" class="mb-3 d-none"></div>
+            <form id="oc-settings-form" class="row g-3">
+              <div class="col-md-6">
+                <label for="set-name" class="form-label">Full Name</label>
+                <input
+                  type="text"
+                  id="set-name"
+                  class="form-control"
+                  required
+                />
+              </div>
+              <div class="col-md-6">
+                <label for="set-email" class="form-label"
+                  >Email (Account ID)</label
+                >
+                <input
+                  type="email"
+                  id="set-email"
+                  class="form-control"
+                  readonly
+                />
+              </div>
+              <div class="col-md-6">
+                <label for="set-phone" class="form-label">Phone</label>
+                <input type="tel" id="set-phone" class="form-control" />
+              </div>
+              <div class="col-md-6">
+                <label for="set-city" class="form-label">City</label>
+                <input type="text" id="set-city" class="form-control" />
+              </div>
+              <div class="col-12">
+                <label for="set-address" class="form-label"
+                  >Delivery Address</label
+                >
+                <input type="text" id="set-address" class="form-control" />
+              </div>
+              <div class="col-12 text-end mt-3">
+                <button type="submit" class="btn btn-primary rounded-pill px-4">
+                  <i class="fas fa-save me-2"></i>Save to SQL Server
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="footer-placeholder"></div>
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/pieces.js"></script>
+    <script src="js/store-api.js"></script>
+    <script src="js/account.js"></script>
+  </body>
+</html>

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Sign In | OverClock Store</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://use.fontawesome.com/releases/v5.15.4/css/all.css"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css"
+      rel="stylesheet"
+    />
+    <link href="lib/animate/animate.min.css" rel="stylesheet" />
+    <link href="css/bootstrap.min.css" rel="stylesheet" />
+    <link href="css/style.css" rel="stylesheet" />
+  </head>
+
+  <body>
+    <div id="navbar-placeholder"></div>
+
+    <div class="container-fluid page-header py-5">
+      <h1 class="text-center text-white display-6">OverClock Member Sign In</h1>
+      <ol class="breadcrumb justify-content-center mb-0">
+        <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+        <li class="breadcrumb-item active text-white">Sign In</li>
+      </ol>
+    </div>
+
+    <div class="container py-5">
+      <div class="oc-auth-card">
+        <div class="oc-auth-switch-bar">
+          <a href="login.html" class="oc-auth-switch-link active">Sign In</a>
+          <a href="register.html" class="oc-auth-switch-link">Create Account</a>
+        </div>
+
+        <div id="auth-feedback" class="mb-3 d-none"></div>
+
+        <form id="oc-signin-form">
+          <div class="mb-3">
+            <label for="login-email" class="form-label">Email Address</label>
+            <input
+              type="email"
+              id="login-email"
+              class="form-control"
+              placeholder="enthusiast@overclockstore.ro"
+              required
+            />
+          </div>
+          <div class="mb-3">
+            <label for="login-password" class="form-label">Password</label>
+            <input
+              type="password"
+              id="login-password"
+              class="form-control"
+              placeholder="••••••••"
+              required
+            />
+          </div>
+          <div class="d-flex justify-content-between align-items-center mb-4">
+            <div class="form-check">
+              <input
+                class="form-check-input"
+                type="checkbox"
+                id="remember-me"
+                checked
+              />
+              <label class="form-check-label small" for="remember-me"
+                >Keep me signed in</label
+              >
+            </div>
+            <a href="register.html" class="small text-secondary"
+              >New here? Create account</a
+            >
+          </div>
+          <button
+            type="submit"
+            id="login-submit-btn"
+            class="btn btn-primary w-100 rounded-pill py-2"
+          >
+            <i class="fas fa-sign-in-alt me-2"></i>Sign In to OverClock Store
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <div id="footer-placeholder"></div>
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/pieces.js"></script>
+    <script src="js/store-api.js"></script>
+    <script src="js/account.js"></script>
+  </body>
+</html>
