@@ -63,7 +63,7 @@
 
     const role = el("small", "text-uppercase text-muted fw-semibold", part.role);
     const title = el("a", "fw-semibold text-decoration-none d-block mt-1 mb-1", part.name);
-    title.href = `single.html?id=${encodeURIComponent(part.product_id)}`;
+    title.href = `/html/single.html?id=${encodeURIComponent(part.product_id)}`;
 
     const meta = part.meta ? el("div", "small text-muted mb-2", part.meta) : el("div", "mb-2");
     const footer = el("div", "mt-auto d-flex justify-content-between align-items-center pt-2 border-top");
@@ -138,7 +138,7 @@
         const roleTd = el("td", "text-nowrap fw-semibold small", comp.role);
         const nameTd = el("td");
         const link = el("a", "text-decoration-none fw-semibold", comp.name);
-        link.href = `single.html?id=${encodeURIComponent(comp.product_id)}`;
+        link.href = `/html/single.html?id=${encodeURIComponent(comp.product_id)}`;
         nameTd.append(link);
         if (comp.is_anchor) {
           nameTd.append(el("span", "badge bg-primary ms-2", "Produs selectat"));

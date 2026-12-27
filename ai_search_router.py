@@ -80,30 +80,54 @@ ALLOWED_PRODUCTS_QUERY_PARAMS: Final[frozenset[str]] = frozenset(
     }
 )
 
-CATEGORY_PATTERNS: Final[tuple[tuple[CategoryKey, re.Pattern[str]], ...]] = (
+CATEGORY_PATTERNS: Final[
+    tuple[tuple[CategoryKey, re.Pattern[str]], ...]
+] = (
     (
         "motherboard",
-        re.compile(r"\b(placi de baza|placa de baza|motherboard|mobo|mainboard)\b"),
+        re.compile(
+            r"\b(placi de baza|placa de baza|motherboard|mobo|mainboard)\b"
+        ),
     ),
     (
         "gpu",
         re.compile(
-            r"\b(placi video|placa video|gpu|video card|graphics card|grafica|rtx|gtx|radeon|rx\s*\d|arc\s*[ab]\d)\b"
+            r"\b(placi video|placa video|gpu|video card|graphics card|"
+            r"grafica|rtx|gtx|radeon|rx\s*\d|arc\s*[ab]\d)\b"
         ),
     ),
     (
         "cpu",
         re.compile(
-            r"\b(procesoare|procesor|cpu|processor|ryzen|core\s+i[3579]|core\s+ultra|threadripper)\b"
+            r"\b(procesoare|procesor|cpu|processor|ryzen|core\s+i[3579]|"
+            r"core\s+ultra|threadripper)\b"
         ),
     ),
-    ("ram", re.compile(r"\b(ram|memorii ram|memorie ram|ddr[345]|kit ram|dimm)\b")),
-    ("psu", re.compile(r"\b(surse|sursa|psu|power supply|alimentare)\b")),
-    ("cooler", re.compile(r"\b(cooler|coolere|racire|aio|heatsink|water\s*cooler)\b")),
-    ("case", re.compile(r"\b(carcase|carcasa|pc case|tower|chassis)\b")),
+    (
+        "ram",
+        re.compile(
+            r"\b(ram|memorii ram|memorie ram|ddr[345]|kit ram|dimm)\b"
+        ),
+    ),
+    (
+        "psu",
+        re.compile(r"\b(surse|sursa|psu|power supply|alimentare)\b"),
+    ),
+    (
+        "cooler",
+        re.compile(
+            r"\b(cooler|coolere|racire|aio|heatsink|water\s*cooler)\b"
+        ),
+    ),
+    (
+        "case",
+        re.compile(r"\b(carcase|carcasa|pc case|tower|chassis)\b"),
+    ),
     (
         "storage",
-        re.compile(r"\b(ssd|hdd|nvme|stocare|storage|hard\s*drive|hard\s*disk)\b"),
+        re.compile(
+            r"\b(ssd|hdd|nvme|stocare|storage|hard\s*drive|hard\s*disk)\b"
+        ),
     ),
 )
 
@@ -202,52 +226,113 @@ BRAND_DISPLAY: Final[dict[str, str]] = {
     "inno3d": "Inno3D",
 }
 
-FAMILY_PATTERNS: Final[tuple[tuple[re.Pattern[str], CategoryKey | None, str | None], ...]] = (
-    (re.compile(r"\b(rtx\s*(?:geforce\s+)?\d{4}(?:\s*ti)?(?:\s*super)?)\b"), "gpu", "NVIDIA"),
-    (re.compile(r"\b(gtx\s*(?:geforce\s+)?\d{3,4}(?:\s*ti)?(?:\s*super)?)\b"), "gpu", "NVIDIA"),
-    (re.compile(r"\b(rx\s*(?:radeon\s+)?\d{3,4}(?:\s*xtx|\s*xt|\s*gre)?)\b"), "gpu", "AMD"),
+FAMILY_PATTERNS: Final[
+    tuple[tuple[re.Pattern[str], CategoryKey | None, str | None], ...]
+] = (
+    (
+        re.compile(
+            r"\b(rtx\s*(?:geforce\s+)?\d{4}(?:\s*ti)?"
+            r"(?:\s*super)?)\b"
+        ),
+        "gpu",
+        "NVIDIA",
+    ),
+    (
+        re.compile(
+            r"\b(gtx\s*(?:geforce\s+)?\d{3,4}(?:\s*ti)?"
+            r"(?:\s*super)?)\b"
+        ),
+        "gpu",
+        "NVIDIA",
+    ),
+    (
+        re.compile(
+            r"\b(rx\s*(?:radeon\s+)?\d{3,4}(?:\s*xtx|\s*xt|\s*gre)?)\b"
+        ),
+        "gpu",
+        "AMD",
+    ),
     (re.compile(r"\b(arc\s*[ab]\d{3})\b"), "gpu", "Intel"),
-    (re.compile(r"\b(ryzen\s*[3579](?:\s*\d{4}[a-z0-9]*)?)\b"), "cpu", "AMD"),
-    (re.compile(r"\b(core\s*i[3579](?:[-\s]?\d{4,5}[a-z0-9]*)?)\b"), "cpu", "Intel"),
-    (re.compile(r"\b(core\s*ultra\s*[579](?:\s*\d{3}[a-z]*)?)\b"), "cpu", "Intel"),
-    (re.compile(r"\b(threadripper(?:\s*\d{4}[a-z]*)?)\b"), "cpu", "AMD"),
+    (
+        re.compile(r"\b(ryzen\s*[3579](?:\s*\d{4}[a-z0-9]*)?)\b"),
+        "cpu",
+        "AMD",
+    ),
+    (
+        re.compile(
+            r"\b(core\s*i[3579](?:[-\s]?\d{4,5}[a-z0-9]*)?)\b"
+        ),
+        "cpu",
+        "Intel",
+    ),
+    (
+        re.compile(
+            r"\b(core\s*ultra\s*[579](?:\s*\d{3}[a-z]*)?)\b"
+        ),
+        "cpu",
+        "Intel",
+    ),
+    (
+        re.compile(r"\b(threadripper(?:\s*\d{4}[a-z]*)?)\b"),
+        "cpu",
+        "AMD",
+    ),
 )
 
 COMPAT_PATTERN: Final[re.Pattern[str]] = re.compile(
-    r"\b(compatibil|compatibila|compatibilitate|se potriveste|merge cu|works with|compatible|fit in|bottleneck)\b|\bmerge\b.+\bcu\b|\bse potriveste\b.+\bcu\b"
+    r"\b(compatibil|compatibila|compatibilitate|se potriveste|"
+    r"merge cu|works with|compatible|fit in|bottleneck)\b|"
+    r"\bmerge\b.+\bcu\b|\bse potriveste\b.+\bcu\b"
 )
 BUILD_PATTERN: Final[re.Pattern[str]] = re.compile(
-    r"\b(build|configuratie|sistem complet|calculator complet|pc complet|pc de gaming|pc pentru|setup complet|asamblare)\b"
+    r"\b(build|configuratie|sistem complet|calculator complet|"
+    r"pc complet|pc de gaming|pc pentru|setup complet|asamblare)\b"
 )
 NEGATION_PATTERN: Final[re.Pattern[str]] = re.compile(
-    r"\b(fara|without|except|exclude|exclud|nu vreau|nu doresc|do not want|not\s+(?:amd|intel|nvidia|ddr4|ddr5|ssd|hdd)|no\s+(?:amd|intel|nvidia|ddr4|ddr5|ssd|hdd))\b"
+    r"\b(fara|without|except|exclude|exclud|nu vreau|nu doresc|"
+    r"do not want|not\s+(?:amd|intel|nvidia|ddr4|ddr5|ssd|hdd)|"
+    r"no\s+(?:amd|intel|nvidia|ddr4|ddr5|ssd|hdd))\b"
 )
 HW_UPPER_CEILING_PATTERN: Final[re.Pattern[str]] = re.compile(
-    r"\b(?:sub|under|below|max|maxim|cel mult|at most|pana la|up to|<=|<)\s*(\d+(?:[.,]\d+)?)\s*(core|cores|nuclee|nucleu|gb|tb|w|watt|watts|wati)\b"
+    r"\b(?:sub|under|below|max|maxim|cel mult|at most|pana la|"
+    r"up to|<=|<)\s*(\d+(?:[.,]\d+)?)\s*(core|cores|nuclee|"
+    r"nucleu|gb|tb|w|watt|watts|wati)\b"
 )
 HW_RANGE_PATTERN: Final[re.Pattern[str]] = re.compile(
-    r"\b(\d+)\s*(?:-|–|pana la|to|si)\s*(\d+)\s*(core|cores|nuclee|gb|tb|w|watt|watts|wati)\b"
+    r"\b(\d+)\s*(?:-|–|pana la|to|si)\s*(\d+)\s*"
+    r"(core|cores|nuclee|gb|tb|w|watt|watts|wati)\b"
 )
 UNSUPPORTED_SPEC_PATTERN: Final[re.Pattern[str]] = re.compile(
-    r"\b(ray\s*tracing|dlss|fsr|wifi\s*[67]|bluetooth|thunderbolt|cas\s*latency|cl\d{2}|atx\s*3\.?[01]|rgb|decibel|zgomot|noise|clearance|inaltime\s+cooler|lungime\s+gpu)\b"
+    r"\b(ray\s*tracing|dlss|fsr|wifi\s*[67]|bluetooth|"
+    r"thunderbolt|cas\s*latency|cl\d{2}|atx\s*3\.?[01]|rgb|"
+    r"decibel|zgomot|noise|clearance|inaltime\s+cooler|"
+    r"lungime\s+gpu)\b"
 )
 BUDGET_RANGE_PATTERN: Final[re.Pattern[str]] = re.compile(
-    r"(?:intre\s+)?(\d[\d.,]*)\s*(?:-|–|pana la|to|si)\s*(\d[\d.,]*)\s*(lei|ron|usd|eur|euro|gbp|lire|\$|€|£)"
+    r"(?:intre\s+)?(\d[\d.,]*)\s*(?:-|–|pana la|to|si)\s*"
+    r"(\d[\d.,]*)\s*(lei|ron|usd|eur|euro|gbp|lire|\$|€|£)"
 )
 CURRENCY_PATTERN: Final[re.Pattern[str]] = re.compile(
-    r"(?P<prefix>\$|€|£)?\s*(?P<amount>\d{1,3}(?:[.,]\d{3})+|\d+(?:[.,]\d+)?)(?P<k>k)?\s*(?P<suffix>lei|ron|usd|dolari|dollar|dollars|eur|euro|gbp|lire|pounds?|\$|€|£|chf|pln|huf)?"
+    r"(?P<prefix>\$|€|£)?\s*"
+    r"(?P<amount>\d{1,3}(?:[.,]\d{3})+|\d+(?:[.,]\d+)?)"
+    r"(?P<k>k)?\s*(?P<suffix>lei|ron|usd|dolari|dollar|dollars|"
+    r"eur|euro|gbp|lire|pounds?|\$|€|£|chf|pln|huf)?"
 )
 HW_UNIT_AFTER_PATTERN: Final[re.Pattern[str]] = re.compile(
-    r"^\s*(?:gb|tb|mb|mhz|ghz|w|watt|watts|wati|core|cores|nuclee|nucleu|p|hz|mm|cm|x\s*\d)"
+    r"^\s*(?:gb|tb|mb|mhz|ghz|w|watt|watts|wati|core|cores|"
+    r"nuclee|nucleu|p|hz|mm|cm|x\s*\d)"
 )
 MODEL_BEFORE_PATTERN: Final[re.Pattern[str]] = re.compile(
-    r"(?:rtx|gtx|rx|ddr|ryzen|core|i[3579]|ultra|arc|am|lga|b|x|z|h|a|gen|pcie|usb|cat)\s*[-]?$"
+    r"(?:rtx|gtx|rx|ddr|ryzen|core|i[3579]|ultra|arc|am|lga|"
+    r"b|x|z|h|a|gen|pcie|usb|cat)\s*[-]?$"
 )
 STRICT_BUDGET_PREFIX: Final[re.Pattern[str]] = re.compile(
-    r"(?:\b(?:sub|under|below|mai putin de|mai ieftin de)\s*|<)\s*$"
+    r"(?:\b(?:sub|under|below|mai putin de|mai ieftin de)\s*|<)"
+    r"\s*$"
 )
 BUDGET_KEYWORD_PATTERN: Final[re.Pattern[str]] = re.compile(
-    r"(?:\b(?:buget|budget|sub|under|below|pana in|pana la|max|maxim|up to|at most|pret|price|cost|in)\s*|<=|<)\s*$"
+    r"(?:\b(?:buget|budget|sub|under|below|pana in|pana la|max|"
+    r"maxim|up to|at most|pret|price|cost|in)\s*|<=|<)\s*$"
 )
 REQUIRED_BRAND_PATTERN: Final[re.Pattern[str]] = re.compile(
     r"\b(?:doar|only|strict|numai|exclusiv|must be|obligatoriu)\b"
@@ -293,7 +378,7 @@ class Criteria(BaseModel):
 
 
 class _IpRateLimiter:
-    """Sliding-window in-memory limiter; counter-ele se reseteaza la restart de proces."""
+    """Sliding-window limiter; contorii se reseteaza la restart."""
 
     def __init__(self, limit: int, window_seconds: float) -> None:
         self._limit = limit
@@ -312,7 +397,11 @@ class _IpRateLimiter:
                 return max(1, math.ceil(self._window - (now - bucket[0])))
             bucket.append(now)
             if len(self._hits) > 4096:
-                stale = [ip for ip, q in self._hits.items() if not q or q[-1] <= cutoff]
+                stale = [
+                    ip
+                    for ip, q in self._hits.items()
+                    if not q or q[-1] <= cutoff
+                ]
                 for ip in stale:
                     del self._hits[ip]
             return None
@@ -358,14 +447,19 @@ def plain(raw: str) -> str:
     for src, dst in DIACRITIC_MAP.items():
         lowered = lowered.replace(src, dst)
     decomposed = unicodedata.normalize("NFKD", lowered)
-    stripped = "".join(ch for ch in decomposed if not unicodedata.combining(ch))
+    stripped = "".join(
+        ch for ch in decomposed if not unicodedata.combining(ch)
+    )
     return re.sub(r"\s+", " ", stripped).strip()
 
 
 def _error_response(
     status: int, code: str, message: str, retry_after: int | None = None
 ) -> JSONResponse:
-    headers = {"Cache-Control": "no-store", "X-Content-Type-Options": "nosniff"}
+    headers = {
+        "Cache-Control": "no-store",
+        "X-Content-Type-Options": "nosniff",
+    }
     if retry_after is not None:
         headers["Retry-After"] = str(retry_after)
     return JSONResponse(
@@ -410,15 +504,18 @@ def _map_currency(prefix: str | None, suffix: str | None) -> CurrencyKey | None:
 def read_budget(norm: str) -> BudgetParse:
     if BUDGET_RANGE_PATTERN.search(norm):
         return BudgetParse(
-            issue="Intervalele de buget nu sunt suportate direct; specifica o limita superioara unica in RON (ex: sub 2500 lei)."
+            issue=(
+                "Intervalele de buget nu sunt suportate direct; specifica "
+                "o limita superioara unica in RON (ex: sub 2500 lei)."
+            )
         )
 
     matches: list[tuple[float, CurrencyKey | None, bool]] = []
     for m in CURRENCY_PATTERN.finditer(norm):
         prefix = m.group("prefix")
         suffix = m.group("suffix")
-        after = norm[m.end() : m.end() + 14]
-        before = norm[max(0, m.start() - 18) : m.start()]
+        after = norm[m.end():m.end()+14]
+        before = norm[max(0, m.start() - 18):m.start()]
         has_k = bool(m.group("k"))
 
         if not prefix and not suffix and HW_UNIT_AFTER_PATTERN.search(after):
@@ -426,14 +523,23 @@ def read_budget(norm: str) -> BudgetParse:
         if not prefix and not suffix and MODEL_BEFORE_PATTERN.search(before):
             continue
         # Evita interpretarea rezolutiei "4k" sau "2k" drept buget in mii.
-        if has_k and not prefix and not suffix and m.group("amount") in {"2", "4", "8"}:
+        if (
+            has_k
+            and not prefix
+            and not suffix
+            and m.group("amount") in {"2", "4", "8"}
+        ):
             continue
 
         has_budget_kw = bool(BUDGET_KEYWORD_PATTERN.search(before))
         currency = _map_currency(prefix, suffix)
         if currency is None and not has_budget_kw:
             continue
-        if not prefix and not suffix and re.search(r"\b(?:pentru|for)\s+$", before):
+        if (
+            not prefix
+            and not suffix
+            and re.search(r"\b(?:pentru|for)\s+$", before)
+        ):
             continue
 
         val = _normalize_amount(m.group("amount"), has_k)
@@ -447,19 +553,25 @@ def read_budget(norm: str) -> BudgetParse:
         return BudgetParse()
     if len(matches) > 1:
         return BudgetParse(
-            issue="Am detectat mai multe sume in cerere; indica un singur plafon maxim de buget in RON."
+            issue=(
+                "Am detectat mai multe sume in cerere; indica un singur "
+                "plafon maxim de buget in RON."
+            )
         )
 
     amount, currency, exclusive = matches[0]
-    effective_currency: CurrencyKey = currency if currency is not None else "RON"
+    effective_currency: CurrencyKey = (
+        currency if currency is not None else "RON"
+    )
     if effective_currency != "RON":
         return BudgetParse(
             amount=amount,
             currency=effective_currency,
             exclusive=exclusive,
             issue=(
-                f"Preturile din OverClock Store sunt stocate in RON. Nu se face conversie automata din {effective_currency}; "
-                "reformuleaza bugetul in lei/RON."
+                "Preturile din OverClock Store sunt stocate in RON. "
+                "Nu se face conversie automata din "
+                f"{effective_currency}; reformuleaza bugetul in lei/RON."
             ),
         )
     return BudgetParse(amount=amount, currency="RON", exclusive=exclusive)
@@ -494,16 +606,27 @@ def query_issue(
     norm: str, cat: CategoryKey | None, intent: IntentKey | None
 ) -> str | None:
     if NEGATION_PATTERN.search(norm):
-        return "Excluderile si negatiile (ex: 'fara AMD', 'except') nu sunt suportate; specifica pozitiv caracteristicile dorite."
+        return (
+            "Excluderile si negatiile (ex: 'fara AMD', 'except') nu sunt "
+            "suportate; specifica pozitiv caracteristicile dorite."
+        )
     if HW_UPPER_CEILING_PATTERN.search(norm):
-        return "Plafoanele superioare pentru specificatii hardware (ex: 'maxim 8 nuclee') nu sunt suportate; cautarea locala aplica doar praguri minime."
+        return (
+            "Plafoanele superioare pentru specificatii hardware "
+            "(ex: 'maxim 8 nuclee') nu sunt suportate; cautarea locala "
+            "aplica doar praguri minime."
+        )
     if HW_RANGE_PATTERN.search(norm):
-        return "Intervalele numerice pentru specificatii hardware nu sunt suportate; indica o singura valoare minima."
+        return (
+            "Intervalele numerice pentru specificatii hardware nu sunt "
+            "suportate; indica o singura valoare minima."
+        )
     m_unsup = UNSUPPORTED_SPEC_PATTERN.search(norm)
     if m_unsup:
         return (
-            f"Atributul '{m_unsup.group(0)}' nu este indexat in schema SQL curenta; "
-            "cauta dupa categorie, marca, buget in RON, nuclee, VRAM, capacitate sau putere (W)."
+            f"Atributul '{m_unsup.group(0)}' nu este indexat in schema "
+            "SQL curenta; cauta dupa categorie, marca, buget in RON, "
+            "nuclee, VRAM, capacitate sau putere (W)."
         )
 
     if intent not in {"build_request", "compatibility_check"}:
@@ -511,8 +634,8 @@ def query_issue(
         for group_cat, competitors in COMPETING_BRAND_GROUPS:
             if cat == group_cat and len(brands_lower & competitors) >= 2:
                 return (
-                    f"Ai mentionat mai multe marci concurente pentru {group_cat.upper()}; "
-                    "alege una singura pentru filtrare."
+                    f"Ai mentionat mai multe marci concurente pentru "
+                    f"{group_cat.upper()}; alege una singura pentru filtrare."
                 )
     return None
 
@@ -523,13 +646,17 @@ def scope_issue(
     if not scope:
         return None
     if scope == "service":
-        return "Pentru programari sau diagnostice service foloseste sectiunea Service din cont (POST /api/account/tickets)."
+        return (
+            "Pentru programari sau diagnostice service foloseste sectiunea "
+            "Service din cont (POST /api/account/tickets)."
+        )
     if intent in {"build_request", "compatibility_check"}:
         return None
     if cat is not None and cat not in SCOPE_ALLOWED_CATEGORIES[scope]:
         return (
             f"Categoria '{cat}' nu apartine filtrului activ '{scope}'. "
-            "Schimba zona de cautare sau reformuleaza pentru componentele permise."
+            "Schimba zona de cautare sau reformuleaza pentru "
+            "componentele permise."
         )
     return None
 
@@ -537,9 +664,15 @@ def scope_issue(
 def extract_usage(norm: str) -> UsageKey | None:
     if re.search(r"\b(gaming|jocuri|joc)\b", norm):
         return "gaming"
-    if re.search(r"\b(editare video|video editing|premiere|davinci|montaj)\b", norm):
+    if re.search(
+        r"\b(editare video|video editing|premiere|davinci|montaj)\b",
+        norm,
+    ):
         return "video_editing"
-    if re.search(r"\b(workstation|randare|3d|blender|cad|compilare)\b", norm):
+    if re.search(
+        r"\b(workstation|randare|3d|blender|cad|compilare)\b",
+        norm,
+    ):
         return "workstation"
     if re.search(r"\b(office|birou|browsing|scoala)\b", norm):
         return "office"
@@ -616,9 +749,17 @@ def interpret_local(
     for f_pat, f_cat, f_vendor in FAMILY_PATTERNS:
         mf = f_pat.search(norm)
         if mf:
-            raw_family = re.sub(r"\b(?:geforce|radeon)\s+", "", mf.group(1))
-            raw_family = re.sub(r"\b(rtx|gtx|rx)(\d)", r"\1 \2", raw_family)
-            raw_family = re.sub(r"(\d)(ti|super|xtx|xt|gre)\b", r"\1 \2", raw_family)
+            raw_family = re.sub(
+                r"\b(?:geforce|radeon)\s+", "", mf.group(1)
+            )
+            raw_family = re.sub(
+                r"\b(rtx|gtx|rx)(\d)", r"\1 \2", raw_family
+            )
+            raw_family = re.sub(
+                r"(\d)(ti|super|xtx|xt|gre)\b",
+                r"\1 \2",
+                raw_family,
+            )
             family = re.sub(r"\s+", " ", raw_family).strip().upper()
             if cat is None and f_cat is not None:
                 cat = f_cat
@@ -650,7 +791,10 @@ def interpret_local(
     ddr_gen: Literal["DDR3", "DDR4", "DDR5"] | None = None
     min_wattage_w: int | None = None
 
-    m_cores = re.search(r"\b(\d{1,3})\s*(?:core|cores|nuclee|nucleu)\b", norm)
+    m_cores = re.search(
+        r"\b(\d{1,3})\s*(?:core|cores|nuclee|nucleu)\b",
+        norm,
+    )
     if m_cores and (cat == "cpu" or cat is None):
         min_cores = int(m_cores.group(1))
         if cat is None:
@@ -662,7 +806,10 @@ def interpret_local(
         if cat is None:
             cat = "ram"
 
-    m_kit = re.search(r"\b(\d{1,2})\s*x\s*(\d{1,3})\s*gb\b", norm)
+    m_kit = re.search(
+        r"\b(\d{1,2})\s*x\s*(\d{1,3})\s*gb\b",
+        norm,
+    )
     if m_kit and (cat == "ram" or cat is None):
         module_count = int(m_kit.group(1))
         memory_gb = module_count * int(m_kit.group(2))
@@ -682,7 +829,10 @@ def interpret_local(
                 cat = "storage"
                 min_memory_gb = size_gb
 
-    m_watt = re.search(r"\b(\d{3,4})\s*w(?:att|atts|ati)?\b", norm)
+    m_watt = re.search(
+        r"\b(\d{3,4})\s*w(?:att|atts|ati)?\b",
+        norm,
+    )
     if m_watt and (cat == "psu" or cat is None):
         min_wattage_w = int(m_watt.group(1))
         if cat is None:
@@ -731,7 +881,11 @@ def interpret_local(
         return (
             criteria,
             "validation",
-            "Specifica o categorie hardware (CPU, GPU, RAM, placa de baza, sursa, carcasa, cooler sau SSD/HDD) sau cere un build complet.",
+            (
+                "Specifica o categorie hardware (CPU, GPU, RAM, placa de "
+                "baza, sursa, carcasa, cooler sau SSD/HDD) sau cere un "
+                "build complet."
+            ),
         )
 
     criteria = Criteria(
@@ -755,16 +909,21 @@ def interpret_local(
     return criteria, "demo", None
 
 
-def _build_required_checks(intent: IntentKey, usage: UsageKey | None) -> list[str]:
+def _build_required_checks(
+    intent: IntentKey, usage: UsageKey | None
+) -> list[str]:
     checks = [
-        "Compatibilitate socket CPU <-> placa de baza (ex: AM5, LGA1700, AM4)",
+        "Compatibilitate socket CPU <-> placa de baza "
+        "(ex: AM5, LGA1700, AM4)",
         "Generatie memorie RAM (DDR4/DDR5) si numar module suportate",
         "Putere sursa PSU: TDP CPU + TDP GPU cu rezerva minima +25%",
         "Dimensiune placa de baza (ATX/mATX/ITX) compatibila cu carcasa",
     ]
     if intent == "build_request":
         checks.append(
-            f"Poți genera o configurație completă din stoc în Configuratorul PC (profil: {usage or 'gaming'})"
+            "Poți genera o configurație completă din stoc în "
+            "Configuratorul PC "
+            f"(profil: {usage or 'gaming'})"
         )
     return checks
 
@@ -798,7 +957,9 @@ def _fetch_candidates(
     sql_slug = CATEGORY_TO_SQL_SLUG[category]
     price_op = "<" if budget_exclusive else "<="
     price_clause = (
-        f" AND p.price_ron {price_op} :budget_max" if budget_max is not None else ""
+        f" AND p.price_ron {price_op} :budget_max"
+        if budget_max is not None
+        else ""
     )
     params: dict[str, Any] = {"slug": sql_slug}
     if budget_max is not None:
@@ -807,92 +968,181 @@ def _fetch_candidates(
     # Limitat la coloanele SQL deja confirmate in Logica_AI.py.
     if category == "cpu":
         sql = f"""
-            SELECT p.product_id, p.name, c.slug AS category_slug, c.display_name AS category_name,
-                   CAST(p.price_ron AS FLOAT) AS price_ron, p.stock_qty, p.image_url,
-                   s.socket_code, cpu.core_count, cpu.tdp
+            SELECT
+                p.product_id,
+                p.name,
+                c.slug AS category_slug,
+                c.display_name AS category_name,
+                CAST(p.price_ron AS FLOAT) AS price_ron,
+                p.stock_qty,
+                p.image_url,
+                s.socket_code,
+                cpu.core_count,
+                cpu.tdp
             FROM dbo.products p
-            INNER JOIN dbo.categories c ON p.category_id = c.category_id
-            LEFT JOIN dbo.cpu cpu ON p.source_table = 'cpu' AND p.source_row_id = cpu.id
-            LEFT JOIN dbo.sockets s ON cpu.socket_id = s.socket_id
-            WHERE p.is_active = 1 AND c.slug = :slug{price_clause}
+            INNER JOIN dbo.categories c
+                ON p.category_id = c.category_id
+            LEFT JOIN dbo.cpu cpu
+                ON p.source_table = 'cpu'
+                AND p.source_row_id = cpu.id
+            LEFT JOIN dbo.sockets s
+                ON cpu.socket_id = s.socket_id
+            WHERE p.is_active = 1
+                AND c.slug = :slug{price_clause}
             ORDER BY p.price_ron ASC, p.product_id ASC
         """
     elif category == "gpu":
         sql = f"""
-            SELECT p.product_id, p.name, c.slug AS category_slug, c.display_name AS category_name,
-                   CAST(p.price_ron AS FLOAT) AS price_ron, p.stock_qty, p.image_url,
-                   v.chipset, v.memory
+            SELECT
+                p.product_id,
+                p.name,
+                c.slug AS category_slug,
+                c.display_name AS category_name,
+                CAST(p.price_ron AS FLOAT) AS price_ron,
+                p.stock_qty,
+                p.image_url,
+                v.chipset,
+                v.memory
             FROM dbo.products p
-            INNER JOIN dbo.categories c ON p.category_id = c.category_id
-            LEFT JOIN dbo.video_card v ON p.source_table = 'video_card' AND p.source_row_id = v.id
-            WHERE p.is_active = 1 AND c.slug = :slug{price_clause}
+            INNER JOIN dbo.categories c
+                ON p.category_id = c.category_id
+            LEFT JOIN dbo.video_card v
+                ON p.source_table = 'video_card'
+                AND p.source_row_id = v.id
+            WHERE p.is_active = 1
+                AND c.slug = :slug{price_clause}
             ORDER BY p.price_ron ASC, p.product_id ASC
         """
     elif category == "ram":
         sql = f"""
-            SELECT p.product_id, p.name, c.slug AS category_slug, c.display_name AS category_name,
-                   CAST(p.price_ron AS FLOAT) AS price_ron, p.stock_qty, p.image_url,
-                   m.modules
+            SELECT
+                p.product_id,
+                p.name,
+                c.slug AS category_slug,
+                c.display_name AS category_name,
+                CAST(p.price_ron AS FLOAT) AS price_ron,
+                p.stock_qty,
+                p.image_url,
+                m.modules
             FROM dbo.products p
-            INNER JOIN dbo.categories c ON p.category_id = c.category_id
-            LEFT JOIN dbo.memory m ON p.source_table = 'memory' AND p.source_row_id = m.id
-            WHERE p.is_active = 1 AND c.slug = :slug{price_clause}
+            INNER JOIN dbo.categories c
+                ON p.category_id = c.category_id
+            LEFT JOIN dbo.memory m
+                ON p.source_table = 'memory'
+                AND p.source_row_id = m.id
+            WHERE p.is_active = 1
+                AND c.slug = :slug{price_clause}
             ORDER BY p.price_ron ASC, p.product_id ASC
         """
     elif category == "motherboard":
         sql = f"""
-            SELECT p.product_id, p.name, c.slug AS category_slug, c.display_name AS category_name,
-                   CAST(p.price_ron AS FLOAT) AS price_ron, p.stock_qty, p.image_url,
-                   s.socket_code, ff.code AS form_factor
+            SELECT
+                p.product_id,
+                p.name,
+                c.slug AS category_slug,
+                c.display_name AS category_name,
+                CAST(p.price_ron AS FLOAT) AS price_ron,
+                p.stock_qty,
+                p.image_url,
+                s.socket_code,
+                ff.code AS form_factor
             FROM dbo.products p
-            INNER JOIN dbo.categories c ON p.category_id = c.category_id
-            LEFT JOIN dbo.motherboard mb ON p.source_table = 'motherboard' AND p.source_row_id = mb.id
-            LEFT JOIN dbo.sockets s ON mb.socket_id = s.socket_id
-            LEFT JOIN dbo.form_factors ff ON mb.form_factor_id = ff.form_factor_id
-            WHERE p.is_active = 1 AND c.slug = :slug{price_clause}
+            INNER JOIN dbo.categories c
+                ON p.category_id = c.category_id
+            LEFT JOIN dbo.motherboard mb
+                ON p.source_table = 'motherboard'
+                AND p.source_row_id = mb.id
+            LEFT JOIN dbo.sockets s
+                ON mb.socket_id = s.socket_id
+            LEFT JOIN dbo.form_factors ff
+                ON mb.form_factor_id = ff.form_factor_id
+            WHERE p.is_active = 1
+                AND c.slug = :slug{price_clause}
             ORDER BY p.price_ron ASC, p.product_id ASC
         """
     elif category == "psu":
         sql = f"""
-            SELECT p.product_id, p.name, c.slug AS category_slug, c.display_name AS category_name,
-                   CAST(p.price_ron AS FLOAT) AS price_ron, p.stock_qty, p.image_url,
-                   ps.wattage, ps.efficiency
+            SELECT
+                p.product_id,
+                p.name,
+                c.slug AS category_slug,
+                c.display_name AS category_name,
+                CAST(p.price_ron AS FLOAT) AS price_ron,
+                p.stock_qty,
+                p.image_url,
+                ps.wattage,
+                ps.efficiency
             FROM dbo.products p
-            INNER JOIN dbo.categories c ON p.category_id = c.category_id
-            LEFT JOIN dbo.power_supply ps ON p.source_table = 'power_supply' AND p.source_row_id = ps.id
-            WHERE p.is_active = 1 AND c.slug = :slug{price_clause}
+            INNER JOIN dbo.categories c
+                ON p.category_id = c.category_id
+            LEFT JOIN dbo.power_supply ps
+                ON p.source_table = 'power_supply'
+                AND p.source_row_id = ps.id
+            WHERE p.is_active = 1
+                AND c.slug = :slug{price_clause}
             ORDER BY p.price_ron ASC, p.product_id ASC
         """
     elif category == "storage":
         sql = f"""
-            SELECT p.product_id, p.name, c.slug AS category_slug, c.display_name AS category_name,
-                   CAST(p.price_ron AS FLOAT) AS price_ron, p.stock_qty, p.image_url,
-                   d.capacity, d.interface
+            SELECT
+                p.product_id,
+                p.name,
+                c.slug AS category_slug,
+                c.display_name AS category_name,
+                CAST(p.price_ron AS FLOAT) AS price_ron,
+                p.stock_qty,
+                p.image_url,
+                d.capacity,
+                d.interface
             FROM dbo.products p
-            INNER JOIN dbo.categories c ON p.category_id = c.category_id
-            LEFT JOIN dbo.internal_hard_drive d ON p.source_table = 'internal_hard_drive' AND p.source_row_id = d.id
-            WHERE p.is_active = 1 AND c.slug = :slug{price_clause}
+            INNER JOIN dbo.categories c
+                ON p.category_id = c.category_id
+            LEFT JOIN dbo.internal_hard_drive d
+                ON p.source_table = 'internal_hard_drive'
+                AND p.source_row_id = d.id
+            WHERE p.is_active = 1
+                AND c.slug = :slug{price_clause}
             ORDER BY p.price_ron ASC, p.product_id ASC
         """
     elif category == "case":
         sql = f"""
-            SELECT p.product_id, p.name, c.slug AS category_slug, c.display_name AS category_name,
-                   CAST(p.price_ron AS FLOAT) AS price_ron, p.stock_qty, p.image_url,
-                   ff.code AS form_factor, cs.type AS case_type
+            SELECT
+                p.product_id,
+                p.name,
+                c.slug AS category_slug,
+                c.display_name AS category_name,
+                CAST(p.price_ron AS FLOAT) AS price_ron,
+                p.stock_qty,
+                p.image_url,
+                ff.code AS form_factor,
+                cs.type AS case_type
             FROM dbo.products p
-            INNER JOIN dbo.categories c ON p.category_id = c.category_id
-            LEFT JOIN dbo.cases cs ON p.source_table = 'cases' AND p.source_row_id = cs.id
-            LEFT JOIN dbo.form_factors ff ON cs.form_factor_id = ff.form_factor_id
-            WHERE p.is_active = 1 AND c.slug = :slug{price_clause}
+            INNER JOIN dbo.categories c
+                ON p.category_id = c.category_id
+            LEFT JOIN dbo.cases cs
+                ON p.source_table = 'cases'
+                AND p.source_row_id = cs.id
+            LEFT JOIN dbo.form_factors ff
+                ON cs.form_factor_id = ff.form_factor_id
+            WHERE p.is_active = 1
+                AND c.slug = :slug{price_clause}
             ORDER BY p.price_ron ASC, p.product_id ASC
         """
     else:
         sql = f"""
-            SELECT p.product_id, p.name, c.slug AS category_slug, c.display_name AS category_name,
-                   CAST(p.price_ron AS FLOAT) AS price_ron, p.stock_qty, p.image_url
+            SELECT
+                p.product_id,
+                p.name,
+                c.slug AS category_slug,
+                c.display_name AS category_name,
+                CAST(p.price_ron AS FLOAT) AS price_ron,
+                p.stock_qty,
+                p.image_url
             FROM dbo.products p
-            INNER JOIN dbo.categories c ON p.category_id = c.category_id
-            WHERE p.is_active = 1 AND c.slug = :slug{price_clause}
+            INNER JOIN dbo.categories c
+                ON p.category_id = c.category_id
+            WHERE p.is_active = 1
+                AND c.slug = :slug{price_clause}
             ORDER BY p.price_ron ASC, p.product_id ASC
         """
 
@@ -908,7 +1158,11 @@ def _fetch_candidates(
             if category == "ram"
             else (None, None)
         )
-        chipset_val = str(row["chipset"]) if row.get("chipset") is not None else None
+        chipset_val = (
+            str(row["chipset"])
+            if row.get("chipset") is not None
+            else None
+        )
         candidates.append(
             ProductCandidate(
                 product_id=int(row["product_id"]),
@@ -921,25 +1175,53 @@ def _fetch_candidates(
                 image_url=image_resolver(slug, row.get("image_url")),
                 brand=infer_brand_from_name(name),
                 chipset_vendor=(
-                    infer_chipset_vendor(chipset_val, name) if category == "gpu" else None
+                    infer_chipset_vendor(chipset_val, name)
+                    if category == "gpu"
+                    else None
                 ),
-                socket_code=str(row["socket_code"]) if row.get("socket_code") else None,
+                socket_code=(
+                    str(row["socket_code"])
+                    if row.get("socket_code")
+                    else None
+                ),
                 core_count=_parse_int(row.get("core_count")),
                 tdp=_parse_int(row.get("tdp")),
                 chipset=chipset_val,
-                memory_gb=_parse_int(row.get("memory")) if category == "gpu" else ram_gb,
+                memory_gb=(
+                    _parse_int(row.get("memory"))
+                    if category == "gpu"
+                    else ram_gb
+                ),
                 module_count=mod_count,
-                ddr_generation=infer_ddr(name) if category == "ram" else None,
+                ddr_generation=(
+                    infer_ddr(name) if category == "ram" else None
+                ),
                 capacity_gb=(
                     _parse_storage_gb(row.get("capacity"))
                     if category == "storage"
                     else None
                 ),
-                interface=str(row["interface"]) if row.get("interface") else None,
+                interface=(
+                    str(row["interface"])
+                    if row.get("interface")
+                    else None
+                ),
                 wattage_w=_parse_int(row.get("wattage")),
-                efficiency=str(row["efficiency"]) if row.get("efficiency") else None,
-                case_type=str(row["case_type"]) if row.get("case_type") else None,
-                form_factor=str(row["form_factor"]) if row.get("form_factor") else None,
+                efficiency=(
+                    str(row["efficiency"])
+                    if row.get("efficiency")
+                    else None
+                ),
+                case_type=(
+                    str(row["case_type"])
+                    if row.get("case_type")
+                    else None
+                ),
+                form_factor=(
+                    str(row["form_factor"])
+                    if row.get("form_factor")
+                    else None
+                ),
             )
         )
     return candidates
@@ -980,11 +1262,16 @@ def filter_and_rank(
                 if not _matches_brand(item, criteria.brand):
                     continue
             if criteria.min_cores is not None:
-                if item.core_count is None or item.core_count < criteria.min_cores:
+                if (
+                    item.core_count is None
+                    or item.core_count < criteria.min_cores
+                ):
                     continue
             if criteria.min_memory_gb is not None:
                 metric = (
-                    item.capacity_gb if item.category == "storage" else item.memory_gb
+                    item.capacity_gb
+                    if item.category == "storage"
+                    else item.memory_gb
                 )
                 if metric is None or metric < criteria.min_memory_gb:
                     continue
@@ -1001,7 +1288,10 @@ def filter_and_rank(
                 if item.ddr_generation != criteria.ddr_generation:
                     continue
             if criteria.min_wattage_w is not None:
-                if item.wattage_w is None or item.wattage_w < criteria.min_wattage_w:
+                if (
+                    item.wattage_w is None
+                    or item.wattage_w < criteria.min_wattage_w
+                ):
                     continue
             yield item
 
@@ -1014,15 +1304,32 @@ def filter_and_rank(
         if criteria.min_cores is not None and item.core_count is not None:
             threshold_delta = float(item.core_count - criteria.min_cores)
         elif criteria.min_memory_gb is not None:
-            val = item.capacity_gb if item.category == "storage" else item.memory_gb
+            val = (
+                item.capacity_gb
+                if item.category == "storage"
+                else item.memory_gb
+            )
             if val is not None:
                 threshold_delta = float(val - criteria.min_memory_gb)
-        elif criteria.min_wattage_w is not None and item.wattage_w is not None:
-            threshold_delta = float(item.wattage_w - criteria.min_wattage_w)
+        elif (
+            criteria.min_wattage_w is not None
+            and item.wattage_w is not None
+        ):
+            threshold_delta = float(
+                item.wattage_w - criteria.min_wattage_w
+            )
         price_order = (
-            -item.price_ron if criteria.budget_max is not None else item.price_ron
+            -item.price_ron
+            if criteria.budget_max is not None
+            else item.price_ron
         )
-        return (stock_rank, brand_rank, threshold_delta, price_order, item.product_id)
+        return (
+            stock_rank,
+            brand_rank,
+            threshold_delta,
+            price_order,
+            item.product_id,
+        )
 
     ranked = list(_eligible())
     ranked.sort(key=_sort_key)
@@ -1031,7 +1338,8 @@ def filter_and_rank(
 
 def _build_explanation(item: ProductCandidate, criteria: Criteria) -> str:
     parts: list[str] = [
-        f"{item.category_name} — {item.price_ron:.2f} RON (stoc: {item.stock_qty})"
+        f"{item.category_name} — {item.price_ron:.2f} RON "
+        f"(stoc: {item.stock_qty})"
     ]
     if item.category == "cpu":
         if item.core_count is not None:
@@ -1050,7 +1358,8 @@ def _build_explanation(item: ProductCandidate, criteria: Criteria) -> str:
             parts.append(item.ddr_generation)
         if item.memory_gb is not None:
             kit = (
-                f"{item.module_count}x{item.memory_gb // item.module_count} GB"
+                f"{item.module_count}x"
+                f"{item.memory_gb // item.module_count} GB"
                 if item.module_count
                 else f"{item.memory_gb} GB"
             )
@@ -1082,7 +1391,9 @@ def _build_explanation(item: ProductCandidate, criteria: Criteria) -> str:
             parts.append(item.case_type)
     if criteria.budget_max is not None:
         op = "<" if criteria.budget_exclusive else "<="
-        parts.append(f"incadrat in plafon {op} {criteria.budget_max:.0f} RON")
+        parts.append(
+            f"incadrat in plafon {op} {criteria.budget_max:.0f} RON"
+        )
     return " | ".join(parts)
 
 
@@ -1127,7 +1438,7 @@ def create_ai_router(
     engine: Engine,
     image_resolver: Callable[[str, str | None], str],
 ) -> APIRouter:
-    """Router izolat sub /api/ai; zero chei LLM externe si fara coliziuni cu Logica_AI.py."""
+    """Router izolat sub /api/ai, fara chei LLM externe."""
     router = APIRouter(prefix="/api/ai", tags=["ai-search"])
     search_limiter = _IpRateLimiter(SEARCH_RATE_LIMIT, RATE_WINDOW_SECONDS)
     products_limiter = _IpRateLimiter(PRODUCTS_RATE_LIMIT, RATE_WINDOW_SECONDS)
@@ -1175,14 +1486,20 @@ def create_ai_router(
         try:
             req = SearchRequest.model_validate(raw_payload)
         except ValidationError as exc:
+            error_msg = exc.errors()[0].get(
+                "msg", "verificati campul query"
+            )
             return _error_response(
                 400,
                 "invalid_input",
-                f"Parametri invalizi: {exc.errors()[0].get('msg', 'verificati campul query')}.",
+                f"Parametri invalizi: {error_msg}.",
             )
 
         criteria, source, reason = interpret_local(req.query, req.scope)
-        headers = {"Cache-Control": "no-store", "X-Content-Type-Options": "nosniff"}
+        headers = {
+            "Cache-Control": "no-store",
+            "X-Content-Type-Options": "nosniff",
+        }
 
         if criteria.intent == "clarify":
             return JSONResponse(
@@ -1194,7 +1511,9 @@ def create_ai_router(
                     "criteria": criteria.model_dump(),
                     "total": 0,
                     "products": [],
-                    "messages": [reason or "Cererea necesita detalii suplimentare."],
+                    "messages": [
+                        reason or "Cererea necesita detalii suplimentare."
+                    ],
                     "suggestions": [
                         "Procesor AMD sub 1500 lei",
                         "Placa video NVIDIA 12 GB sub 3200 lei",
@@ -1217,7 +1536,9 @@ def create_ai_router(
                     "total": 0,
                     "products": [],
                     "messages": [
-                        "Pentru o configurație complet compatibilă, verifică specificațiile de mai jos sau folosește Configuratorul PC."
+                        "Pentru o configurație complet compatibilă, verifică "
+                        "specificațiile de mai jos sau folosește "
+                        "Configuratorul PC."
                     ],
                     "suggestions": [
                         "Procesor AM5 pentru gaming sub 1800 lei",
@@ -1249,7 +1570,10 @@ def create_ai_router(
 
         ranked = filter_and_rank(candidates, criteria)
         total = len(ranked)
-        top_products = [serialize_product(p, criteria) for p in ranked[:MAX_AI_RESULTS]]
+        top_products = [
+            serialize_product(p, criteria)
+            for p in ranked[:MAX_AI_RESULTS]
+        ]
         messages = (
             [
                 f"Afișate {len(top_products)} din {total} produse găsite."
@@ -1305,7 +1629,11 @@ def create_ai_router(
             return _error_response(
                 400,
                 "invalid_input",
-                "Parametrul 'category' este obligatoriu (cpu, gpu, ram, motherboard, psu, case, cooler, storage).",
+                (
+                    "Parametrul 'category' este obligatoriu "
+                    "(cpu, gpu, ram, motherboard, psu, case, cooler, "
+                    "storage)."
+                ),
             )
         category: CategoryKey = raw_cat  # type: ignore[assignment]
 
@@ -1316,7 +1644,10 @@ def create_ai_router(
             return _error_response(
                 400,
                 "invalid_input",
-                "Catalogul SQL stocheaza preturi exclusiv in RON; trimite currency=RON sau omite parametrul.",
+                (
+                    "Catalogul SQL stocheaza preturi exclusiv in RON; "
+                    "trimite currency=RON sau omite parametrul."
+                ),
             )
 
         try:
@@ -1331,23 +1662,48 @@ def create_ai_router(
             ):
                 raise ValueError("budget_max trebuie sa fie pozitiv.")
 
-            min_cores = int(qp["min_cores"]) if "min_cores" in qp else None
-            min_memory_gb = int(qp["min_memory_gb"]) if "min_memory_gb" in qp else None
-            memory_gb = int(qp["memory_gb"]) if "memory_gb" in qp else None
-            module_count = int(qp["module_count"]) if "module_count" in qp else None
-            min_wattage_w = int(qp["min_wattage_w"]) if "min_wattage_w" in qp else None
+            min_cores = (
+                int(qp["min_cores"]) if "min_cores" in qp else None
+            )
+            min_memory_gb = (
+                int(qp["min_memory_gb"])
+                if "min_memory_gb" in qp
+                else None
+            )
+            memory_gb = (
+                int(qp["memory_gb"])
+                if "memory_gb" in qp
+                else None
+            )
+            module_count = (
+                int(qp["module_count"])
+                if "module_count" in qp
+                else None
+            )
+            min_wattage_w = (
+                int(qp["min_wattage_w"])
+                if "min_wattage_w" in qp
+                else None
+            )
             raw_ddr = qp.get("ddr_generation")
             ddr_gen: Literal["DDR3", "DDR4", "DDR5"] | None = (
-                raw_ddr.upper() if raw_ddr else None  # type: ignore[assignment]
+                raw_ddr.upper()
+                if raw_ddr
+                else None  # type: ignore[assignment]
             )
-            if ddr_gen is not None and ddr_gen not in {"DDR3", "DDR4", "DDR5"}:
+            if (
+                ddr_gen is not None
+                and ddr_gen not in {"DDR3", "DDR4", "DDR5"}
+            ):
                 raise ValueError("ddr_generation invalid.")
         except ValueError as err:
             return _error_response(400, "invalid_input", str(err))
 
         if min_cores is not None and category != "cpu":
             return _error_response(
-                400, "invalid_input", "min_cores este valid doar pentru category=cpu."
+                400,
+                "invalid_input",
+                "min_cores este valid doar pentru category=cpu.",
             )
         if min_memory_gb is not None and category not in {"gpu", "storage"}:
             return _error_response(
@@ -1362,7 +1718,10 @@ def create_ai_router(
             return _error_response(
                 400,
                 "invalid_input",
-                "memory_gb, module_count si ddr_generation sunt valide doar pentru category=ram.",
+                (
+                    "memory_gb, module_count si ddr_generation sunt "
+                    "valide doar pentru category=ram."
+                ),
             )
         if min_wattage_w is not None and category != "psu":
             return _error_response(
@@ -1408,11 +1767,17 @@ def create_ai_router(
         )
         total = len(ranked)
         start = (page - 1) * page_size
-        page_items = [serialize_product(p) for p in ranked[start : start + page_size]]
+        page_items = [
+            serialize_product(p)
+            for p in ranked[start:start + page_size]
+        ]
 
         return JSONResponse(
             status_code=200,
-            headers={"Cache-Control": "no-store", "X-Content-Type-Options": "nosniff"},
+            headers={
+                "Cache-Control": "no-store",
+                "X-Content-Type-Options": "nosniff",
+            },
             content={
                 "total": total,
                 "page": page,

@@ -49,7 +49,7 @@
   }
 
   function extractProductFromCard(card) {
-    const link = card.querySelector('a[href*="single.html"]');
+    const link = card.querySelector('a[href*="/html/single.html"]');
     let id = "";
     if (link) {
       try {
@@ -86,8 +86,8 @@
 
     const imgEl = card.querySelector("img");
     const image = imgEl
-      ? imgEl.getAttribute("src") || "img/product-1.png"
-      : "img/product-1.png";
+      ? imgEl.getAttribute("src") || "/img/product-1.png"
+      : "/img/product-1.png";
 
     return {
       id: String(id),
@@ -95,7 +95,7 @@
       category,
       priceText,
       image,
-      url: link ? link.getAttribute("href") : "shop.html",
+      url: link ? link.getAttribute("href") : "/html/shop.html",
     };
   }
 
@@ -259,7 +259,7 @@
                 : "Your wishlist is empty. Click the heart icon on any product card to save it."
             }
           </p>
-          <a href="shop.html" class="btn btn-primary rounded-pill px-4">Browse Catalog</a>
+          <a href="/html/shop.html" class="btn btn-primary rounded-pill px-4">Browse Catalog</a>
         </div>
       `;
     } else if (isCompare) {

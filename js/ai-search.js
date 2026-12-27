@@ -275,7 +275,7 @@
     }
 
     function productCard(p) {
-      const detailUrl = `single.html?id=${encodeURIComponent(p.product_id)}`;
+      const detailUrl = `/html/single.html?id=${encodeURIComponent(p.product_id)}`;
       const card = element("article", "col");
       const body = element("div", "card h-100 border rounded p-3 d-flex flex-column");
 
@@ -287,13 +287,13 @@
       imgLink.style.height = "150px";
 
       const img = element("img", "img-fluid");
-      img.src = p.image_url || "img/categories/case.svg";
+      img.src = p.image_url || "/img/categories/case.svg";
       img.alt = p.name;
       img.style.maxHeight = "135px";
       img.style.objectFit = "contain";
       img.onerror = () => {
         img.onerror = null;
-        img.src = "img/categories/case.svg";
+        img.src = "/img/categories/case.svg";
       };
       imgLink.append(img);
 
@@ -413,7 +413,7 @@
             return;
           }
           if (lookup.match_type === "exact" && lookup.redirect_product_id) {
-            window.location.href = `single.html?id=${encodeURIComponent(lookup.redirect_product_id)}`;
+            window.location.href = `/html/single.html?id=${encodeURIComponent(lookup.redirect_product_id)}`;
             return;
           }
           let heading = "Nu am găsit produsul căutat pe stoc.";

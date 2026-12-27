@@ -53,7 +53,7 @@
             let html = `
                 <li>
                     <div class="categories-item">
-                        <a href="shop.html" data-slug="" class="${allActive}">
+                        <a href="/html/shop.html" data-slug="" class="${allActive}">
                             <i class="fas fa-layer-group text-primary me-2"></i>All Components
                         </a>
                     </div>
@@ -66,7 +66,7 @@
                     return `
                         <li>
                             <div class="categories-item">
-                                <a href="shop.html?category=${encodeURIComponent(cat.slug)}" data-slug="${escapeHtml(cat.slug)}" class="${activeClass}">
+                                <a href="/html/shop.html?category=${encodeURIComponent(cat.slug)}" data-slug="${escapeHtml(cat.slug)}" class="${activeClass}">
                                     <i class="fas fa-microchip text-primary me-2"></i>${escapeHtml(cat.display_name)}
                                 </a>
                                 <span>(${cat.product_count})</span>
@@ -111,11 +111,11 @@
                 .map(
                     (p) => `
                     <div class="featured-product-item mb-3">
-                        <a href="single.html?id=${p.product_id}" class="rounded me-3 d-flex align-items-center justify-content-center bg-white" style="width: 85px; height: 85px; overflow: hidden;">
+                        <a href="/html/single.html?id=${p.product_id}" class="rounded me-3 d-flex align-items-center justify-content-center bg-white" style="width: 85px; height: 85px; overflow: hidden;">
                             <img src="${escapeHtml(p.image_url)}" class="img-fluid rounded" style="max-height: 80px; object-fit: contain;" alt="${escapeHtml(p.name)}">
                         </a>
                         <div>
-                            <a href="single.html?id=${p.product_id}" class="text-decoration-none">
+                            <a href="/html/single.html?id=${p.product_id}" class="text-decoration-none">
                                 <h6 class="mb-1 text-truncate" style="max-width: 165px;" title="${escapeHtml(p.name)}">${escapeHtml(p.name)}</h6>
                             </a>
                             <small class="text-muted d-block mb-1">${escapeHtml(p.category_name)}</small>
@@ -135,7 +135,7 @@
 
     // 3. Randare carduri pentru shop.html (Grid + List)
     function renderGridCard(p) {
-        const detailUrl = `single.html?id=${p.product_id}`;
+        const detailUrl = `/html/single.html?id=${p.product_id}`;
         const stockBadge = p.stock_qty > 0 ? "In Stock" : "Out of Stock";
         return `
             <div class="col-md-6 col-lg-4">
@@ -149,7 +149,7 @@
                             </div>
                         </div>
                         <div class="text-center rounded-bottom p-4">
-                            <a href="shop.html?category=${encodeURIComponent(p.category_slug)}" class="d-block mb-2 small text-muted">${escapeHtml(p.category_name)}</a>
+                            <a href="/html/shop.html?category=${encodeURIComponent(p.category_slug)}" class="d-block mb-2 small text-muted">${escapeHtml(p.category_name)}</a>
                             <a href="${detailUrl}" class="d-block h5 text-truncate" title="${escapeHtml(p.name)}">${escapeHtml(p.name)}</a>
                             <del class="me-2 small text-muted">${formatRon(p.old_price_ron)}</del>
                             <span class="text-primary fs-5 fw-bold d-block mt-1">${formatRon(p.price_ron)}</span>
@@ -166,14 +166,14 @@
     }
 
     function renderListCard(p) {
-        const detailUrl = `single.html?id=${p.product_id}`;
+        const detailUrl = `/html/single.html?id=${p.product_id}`;
         return `
             <div class="col-md-6 col-xl-4">
                 <div class="products-mini-item border rounded">
                     <div class="row g-0">
                         <div class="col-5">
                             <div class="products-mini-img border-end h-100">
-                                <img src="${escapeHtml(p.image_url)}" class="img-fluid" alt="${escapeHtml(p.name)}" onerror="this.onerror=null;this.src='img/categories/case.svg';">
+                                <img src="${escapeHtml(p.image_url)}" class="img-fluid" alt="${escapeHtml(p.name)}" onerror="this.onerror=null;this.src='/img/categories/case.svg';">
                                 <div class="products-mini-icon rounded-circle bg-primary">
                                     <a href="${detailUrl}" aria-label="View ${escapeHtml(p.name)}"><i class="fa fa-eye fa-1x text-white"></i></a>
                                 </div>
@@ -181,7 +181,7 @@
                         </div>
                         <div class="col-7">
                             <div class="products-mini-content p-3">
-                                <a href="shop.html?category=${encodeURIComponent(p.category_slug)}" class="d-block mb-1 small text-secondary">${escapeHtml(p.category_name)}</a>
+                                <a href="/html/shop.html?category=${encodeURIComponent(p.category_slug)}" class="d-block mb-1 small text-secondary">${escapeHtml(p.category_name)}</a>
                                 <a href="${detailUrl}" class="d-block h5 text-truncate" title="${escapeHtml(p.name)}">${escapeHtml(p.name)}</a>
                                 <del class="me-2 small text-muted">${formatRon(p.old_price_ron)}</del>
                                 <span class="text-primary fs-5 fw-bold d-block">${formatRon(p.price_ron)}</span>
@@ -332,7 +332,7 @@
 
             const catLink = document.getElementById("sp-category-link");
             catLink.textContent = product.category_name;
-            catLink.href = `shop.html?category=${encodeURIComponent(product.category_slug)}`;
+            catLink.href = `/html/shop.html?category=${encodeURIComponent(product.category_slug)}`;
 
             document.getElementById("sp-price").textContent = formatRon(product.price_ron);
             document.getElementById("sp-old-price").textContent = formatRon(product.old_price_ron);
@@ -345,7 +345,7 @@
                 addBtn.onclick = () => {
                     const qtyVal = parseInt(document.getElementById("sp-qty")?.value || "1", 10);
                     addToCart(product, qtyVal);
-                    window.location.href = "cart.html";
+                    window.location.href = "/html/cart.html";
                 };
             }
 
@@ -431,7 +431,7 @@
             maximumFractionDigits: 2,
         })} RON`;
 
-        document.querySelectorAll('a[href="cart.html"] span.text-dark').forEach((el) => {
+        document.querySelectorAll('a[href="/html/cart.html"] span.text-dark').forEach((el) => {
             el.textContent = formatted;
         });
     }
@@ -466,7 +466,7 @@
                     <tr>
                         <td colspan="6" class="text-center py-5">
                             <p class="mb-3">Coșul tău este gol.</p>
-                            <a href="shop.html" class="btn btn-primary rounded-pill px-4">Înapoi la catalog</a>
+                            <a href="/html/shop.html" class="btn btn-primary rounded-pill px-4">Înapoi la catalog</a>
                         </td>
                     </tr>`;
                 if (subtotalEl) subtotalEl.textContent = formatRon(0);
@@ -482,7 +482,7 @@
                     return `
                         <tr>
                             <td><img src="${escapeHtml(item.image_url)}" alt="" style="width:60px;height:60px;object-fit:contain;"></td>
-                            <td><a href="single.html?id=${item.product_id}">${escapeHtml(item.name)}</a></td>
+                            <td><a href="/html/single.html?id=${item.product_id}">${escapeHtml(item.name)}</a></td>
                             <td>${formatRon(item.price_ron)}</td>
                             <td>
                                 <div class="input-group quantity" style="width:110px;">
@@ -553,7 +553,7 @@
                     <tr>
                         <td colspan="5" class="text-center py-4">
                             <p class="mb-2">Your cart is empty.</p>
-                            <a href="shop.html" class="btn btn-sm btn-primary rounded-pill px-3">Go to Catalog</a>
+                            <a href="/html/shop.html" class="btn btn-sm btn-primary rounded-pill px-3">Go to Catalog</a>
                         </td>
                     </tr>
                 `;
@@ -573,7 +573,7 @@
                     return `
                         <tr class="text-center">
                             <th scope="row" class="text-start py-3">
-                                <a href="single.html?id=${item.product_id}" class="text-decoration-none">
+                                <a href="/html/single.html?id=${item.product_id}" class="text-decoration-none">
                                     ${escapeHtml(item.name)}
                                 </a>
                             </th>

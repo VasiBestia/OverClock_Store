@@ -13,7 +13,7 @@ document.addEventListener("DOMContentLoaded", () => {
         0
       );
       const cartLabel = navContainer.querySelector(
-        'a[href="cart.html"] span.text-dark'
+        'a[href="/html/cart.html"] span.text-dark'
       );
       if (cartLabel) {
         const nextText = formatRon(total);
@@ -97,8 +97,8 @@ document.addEventListener("DOMContentLoaded", () => {
       .catch((err) => console.error(`Eroare la încărcarea ${filePath}:`, err));
   };
 
-  loadFragment("navbar-placeholder", "navbar.html", (navContainer) => {
-    const currentPage = window.location.pathname.split("/").pop() || "index.html";
+  loadFragment("navbar-placeholder", "/html/navbar.html", (navContainer) => {
+    const currentPage = window.location.pathname.split("/").pop() || "/index.html";
     navContainer.querySelectorAll(".navbar-nav .nav-link").forEach((link) => {
       link.classList.remove("active");
       if (link.getAttribute("href") === currentPage) {
@@ -109,5 +109,5 @@ document.addEventListener("DOMContentLoaded", () => {
     initNavbarDropdowns();
   });
 
-  loadFragment("footer-placeholder", "footer.html");
+  loadFragment("footer-placeholder", "/html/footer.html");
 });

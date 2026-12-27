@@ -45,7 +45,7 @@ const API_BASE =
           0
         );
         const navCartLink = document.querySelector(
-          '#navbar-placeholder a[href="cart.html"] span.text-dark'
+          '#navbar-placeholder a[href="/html/cart.html"] span.text-dark'
         );
         if (navCartLink) {
           const nextText = formatRon(total);
@@ -140,17 +140,17 @@ const API_BASE =
             <div class="product-item rounded">
               <div class="product-item-inner border rounded">
                 <div class="product-item-inner-item">
-                  <img src="${safeImg}" class="img-fluid w-100 rounded-top" alt="${safeName}" onerror="this.onerror=null;this.src='img/categories/case.svg';">
+                  <img src="${safeImg}" class="img-fluid w-100 rounded-top" alt="${safeName}" onerror="this.onerror=null;this.src='/img/categories/case.svg';">
                   ${badgeHtml}
                   <div class="product-details">
-                    <a href="single.html?id=${p.product_id}" aria-label="View ${safeName}">
+                    <a href="/html/single.html?id=${p.product_id}" aria-label="View ${safeName}">
                       <i class="fa fa-eye fa-1x"></i>
                     </a>
                   </div>
                 </div>
                 <div class="text-center rounded-bottom p-4">
-                  <a href="shop.html?category=${encodeURIComponent(p.category_slug)}" class="d-block text-secondary mb-2">${safeCat}</a>
-                  <a href="single.html?id=${p.product_id}" class="d-block h5 text-truncate" title="${safeName}">${safeName}</a>
+                  <a href="/html/shop.html?category=${encodeURIComponent(p.category_slug)}" class="d-block text-secondary mb-2">${safeCat}</a>
+                  <a href="/html/single.html?id=${p.product_id}" class="d-block h5 text-truncate" title="${safeName}">${safeName}</a>
                   <del class="me-2 fs-6 text-muted">${formatRon(p.old_price_ron)}</del>
                   <span class="text-primary fs-5 fw-bold">${formatRon(p.price_ron)}</span>
                 </div>
@@ -179,7 +179,7 @@ const API_BASE =
                   <div class="products-mini-img border-end h-100">
                     <img src="${safeImg}" class="img-fluid w-100 h-100" style="object-fit: contain;" alt="${safeName}">
                     <div class="products-mini-icon rounded-circle bg-primary">
-                      <a href="single.html?id=${p.product_id}" aria-label="View ${safeName}">
+                      <a href="/html/single.html?id=${p.product_id}" aria-label="View ${safeName}">
                         <i class="fa fa-eye fa-1x text-white"></i>
                       </a>
                     </div>
@@ -187,8 +187,8 @@ const API_BASE =
                 </div>
                 <div class="col-7">
                   <div class="products-mini-content p-3">
-                    <a href="shop.html?category=${encodeURIComponent(p.category_slug)}" class="d-block text-secondary mb-2">${safeCat}</a>
-                    <a href="single.html?id=${p.product_id}" class="d-block h5 text-truncate" title="${safeName}">${safeName}</a>
+                    <a href="/html/shop.html?category=${encodeURIComponent(p.category_slug)}" class="d-block text-secondary mb-2">${safeCat}</a>
+                    <a href="/html/single.html?id=${p.product_id}" class="d-block h5 text-truncate" title="${safeName}">${safeName}</a>
                     <del class="me-2 fs-6 text-muted">${formatRon(p.old_price_ron)}</del>
                     <span class="text-primary fs-5 fw-bold">${formatRon(p.price_ron)}</span>
                   </div>
@@ -304,7 +304,7 @@ const API_BASE =
                           <div class="products-mini-img border-end h-100">
                             <img src="${safeImg}" class="img-fluid w-100 h-100" style="object-fit: contain;" alt="${safeName}">
                             <div class="products-mini-icon rounded-circle bg-primary">
-                              <a href="single.html?id=${p.product_id}">
+                              <a href="/html/single.html?id=${p.product_id}">
                                 <i class="fa fa-eye fa-1x text-white"></i>
                               </a>
                             </div>
@@ -312,8 +312,8 @@ const API_BASE =
                         </div>
                         <div class="col-7">
                           <div class="products-mini-content p-3">
-                            <a href="shop.html?category=${encodeURIComponent(p.category_slug)}" class="d-block text-secondary mb-2">${safeCat}</a>
-                            <a href="single.html?id=${p.product_id}" class="d-block h5 text-truncate" title="${safeName}">${safeName}</a>
+                            <a href="/html/shop.html?category=${encodeURIComponent(p.category_slug)}" class="d-block text-secondary mb-2">${safeCat}</a>
+                            <a href="/html/single.html?id=${p.product_id}" class="d-block h5 text-truncate" title="${safeName}">${safeName}</a>
                             <del class="me-2 fs-6 text-muted">${formatRon(p.old_price_ron)}</del>
                             <span class="text-primary fs-5 fw-bold">${formatRon(p.price_ron)}</span>
                           </div>
@@ -443,7 +443,7 @@ const API_BASE =
                 <tr>
                   <td class="fw-semibold text-secondary">${escapeHtml(c.role)}</td>
                   <td>
-                    <a href="single.html?id=${c.product_id}" class="fw-semibold">${escapeHtml(c.name)}</a>
+                    <a href="/html/single.html?id=${c.product_id}" class="fw-semibold">${escapeHtml(c.name)}</a>
                     <div class="small text-muted">${escapeHtml(c.meta)}</div>
                   </td>
                   <td class="text-end fw-bold text-primary">${formatRon(c.price_ron)}</td>
@@ -516,7 +516,7 @@ const API_BASE =
 
         updateNavbarCartTotal();
         const observer = new MutationObserver(() => {
-          if (navContainer.querySelector('a[href="cart.html"]')) {
+          if (navContainer.querySelector('a[href="/html/cart.html"]')) {
             updateNavbarCartTotal();
             observer.disconnect();
           }

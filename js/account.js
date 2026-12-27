@@ -91,7 +91,7 @@
       topRegBtn?.classList.add("d-none");
       ddSignout?.classList.remove("d-none");
       if (mobileAuthLink) {
-        mobileAuthLink.href = "account.html";
+        mobileAuthLink.href = "/html/account.html";
         mobileAuthLink.innerHTML = `<i class="fas fa-user-check"></i><span>${firstName}</span>`;
       }
     } else {
@@ -104,7 +104,7 @@
       topRegBtn?.classList.remove("d-none");
       ddSignout?.classList.add("d-none");
       if (mobileAuthLink) {
-        mobileAuthLink.href = "login.html";
+        mobileAuthLink.href = "/html/login.html";
         mobileAuthLink.innerHTML = `<i class="fas fa-user"></i><span>Sign In / Register</span>`;
       }
     }
@@ -125,8 +125,8 @@
       ) {
         e.preventDefault();
         saveUser({ ...DEFAULT_USER });
-        if (window.location.pathname.endsWith("account.html")) {
-          window.location.href = "login.html";
+        if (window.location.pathname.endsWith("/html/account.html")) {
+          window.location.href = "/html/login.html";
         }
       }
     });
@@ -153,7 +153,7 @@
           ...data,
           logged_in: true,
         });
-        window.location.href = "account.html#builds";
+        window.location.href = "/html/account.html#builds";
       } catch (err) {
         showFeedback("auth-feedback", err.message, true);
       } finally {
@@ -190,7 +190,7 @@
           ...data,
           logged_in: true,
         });
-        window.location.href = "account.html#builds";
+        window.location.href = "/html/account.html#builds";
       } catch (err) {
         showFeedback("auth-feedback", err.message, true);
       } finally {
@@ -289,7 +289,7 @@
                     </div>
                     <div class="text-md-end flex-shrink-0">
                       <div class="fs-5 fw-bold text-secondary mb-2">${Number(b.total_price_ron).toLocaleString("ro-RO")} RON</div>
-                      <a href="index.html#ai-configurator" class="btn btn-sm btn-primary rounded-pill px-3">Open Builder</a>
+                      <a href="/index.html#ai-configurator" class="btn btn-sm btn-primary rounded-pill px-3">Open Builder</a>
                     </div>
                   </div>`;
               })
@@ -361,7 +361,7 @@
       ?.addEventListener("submit", async (e) => {
         e.preventDefault();
         if (!user.logged_in || !user.email) {
-          window.location.href = "login.html";
+          window.location.href = "/html/login.html";
           return;
         }
         try {
@@ -386,7 +386,7 @@
       ?.addEventListener("submit", async (e) => {
         e.preventDefault();
         if (!user.logged_in || !user.email) {
-          window.location.href = "login.html";
+          window.location.href = "/html/login.html";
           return;
         }
         try {
@@ -420,7 +420,7 @@
     async saveAiBuild(buildPayload) {
       const user = getUser();
       if (!user.logged_in || !user.email) {
-        window.location.href = "login.html";
+        window.location.href = "/html/login.html";
         return null;
       }
       return apiRequest("/api/account/builds", {
