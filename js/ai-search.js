@@ -10,7 +10,9 @@
 
   function initAiSearch() {
     if (document.getElementById("hardware-search")) return true;
-    const nav = document.querySelector("#navbar-placeholder .nav-bar") || document.querySelector(".nav-bar");
+    const nav =
+      document.querySelector("#navbar-placeholder .nav-bar") ||
+      document.querySelector(".nav-bar");
     if (!nav) return false;
 
     const scopes = {
@@ -18,7 +20,7 @@
       "Motherboards & RAM": "board_ram",
       "Storage & PSUs": "storage_psu",
       "Custom PCs": "build",
-      "IT Service": "service"
+      "IT Service": "service",
     };
     const forms = [];
     const section = element("section", "container my-3");
@@ -26,7 +28,9 @@
     section.lang = "ro";
     section.setAttribute("aria-label", "Căutare hardware");
 
-    const headerInput = document.querySelector('input[data-bs-target="#dropdownToggle123"]');
+    const headerInput = document.querySelector(
+      'input[data-bs-target="#dropdownToggle123"]',
+    );
     const group = headerInput?.closest(".d-flex");
     const headerButton = group?.querySelector("button");
     if (headerButton && !group.closest("form")) {
@@ -34,7 +38,8 @@
       group.before(form);
       form.append(group);
       const select = group.querySelector("select");
-      if (select?.querySelector('option[value="Pest Control-2"]')) select.remove();
+      if (select?.querySelector('option[value="Pest Control-2"]'))
+        select.remove();
       else if (select) {
         select.name = "scope";
         select.setAttribute("aria-label", "Domeniul căutării");
@@ -67,7 +72,11 @@
     nav.after(section);
 
     function modeLabel() {
-      const label = element("small", "text-muted", "Căutare în catalogul hardware");
+      const label = element(
+        "small",
+        "text-muted",
+        "Căutare în catalogul hardware",
+      );
       label.lang = "ro";
       label.dataset.searchMode = "";
       return label;
@@ -89,7 +98,7 @@
       const label = element(
         "label",
         variant === "desktop" ? "visually-hidden" : "form-label fw-bold",
-        "Ce componentă cauți?"
+        "Ce componentă cauți?",
       );
       label.htmlFor = field.id;
       form.prepend(label);
@@ -101,7 +110,7 @@
     const modeLabels = {
       demo: "Mod demonstrativ · interpretare locală",
       openai: "Mod OpenAI",
-      deepseek: "Mod DeepSeek"
+      deepseek: "Mod DeepSeek",
     };
     const categories = {
       cpu: "Procesor",
@@ -111,13 +120,13 @@
       motherboard: "Placă de bază",
       case: "Carcasă",
       cooler: "Cooler",
-      storage: "Stocare internă"
+      storage: "Stocare internă",
     };
     const uses = {
       gaming: "gaming",
       video_editing: "editare video",
       office: "birou",
-      workstation: "stație de lucru"
+      workstation: "stație de lucru",
     };
     const specs = {
       cores: ["Nuclee", ""],
@@ -156,24 +165,26 @@
       capacity_gb: ["Capacitate", " GB"],
       interface: ["Interfață", ""],
       drive_type: ["Tip", ""],
-      rpm: ["Turație", " RPM"]
+      rpm: ["Turație", " RPM"],
     };
 
-    function setMode(mode) {
-      if (modeLabels[mode]) {
-        document.querySelectorAll("[data-search-mode]").forEach((node) => {
-          node.textContent = modeLabels[mode];
-        });
-      }
-    }
+    function setMode() {
+  // Păstrează eticheta neutră "Căutare în catalogul hardware"
+}
 
     function apiUrl(path) {
-      const configured = document.querySelector('meta[name="overclock-api-origin"]')?.content.trim();
-      const defaultOrigin = ["8000", "5500"].includes(window.location.port)
-        ? "http://127.0.0.1:3000"
-        : window.location.origin;
+      const configured = document
+        .querySelector('meta[name="overclock-api-origin"]')
+        ?.content.trim();
+      const defaultOrigin =
+        window.location.port === "5500"
+          ? "http://127.0.0.1:8000"
+          : window.location.origin;
       const origin = new URL(configured || defaultOrigin);
-      if (!["http:", "https:"].includes(origin.protocol) || (configured && configured !== origin.origin)) {
+      if (
+        !["http:", "https:"].includes(origin.protocol) ||
+        (configured && configured !== origin.origin)
+      ) {
         throw new Error("Origine API invalidă");
       }
       return new URL(path, origin.origin);
@@ -186,15 +197,21 @@
         const response = await fetch(apiUrl(path), {
           ...options,
           credentials: "omit",
-          signal: controller.signal
+          signal: controller.signal,
         });
         const data = await response.json();
         if (!response.ok) {
           setMode(data.mode);
-          let message = data.error?.message || "Cererea nu a putut fi procesată.";
+          let message =
+          data.error?.message || data.detail || "Cererea nu a putut fi procesată.";
           const seconds = Number(response.headers.get("Retry-After"));
-          if (response.status === 429 && Number.isSafeInteger(seconds) && seconds > 0) {
-            const wait = seconds < 60 ? seconds + " s" : Math.ceil(seconds / 60) + " min";
+          if (
+            response.status === 429 &&
+            Number.isSafeInteger(seconds) &&
+            seconds > 0
+          ) {
+            const wait =
+              seconds < 60 ? seconds + " s" : Math.ceil(seconds / 60) + " min";
             message += " Timp de așteptare: " + wait + ".";
           }
           return { error: message };
@@ -208,22 +225,31 @@
     function describe(c) {
       const items = [];
       if (c.intent === "build_request") items.push("PC complet");
-      if (c.intent === "compatibility_check") items.push("Verificare de compatibilitate");
+      if (c.intent === "compatibility_check")
+        items.push("Verificare de compatibilitate");
       if (c.category) items.push(categories[c.category]);
-      if (c.brand) items.push((c.brand_policy === "preferred" ? "Marcă preferată: " : "Marcă: ") + c.brand);
+      if (c.brand)
+        items.push(
+          (c.brand_policy === "preferred" ? "Marcă preferată: " : "Marcă: ") +
+            c.brand,
+        );
       if (c.family) items.push("Familie/model: " + c.family);
       if (c.min_cores != null) items.push("Minimum " + c.min_cores + " nuclee");
-      if (c.min_memory_gb != null) items.push("Minimum " + c.min_memory_gb + " GB");
+      if (c.min_memory_gb != null)
+        items.push("Minimum " + c.min_memory_gb + " GB");
       if (c.memory_gb != null) items.push(c.memory_gb + " GB");
       if (c.ddr_generation != null) items.push("DDR" + c.ddr_generation);
       if (c.module_count != null) items.push(c.module_count + " module");
-      if (c.min_wattage_w != null) items.push("Minimum " + c.min_wattage_w + " W");
+      if (c.min_wattage_w != null)
+        items.push("Minimum " + c.min_wattage_w + " W");
       if (c.budget_max != null) {
         items.push(
           (c.budget_exclusive ? "Buget sub " : "Buget maxim: ") +
             c.budget_max +
             " " +
-            (c.currency === "other" ? "(altă monedă)" : c.currency || "(monedă nespecificată)")
+            (c.currency === "other"
+              ? "(altă monedă)"
+              : c.currency || "(monedă nespecificată)"),
         );
       }
       if (c.usage) items.push(uses[c.usage]);
@@ -231,62 +257,125 @@
       return items.join(" · ");
     }
 
+    const FILTER_QUERY_PATTERN =
+      /\b(sub|under|below|max|maxim|buget|budget|lei|ron|eur|euro|usd|gbp|nuclee|cores?|ddr[345]|build|configuratie|pc\s+complet|compatibil\w*|fara|pentru\s+(?:gaming|office|birou|editare|workstation))\b|\b\d{3,4}\s*w(?:att|atts|ati)?\b|\b\d+\s*x\s*\d+\s*gb\b|\b\d+\s*tb\b/i;
+
+    function formatRon(value) {
+      return `${Number(value || 0).toLocaleString("ro-RO", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2,
+      })} RON`;
+    }
+
+    function stockBadge(qty) {
+      const count = Number(qty || 0);
+      if (count > 5) return element("span", "badge bg-success", `În stoc (${count})`);
+      if (count > 0) return element("span", "badge bg-warning text-dark", `Stoc limitat (${count})`);
+      return element("span", "badge bg-danger", "Stoc epuizat");
+    }
+
     function productCard(p) {
+      const detailUrl = `single.html?id=${encodeURIComponent(p.product_id)}`;
       const card = element("article", "col");
-      const body = element("div", "border rounded p-3 h-100");
-      body.append(element("h3", "h6", p.name), element("p", "small mb-2", p.explanation));
-      const list = element("ul", "small ps-3 mb-2");
-      for (const [key, value] of Object.entries(p.specs)) {
-        if (value == null || !Object.hasOwn(specs, key)) continue;
-        const [label, unit] = specs[key];
-        list.append(element("li", "", label + ": " + (Array.isArray(value) ? value.join("–") : value) + unit));
-      }
-      body.append(list);
-      if (p.price?.currency === "USD" && Number.isFinite(p.price.amount)) {
-        const display = new Intl.NumberFormat("ro-RO", {
-          style: "currency",
-          currency: "USD",
-          currencyDisplay: "code"
-        }).format(p.price.amount);
-        body.append(
-          element("p", "small text-muted mb-0", "Preț istoric: " + display + " · catalog " + p.price.dataset_date)
+      const body = element("div", "card h-100 border rounded p-3 d-flex flex-column");
+
+      const imgLink = element(
+        "a",
+        "d-flex align-items-center justify-content-center bg-white rounded mb-3 p-2",
+      );
+      imgLink.href = detailUrl;
+      imgLink.style.height = "150px";
+
+      const img = element("img", "img-fluid");
+      img.src = p.image_url || "img/categories/case.svg";
+      img.alt = p.name;
+      img.style.maxHeight = "135px";
+      img.style.objectFit = "contain";
+      img.onerror = () => {
+        img.onerror = null;
+        img.src = "img/categories/case.svg";
+      };
+      imgLink.append(img);
+
+      const category = element("small", "text-muted mb-1", p.category_name || "");
+      const titleLink = element("a", "h6 text-decoration-none fw-semibold mb-1", p.name);
+      titleLink.href = detailUrl;
+
+      const subtitleParts = [];
+      if (p.subtitle) subtitleParts.push(p.subtitle);
+      else if (p.specs?.chipset) subtitleParts.push(p.specs.chipset);
+      if (p.specs?.memory_gb != null) subtitleParts.push(`${p.specs.memory_gb} GB`);
+      if (p.specs?.core_count != null) subtitleParts.push(`${p.specs.core_count} nuclee`);
+      if (p.specs?.socket_code) subtitleParts.push(p.specs.socket_code);
+      if (p.specs?.wattage_w != null) subtitleParts.push(`${p.specs.wattage_w} W`);
+
+      const sub = subtitleParts.length
+        ? element("div", "small text-muted mb-2", subtitleParts.join(" · "))
+        : element("div", "mb-2");
+
+      const footer = element("div", "mt-auto pt-2 border-top");
+      const priceRow = element(
+        "div",
+        "d-flex justify-content-between align-items-center gap-2 mb-2",
+      );
+      priceRow.append(
+        element("span", "fw-bold text-primary fs-6", formatRon(p.price_ron)),
+        stockBadge(p.stock_qty),
+      );
+
+      const actions = element("div", "d-flex gap-2");
+      const addBtn = element("button", "btn btn-primary btn-sm rounded-pill flex-grow-1", "Adaugă în coș");
+      addBtn.type = "button";
+      const inStock = Number(p.stock_qty || 0) > 0;
+      addBtn.disabled = !inStock;
+      addBtn.addEventListener("click", () => {
+        window.dispatchEvent(
+          new CustomEvent("overclock:add-to-cart", {
+            detail: { product: p, quantity: 1 },
+          }),
         );
-      }
+        addBtn.textContent = "Adăugat";
+        setTimeout(() => {
+          addBtn.textContent = "Adaugă în coș";
+        }, 1200);
+      });
+
+      const viewLink = element("a", "btn btn-outline-secondary btn-sm rounded-pill", "Detalii");
+      viewLink.href = detailUrl;
+      actions.append(addBtn, viewLink);
+      footer.append(priceRow, actions);
+
+      body.append(imgLink, category, titleLink, sub, footer);
       card.append(body);
       return card;
     }
 
-    function render(data) {
-      setMode(data.mode);
+    function render(data, headingText) {
       const content = document.createDocumentFragment();
-      if (["openai", "deepseek"].includes(data.mode) && data.interpretation_source === "validation") {
-        const provider = data.mode === "deepseek" ? "DeepSeek" : "OpenAI";
-        content.append(element("p", "small text-muted mb-2", "Verificare locală · fără apel " + provider + "."));
-      } else if (data.interpretation_source === "deepseek") {
-        content.append(element("p", "small text-muted mb-2", "Criterii interpretate de DeepSeek."));
-      }
-      const criteria = describe(data.criteria);
-      if (criteria) content.append(element("p", "fw-bold mb-2", "Criterii identificate: " + criteria));
-      for (const message of data.messages) content.append(element("p", "mb-2", message));
       if (data.configuration) {
         const list = element("ul", "small");
-        for (const check of data.configuration.required_checks) list.append(element("li", "", check));
-        content.append(element("p", "fw-bold mb-1", "Date necesare pentru validare"), list);
-      }
-      for (const message of data.suggestions) content.append(element("p", "text-muted mb-1", message));
-      if (data.products.length) {
-        const grid = element("div", "row row-cols-1 row-cols-md-2 row-cols-xl-3 g-3 mt-1");
-        for (const product of data.products) grid.append(productCard(product));
+        for (const check of data.configuration.required_checks) {
+          list.append(element("li", "", check));
+        }
         content.append(
-          grid,
-          element("p", "small text-muted mt-2", "Catalog de referință. Stocurile și prețurile comerciale nu sunt disponibile.")
+          element("p", "fw-bold mb-1", "Puncte de verificat pentru configurație"),
+          list,
         );
+      }
+      if (Array.isArray(data.products) && data.products.length) {
+        const grid = element(
+          "div",
+          "row row-cols-1 row-cols-md-2 row-cols-xl-3 g-3 mt-1",
+        );
+        for (const product of data.products) grid.append(productCard(product));
+        content.append(grid);
       }
       results.replaceChildren(content);
       const summary =
-        data.criteria.intent === "component_search"
-          ? "Produse afișate: " + data.products.length + " din " + data.total + "."
-          : "Interpretarea cererii";
+        headingText ||
+        (data.products?.length
+          ? `${data.products.length} produse găsite`
+          : "Nu am găsit produsul căutat pe stoc.");
       status.replaceChildren(element("h2", "h5 my-3", summary));
     }
 
@@ -295,31 +384,69 @@
       if (results.getAttribute("aria-busy") === "true") return;
       const query = event.currentTarget.elements.query.value.trim();
       const selection = event.currentTarget.elements.scope?.value;
-      const scope = selection && Object.hasOwn(scopes, selection) ? scopes[selection] : undefined;
+      const scope =
+        selection && Object.hasOwn(scopes, selection)
+          ? scopes[selection]
+          : undefined;
       results.replaceChildren();
       results.setAttribute("aria-busy", "true");
       const spinner = element("span", "spinner-border spinner-border-sm me-2");
       spinner.setAttribute("aria-hidden", "true");
-      status.replaceChildren(spinner, document.createTextNode("Se caută în catalog…"));
+      status.replaceChildren(
+        spinner,
+        document.createTextNode("Se caută în catalog…"),
+      );
       forms.forEach((f) => {
         f.querySelector("button").disabled = true;
       });
       status.scrollIntoView({ block: "nearest" });
       try {
+        const useFilteredSearch = FILTER_QUERY_PATTERN.test(query);
+        if (!useFilteredSearch) {
+          const lookup = await api(
+            `/api/catalog/lookup?q=${encodeURIComponent(query)}&limit=12`,
+          );
+          if (lookup.error) {
+            status.replaceChildren(
+              element("p", "alert alert-warning mt-2", lookup.error),
+            );
+            return;
+          }
+          if (lookup.match_type === "exact" && lookup.redirect_product_id) {
+            window.location.href = `single.html?id=${encodeURIComponent(lookup.redirect_product_id)}`;
+            return;
+          }
+          let heading = "Nu am găsit produsul căutat pe stoc.";
+          if (lookup.match_type === "exact" && lookup.products?.length) {
+            heading = `„${query}” este momentan fără stoc. Detalii produs:`;
+          } else if (lookup.match_type === "partial") {
+            heading = `Nu am găsit exact „${query}”. Variante apropiate:`;
+          } else if (lookup.match_type === "category") {
+            heading = `Nu am găsit modelul cerut. Alte produse din această categorie:`;
+          }
+          render(lookup, heading);
+          return;
+        }
+
         const data = await api("/api/ai/search", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ query, scope })
+          body: JSON.stringify({ query, scope }),
         });
-        if (data.error) status.replaceChildren(element("p", "alert alert-warning mt-2", data.error));
-        else render(data);
+        if (data.error) {
+          status.replaceChildren(
+            element("p", "alert alert-warning mt-2", data.error),
+          );
+        } else {
+          render(data);
+        }
       } catch {
         status.replaceChildren(
           element(
             "p",
             "alert alert-warning mt-2",
-            "Serviciul de căutare nu răspunde. Verifică adresa backend-ului și încearcă din nou."
-          )
+            "Catalogul nu răspunde momentan. Încearcă din nou în câteva secunde.",
+          ),
         );
       } finally {
         results.setAttribute("aria-busy", "false");
@@ -338,7 +465,8 @@
   }
 
   if (!initAiSearch()) {
-    const target = document.getElementById("navbar-placeholder") || document.body;
+    const target =
+      document.getElementById("navbar-placeholder") || document.body;
     const observer = new MutationObserver(() => {
       if (initAiSearch()) observer.disconnect();
     });

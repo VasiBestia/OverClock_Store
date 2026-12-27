@@ -187,6 +187,32 @@
         </div>
     </div>
     <!-- Single Products End -->
+     <!-- Complementary & Build Presets Start -->
+    <div class="container-fluid pb-5 d-none" id="sp-recommendations-root">
+        <div class="container">
+            <div class="mb-5" id="complementary-section">
+                <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-3">
+                    <div>
+                        <h4 class="text-primary mb-1 border-bottom border-primary border-2 d-inline-block pb-1">
+                            Piese complementare compatibile
+                        </h4>
+                        <p class="text-muted small mb-0">Selectate din stoc astfel încât să fie compatibile cu produsul afișat.</p>
+                    </div>
+                </div>
+                <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-3" id="complementary-parts-grid"></div>
+            </div>
+
+            <div class="mb-4" id="build-presets-section">
+                <h4 class="text-primary mb-1 border-bottom border-primary border-2 d-inline-block pb-1">
+                    Configurații complete cu această piesă
+                </h4>
+                <p class="text-muted small mb-3">Compară variantele de buget, birou, gaming sau performanță construite în jurul produsului.</p>
+                <ul class="nav nav-pills gap-2 mb-3" id="build-presets-tabs" role="tablist"></ul>
+                <div class="tab-content" id="build-presets-content"></div>
+            </div>
+        </div>
+    </div>
+    <!-- Complementary & Build Presets End -->
 
     <!-- Related Product Start -->
     <div class="container-fluid related-product pb-5">
@@ -222,6 +248,7 @@
     <script src="js/main.js"></script>
     <script src="js/store-api.js"></script>
     <script src="js/ai-search.js"></script>
+    <script src="js/single-recommendations.js"></script>
 </body>
 
 </html>

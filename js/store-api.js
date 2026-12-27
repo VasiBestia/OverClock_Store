@@ -734,6 +734,28 @@
             if (flagshipGrid) flagshipGrid.innerHTML = offlineHtml;
         }
     }
+    window.addEventListener("overclock:add-to-cart", (event) => {
+        const detail = event.detail || {};
+        if (!detail.product || !detail.product.product_id) return;
+        if (detail.product.stock_qty !== undefined && Number(detail.product.stock_qty) <= 0) return;
+        addToCart(detail.product, Number(detail.quantity || 1));
+    });
+
+    window.addEventListener("overclock:add-build-to-cart", (event) => {
+        const components = event.detail?.components;
+        if (!Array.isArray(components)) return;
+        for (const comp of components) {
+            if (!comp || !comp.product_id) continue;
+            if (comp.stock_qty !== undefined && Number(comp.stock_qty) <= 0) continue;
+            addToCart(
+                {
+                    ...comp,
+                    category_name: comp.category_name || comp.role || "",
+                },
+                1
+            );
+        }
+    });
 
     document.addEventListener("DOMContentLoaded", () => {
         loadCategories();
